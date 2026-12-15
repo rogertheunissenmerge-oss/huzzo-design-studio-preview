@@ -1,266 +1,139 @@
 <!DOCTYPE html>
-<html lang="nl" data-dir="w3" data-surface="light">
+<html lang="nl">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Huzzo Merk- &amp; Designreview (3 Designs, 6 Logo's &amp; Stemronde)</title>
+<title>Huzzo, 6 Complete Homepages &amp; Mix-Board</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="huzzo-tokens.css">
 <script src="huzzo-brands.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: var(--font-body);
-    background: var(--bg-soft);
-    color: var(--ink);
-    line-height: 1.5;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #F4F5F8;
+    color: #111318;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: 92px;
+    padding-bottom: 86px;
   }
   a { color: inherit; text-decoration: none; }
-  button, input, textarea, select { font: inherit; color: inherit; }
+  button, input, select { font: inherit; color: inherit; }
   button { cursor: pointer; background: none; border: none; }
 
-  /* Sticky Top Header */
   .topbar {
     position: sticky; top: 0; z-index: 90;
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid #E4E7EC;
-    color: #111318;
+    border-bottom: 1px solid #E2E5EB;
   }
   .topbar-inner {
-    max-width: 1400px; margin: 0 auto; padding: 10px 22px;
+    max-width: 1440px; margin: 0 auto; padding: 10px 24px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
   }
-  .brand-meta { display: flex; align-items: center; gap: 9px; }
-  .brand-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
-  .ver-pill {
-    font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-    background: #F1F4F9; color: #1E40AF; border: 1px solid #DCE3F0;
-  }
+  .brand-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 16.5px; letter-spacing: -0.02em; }
 
-  /* 3 Clear Steps */
-  .step-nav {
-    display: flex; flex-wrap: wrap; gap: 5px; padding: 4px;
-    background: #F4F5F7; border: 1px solid #E4E7EC; border-radius: 999px;
-  }
-  .step-pill {
-    padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-    color: #525866; display: inline-flex; align-items: center; gap: 7px;
-  }
-  .step-pill .s-num {
-    width: 20px; height: 20px; border-radius: 50%; background: #E4E7EC; color: #232732;
-    font-size: 11px; display: inline-grid; place-items: center; font-weight: 800;
-  }
-  .step-pill.done .s-num { background: #0F9D68; color: #FFFFFF; }
-  .step-pill.active { background: #111318; color: #FFFFFF; box-shadow: 0 3px 10px rgba(17, 19, 24, 0.20); }
-  .step-pill.active .s-num { background: #1D4ED8; color: #FFFFFF; }
+  .view-tabs { display: inline-flex; gap: 4px; padding: 4px; background: #F0F2F5; border: 1px solid #E2E5EB; border-radius: 999px; }
+  .v-tab { padding: 7px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #525866; }
+  .v-tab.active { background: #111318; color: #FFFFFF; box-shadow: 0 3px 10px rgba(17, 19, 24, 0.18); }
 
-  /* Author Selector (blank slate until user chooses) */
   .author-bar {
-    display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px;
-    background: #F4F5F7; border: 1px solid #E4E7EC; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px;
+    background: #F0F2F5; border: 1px solid #E2E5EB; border-radius: 999px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .author-bar.needs-pick {
-    border-color: #E12D39;
-    box-shadow: 0 0 0 3px rgba(225, 45, 57, 0.18);
-  }
+  .author-bar.needs-pick { border-color: #E12D39; box-shadow: 0 0 0 3px rgba(225, 45, 57, 0.18); }
   .author-lbl { font-size: 11.5px; font-weight: 700; color: #525866; padding-left: 6px; }
   .author-btn {
-    padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
     color: #525866; display: inline-flex; align-items: center; gap: 6px;
   }
   .author-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-  .author-btn.active { background: #111318; color: #FFFFFF; box-shadow: 0 2px 8px rgba(17, 19, 24, 0.16); }
+  .author-btn.active { background: #111318; color: #FFFFFF; }
 
-  /* Author attribution micro-pills (only appear as votes happen in-session) */
-  .who-row { display: inline-flex; align-items: center; gap: 4px; }
-  .who-tag {
-    font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
-    color: #FFFFFF; line-height: 1.25;
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 20px 24px 36px; }
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  /* Slim 1-line showroom cue */
+  .cue-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 16px; font-size: 13.5px; color: #4B5565;
   }
-  .who-Roger { background: #1D4ED8; }
-  .who-Thijs { background: #0F9D68; }
-  .who-Chris { background: #E12D39; }
+  .cue-strip strong { color: #111318; }
 
-  .container { max-width: 1400px; margin: 0 auto; padding: 20px 22px 44px; }
-  .step-panel { display: none; }
-  .step-panel.active { display: block; }
-
-  /* Neutral Instruction Prompt */
-  .vote-banner {
-    background: #FFFFFF; border: 1.5px solid #E4E7EC; border-radius: 18px;
-    padding: 16px 20px; margin-bottom: 16px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-    box-shadow: var(--shadow-card);
+  /* 6 Complete Homepages Grid */
+  .showroom-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .page-card {
+    background: #FFFFFF; border: 1.5px solid #DFE3EC; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 14px 36px -14px rgba(17, 19, 24, 0.10);
+    display: flex; flex-direction: column;
   }
-  .vote-banner strong.vb-head {
-    font-family: var(--font-display); font-size: 17px; font-weight: 800; color: #111318;
-    letter-spacing: -0.02em; display: block; margin-bottom: 3px;
+  .page-win-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 14px; background: #F7F8FA; border-bottom: 1px solid #E4E7EC;
+    font-size: 12px; font-weight: 700; color: #111318;
   }
-  .vote-banner p { font-size: 14px; color: #525866; line-height: 1.45; }
-
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-xl);
-    padding: 24px; box-shadow: var(--shadow-card);
+  .shot-stage {
+    position: relative; width: 100%; aspect-ratio: 16 / 9.8; overflow: hidden;
+    background: #FFFFFF; border-bottom: 1px solid #E4E7EC; cursor: pointer;
   }
-  .grid-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; align-items: stretch; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
-  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-  .eq-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-
-  .sec-title { font-family: var(--font-display); font-size: 25px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 6px; }
-  .sub-title { font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
-  .lead { font-size: 14px; color: var(--ink-muted); }
-
-  /* 3 Homepage Design Cards */
-  .design-picker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
-  .design-pick-card {
-    background: #FFFFFF; border: 2px solid #E4E7EC; border-radius: 18px; padding: 18px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    cursor: pointer; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  .shot-frame {
+    position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0;
+    transform-origin: top left; pointer-events: none; background: #FFFFFF;
   }
-  .design-pick-card.active { border-color: #1D4ED8; background: #F8FAFE; box-shadow: 0 10px 26px -10px rgba(29, 78, 216, 0.22); }
-  .tag-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #F1F4F9; color: #1E40AF; }
-
-  /* Step 1 Live Homepage Controls & Frame */
-  .frame-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-  .select-pill { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); font-size: 12.5px; font-weight: 600; color: var(--ink); }
-  .seg-group { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--card); padding: 4px; border-radius: 999px; border: 1px solid var(--border); }
-  .seg-btn { padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ink-muted); }
-  .seg-btn.active { background: var(--ink); color: var(--bg); }
-  .iframe-wrap { margin: 0 auto; width: 100%; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-card); background: var(--bg); }
-  .iframe-wrap.mobile { max-width: 390px; border-width: 8px; border-color: #111318; border-radius: 36px; }
-  .iframe-wrap iframe { width: 100%; height: 78vh; min-height: 660px; border: 0; display: block; }
-
-  /* Animated Huis-h Featured Showcase */
-  .anim-stage-grid { display: grid; grid-template-columns: 1fr 1fr 0.85fr; gap: 14px; margin-top: 14px; }
-  .anim-pad {
-    border-radius: 16px; padding: 22px 18px; min-height: 146px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-    cursor: pointer; transition: transform 0.15s ease;
+  .shot-open-link {
+    padding: 3px 10px; border-radius: 999px; background: #FFFFFF; color: #111318;
+    font-size: 11.5px; font-weight: 700; border: 1px solid #D5DAE4;
   }
-  .anim-pad:hover { transform: translateY(-1px); }
-  .anim-pad.light { background: #FFFFFF; color: #111318; border: 1px solid #E4E7EC; }
-  .anim-pad.velvet { background: #12141B; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.14); }
-  .anim-pad.tile-wrap { background: var(--bg-soft); border: 1px solid var(--border); color: var(--ink); }
-  .squircle-preview {
-    width: 62px; height: 62px; border-radius: 16px; display: grid; place-items: center;
-    box-shadow: 0 10px 24px rgba(17, 19, 24, 0.20); flex-shrink: 0;
+  .card-foot { padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; }
+  .card-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .card-name { font-family: "Plus Jakarta Sans", sans-serif; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .mix-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mix-btn {
+    flex: 1; min-width: 78px; padding: 7px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+    border: 1.5px solid #DFE3EC; background: #F8F9FB; color: #333947; text-align: center;
+    transition: all 0.14s ease;
   }
+  .mix-btn:hover { border-color: #1D4ED8; color: #1D4ED8; background: #FFFFFF; }
+  .mix-btn.picked { background: #111318; color: #FFFFFF; border-color: #111318; }
 
-  /* 6 Distinct Logo Cards */
-  .compare-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
-  .cmp-card {
-    background: var(--card); border: 2px solid var(--border); border-radius: 18px; padding: 16px;
-    text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    cursor: pointer; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  /* Tab 2: Live Mixed Homepage */
+  .mix-toolbar {
+    background: #FFFFFF; border: 1px solid #DFE3EC; border-radius: 18px; padding: 13px 18px;
+    margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 10px 26px -12px rgba(17, 19, 24, 0.08);
   }
-  .cmp-card.active { border-color: #1D4ED8; background: #F8FAFE; }
-  .cmp-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .cmp-stage { border-radius: 11px; padding: 14px 10px; display: flex; align-items: center; justify-content: center; }
-  .cmp-stage.w { background: #FFFFFF; color: #111318; border: 1px solid #E4E7EC; }
-  .cmp-stage.d { background: #12141B; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.12); }
+  .select-pill { padding: 7px 11px; border-radius: 999px; border: 1px solid #D5DAE4; background: #FFFFFF; font-size: 12.5px; font-weight: 600; color: #111318; }
+  .seg-group { display: inline-flex; gap: 3px; background: #F0F2F5; padding: 3px; border-radius: 999px; border: 1px solid #DFE3EC; }
+  .seg-btn { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #525866; }
+  .seg-btn.active { background: #111318; color: #FFFFFF; }
+  .mix-frame-wrap { margin: 0 auto; width: 100%; border-radius: 20px; overflow: hidden; border: 1px solid #DFE3EC; background: #FFFFFF; box-shadow: 0 22px 48px -16px rgba(17, 19, 24, 0.14); }
+  .mix-frame-wrap.mobile { max-width: 390px; border-width: 8px; border-color: #111318; border-radius: 36px; }
+  .mix-frame-wrap iframe { width: 100%; height: 80vh; min-height: 740px; border: 0; display: block; }
 
-  /* Icon Cards */
-  .icon-card {
-    border: 2px solid var(--border); border-radius: 16px; padding: 15px;
-    background: var(--card-alt); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    cursor: pointer;
-  }
-  .icon-card.active { border-color: #1D4ED8; background: #F8FAFE; }
-  .icon-stage-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .icon-pad { height: 74px; border-radius: 11px; display: grid; place-items: center; }
-  .icon-pad.w { background: #FFFFFF; color: #111318; border: 1px solid #E4E7EC; }
-  .icon-pad.d { background: #12141B; color: #FFFFFF; }
-
-  /* 4 Huzzo Finishes & Fonts */
-  .finish-card {
-    border: 2px solid var(--border); border-radius: 16px; padding: 15px; cursor: pointer;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 10px; background: var(--card);
-  }
-  .finish-card.active { border-color: #1D4ED8; }
-  .font-card {
-    border: 2px solid var(--border); border-radius: 15px; padding: 14px; background: var(--card); text-align: left;
-    display: flex; flex-direction: column; gap: 5px;
-  }
-  .font-card.active { border-color: #1D4ED8; background: #F8FAFE; }
-
-  /* Test-Lab */
-  .iphone-frame { width: 312px; max-width: 100%; margin: 0 auto; border-radius: 40px; border: 10px solid #0F172A; padding: 15px 15px 18px; background: linear-gradient(160deg, #E2EFFB 0%, #C8DFF7 45%, #DCE6F7 100%); color: #0F172A; box-shadow: 0 22px 44px rgba(17, 19, 24, 0.18); }
-  .iphone-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 16px; padding: 0 4px; }
-  .notch { width: 78px; height: 17px; border-radius: 999px; background: #0F172A; }
-  .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 12px; justify-items: center; }
-  .app-tile { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 70px; }
-  .app-sq { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 15px; box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16); }
-  .app-tile span { font-size: 11px; font-weight: 600; color: #0F172A; white-space: nowrap; }
-  .chrome-mock { border: 1px solid #CBD5E1; border-radius: 14px; overflow: hidden; background: #F8FAFC; }
-  .chrome-tabs { display: flex; align-items: center; gap: 6px; padding: 8px 10px 0; background: #E2E8F0; }
-  .c-tab { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 10px 10px 0 0; font-size: 12px; color: #475569; max-width: 185px; overflow: hidden; white-space: nowrap; }
-  .c-tab.active { background: #FFFFFF; color: #111318; font-weight: 700; }
-  .fav16 { width: 16px; height: 16px; border-radius: 4px; display: grid; place-items: center; flex-shrink: 0; }
-  .chrome-url { padding: 8px 12px; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; font-family: var(--font-mono); font-size: 11.5px; color: #475569; }
-  table.comp-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-  table.comp-table th, table.comp-table td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); }
-  table.comp-table th { background: var(--bg-soft); font-weight: 700; font-size: 12px; color: var(--ink-muted); }
-
-  /* Vote & Buttons */
-  .star-btn {
-    padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-    border: 1.5px solid var(--border); background: var(--card); color: var(--ink);
-    display: inline-flex; align-items: center; gap: 5px;
-  }
-  .star-btn:hover { border-color: #1D4ED8; }
-  .star-btn.on { background: #EEF4FF; color: #1E40AF; border-color: #1D4ED8; }
-  .btn-primary {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    padding: 10px 18px; border-radius: 999px; background: #111318; color: #FFFFFF;
-    font-size: 13.5px; font-weight: 700; box-shadow: var(--shadow-cta); white-space: nowrap;
-  }
-  .btn-outline {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    padding: 8px 15px; border-radius: 999px; background: var(--card); color: var(--ink);
-    border: 1px solid var(--border); font-size: 12.5px; font-weight: 600; white-space: nowrap;
-  }
-
-  /* Step 3: Bigger Score Rounds & Feedback Wall */
-  .meta-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
-  .score-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; font-weight: 500; }
-  .score-btns { display: inline-flex; gap: 6px; }
-  .s-btn { width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--card); font-size: 13px; font-weight: 700; color: var(--ink-muted); }
-  .s-btn.active { background: #111318; color: #FFFFFF; border-color: #111318; }
-  .fb-item { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-alt); display: flex; flex-direction: column; gap: 5px; }
-  .fb-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
-  .fb-input { flex: 1; min-width: 180px; padding: 9px 13px; border-radius: 999px; border: 1px solid #CBD5E1; background: #FFFFFF; font-size: 13px; color: #111318; }
-
-  /* Fixed Bottom Guided Bar */
-  .guided-bar {
+  /* Fixed Bottom Mix Bar */
+  .bottom-mix-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
     background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border-top: 1px solid #CBD5E1; box-shadow: 0 -10px 30px rgba(17, 19, 24, 0.10);
-    color: #111318;
+    border-top: 1px solid #D5DAE4; box-shadow: 0 -10px 30px rgba(17, 19, 24, 0.10);
   }
-  .guided-inner {
-    max-width: 1400px; margin: 0 auto; padding: 10px 22px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  .bottom-mix-inner {
+    max-width: 1440px; margin: 0 auto; padding: 10px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .guided-comment { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 280px; }
-  .ctx-chip { font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; background: #F1F4F9; color: #1E40AF; border: 1px solid #DCE3F0; white-space: nowrap; cursor: pointer; }
-  .guided-progress { font-size: 12px; font-weight: 600; color: #525866; white-space: nowrap; }
-  .guided-nav { display: flex; align-items: center; gap: 8px; }
+  .mix-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+  .mix-tag { padding: 5px 10px; border-radius: 999px; background: #F1F4F9; color: #1E40AF; border: 1px solid #DCE3F0; }
+  .note-in { flex: 1; min-width: 180px; max-width: 320px; padding: 8px 13px; border-radius: 999px; border: 1px solid #D5DAE4; background: #FFFFFF; font-size: 12.5px; }
+  .btn-dark { padding: 9px 17px; border-radius: 999px; background: #111318; color: #FFFFFF; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .btn-lite { padding: 8px 14px; border-radius: 999px; background: #FFFFFF; color: #111318; border: 1px solid #D5DAE4; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
 
-  @media (max-width: 1120px) {
-    .grid-4, .grid-5, .grid-2, .grid-3, .eq-2, .compare-strip, .design-picker-grid, .anim-stage-grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 720px) {
-    .grid-4, .grid-5, .grid-2, .grid-3, .eq-2, .compare-strip, .design-picker-grid, .anim-stage-grid, .cmp-dual { grid-template-columns: 1fr; }
-    .guided-progress { display: none; }
+  @media (max-width: 980px) {
+    .showroom-grid { grid-template-columns: 1fr; }
+    .note-in { display: none; }
   }
 </style>
 </head>
@@ -268,910 +141,312 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-meta">
-        <span class="brand-title">Huzzo Designreview</span>
-        <span class="ver-pill">3 Designs + 6 Logo's</span>
+      <span class="brand-title">Huzzo Showroom</span>
+
+      <div class="view-tabs" role="tablist">
+        <button type="button" class="v-tab active" data-view="showroom">6 Complete Homepages</button>
+        <button type="button" class="v-tab" data-view="mix">Jouw Mix Live</button>
       </div>
 
-      <nav class="step-nav" role="tablist" aria-label="Reviewstappen">
-        <button type="button" class="step-pill active" data-step="1"><span class="s-num">1</span>3 Homepage Designs</button>
-        <button type="button" class="step-pill" data-step="2"><span class="s-num">2</span>Logo's, Animatie &amp; Iconen</button>
-        <button type="button" class="step-pill" data-step="3"><span class="s-num">3</span>Stemronde &amp; Delen</button>
-      </nav>
-
-      <div class="author-bar" id="author-bar" role="group" aria-label="Wie geeft feedback">
-        <span class="author-lbl" id="author-lbl">Kies jouw naam om te stemmen:</span>
-        <button type="button" class="author-btn" data-author="Roger"><i class="author-dot who-Roger"></i>Roger</button>
-        <button type="button" class="author-btn" data-author="Thijs"><i class="author-dot who-Thijs"></i>Thijs</button>
-        <button type="button" class="author-btn" data-author="Chris"><i class="author-dot who-Chris"></i>Chris</button>
+      <div class="author-bar" id="author-bar">
+        <span class="author-lbl" id="author-lbl">Naam:</span>
+        <button type="button" class="author-btn" data-author="Roger"><i class="author-dot" style="background:#1D4ED8;"></i>Roger</button>
+        <button type="button" class="author-btn" data-author="Thijs"><i class="author-dot" style="background:#0F9D68;"></i>Thijs</button>
+        <button type="button" class="author-btn" data-author="Chris"><i class="author-dot" style="background:#E12D39;"></i>Chris</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-
-    <!-- STAP 1: 3 HOMEPAGE DESIGNS LIVE -->
-    <section class="step-panel active" id="step-1">
-      <div class="vote-banner">
-        <div>
-          <strong class="vb-head">Stap 1: Vergelijk 3 echt verschillende Homepage-Designs (in Huzzo's eigen kleuren)</strong>
-          <p>Elke richting heeft een eigen opbouw, ritme en interactie op basis van onze designbrief, de beste fintech-voorbeelden en hypotheekconcurrenten. Iedereen begint blanco; kies eerst rechtsboven jouw naam als je wilt stemmen.</p>
-        </div>
-        <button type="button" class="btn-primary" id="btn-goto-logos">Bekijk eerst logo's &amp; animatie →</button>
+  <main class="wrap">
+    <!-- TAB 1: 6 COMPLETE HOMEPAGES -->
+    <section class="view-panel active" id="view-showroom">
+      <div class="cue-strip">
+        <span><strong>Kies en mix direct uit de 6 complete pagina's:</strong> klik onder een pagina op <strong>Opzet</strong>, <strong>Logo</strong>, <strong>Icoon</strong> of <strong>Kleuren</strong>, of klik op de pagina zelf om die groot te openen.</span>
+        <span id="copy-ok" style="color:#0F9D68;font-weight:700;"></span>
       </div>
-
-      <div class="design-picker-grid" id="design-picker-grid"></div>
-
-      <div class="card">
-        <div class="frame-bar">
-          <div>
-            <h2 class="sub-title" id="live-design-heading">Live Preview: Design A (Product op het Podium)</h2>
-            <p class="lead" style="font-size:13px;">Wissel rechts tussen Design A, B en C, logo's, het geanimeerde Huis-h icoon en de 4 Huzzo-kleurafwerkingen.</p>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <div class="seg-group">
-              <button type="button" class="seg-btn active" data-vp="desktop">Desktop</button>
-              <button type="button" class="seg-btn" data-vp="mobile">Mobiel (390px)</button>
-            </div>
-            <select id="home-layout-select" class="select-pill" aria-label="Design">
-              <option value="a">Design A: Product op Podium</option>
-              <option value="b">Design B: Zwitsers Bento-Dossier</option>
-              <option value="c">Design C: Quirky &amp; Inkt-Contrast</option>
-            </select>
-            <select id="home-dir-select" class="select-pill" aria-label="Logo"></select>
-            <select id="home-icon-select" class="select-pill" aria-label="Icoon"></select>
-            <select id="home-preset-select" class="select-pill" aria-label="Huzzo afwerking"></select>
-            <select id="home-font-select" class="select-pill" aria-label="Lettertype">
-              <option value="jakarta">Font: Plus Jakarta Sans</option>
-              <option value="outfit">Font: Outfit</option>
-              <option value="sora">Font: Sora</option>
-              <option value="dmsans">Font: DM Sans</option>
-              <option value="bricolage">Font: Bricolage</option>
-            </select>
-            <a href="homepage.html" target="_blank" rel="noopener" id="open-home-link" class="btn-outline">Open apart tabblad</a>
-          </div>
-        </div>
-        <div class="iframe-wrap" id="iframe-wrap">
-          <iframe id="home-frame" title="Huzzo Live Homepage" src=""></iframe>
-        </div>
-      </div>
+      <div class="showroom-grid" id="showroom-grid"></div>
     </section>
 
-    <!-- STAP 2: LOGO'S, GEANIMEERDE HUIS-H, ICONEN & CONCURRENTEN -->
-    <section class="step-panel" id="step-2">
-      <div class="vote-banner">
-        <div>
-          <strong class="vb-head">Stap 2: Vergelijk 6 logo-varianten, het geanimeerde Huis-h icoon &amp; concurrenten</strong>
-          <p>Hier staan pure woordmerken (W1/W2), varianten met het icoon ervoor (W3/W4) en geïntegreerde schuine h-varianten (W5/W6), plus 6 uitwerkingen op het Huis-h icoon.</p>
-        </div>
-      </div>
-
-      <!-- Animated Huis-h Card -->
-      <div class="card" id="anim-showcase-card" style="margin-bottom:18px;">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-          <div>
-            <span class="tag-pill">Bewegend merkdetail</span>
-            <h2 class="sub-title" style="margin-top:6px;">Huis-h in beweging: rode punt valt op de schoorsteen en landt achter de h</h2>
-            <p class="lead" style="font-size:13.5px;">Voor app-start, laadmomenten en het live hypotheekdossier. Klik op een vlak om opnieuw af te spelen.</p>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <span class="who-row" id="anim-who"></span>
-            <button type="button" class="btn-outline" id="btn-replay-anim">Speel opnieuw</button>
-            <button type="button" class="btn-outline" id="btn-toggle-loop">Herhaal: continu</button>
-            <button type="button" class="star-btn" id="btn-star-anim">☆ Kies animatie</button>
-            <button type="button" class="btn-primary" id="btn-anim-live">Bekijk live op homepage →</button>
+    <!-- TAB 2: JOUW MIX LIVE -->
+    <section class="view-panel" id="view-mix">
+      <div class="mix-toolbar">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <button type="button" class="btn-lite" id="btn-back-all">← Alle 6 homepages</button>
+          <div class="seg-group">
+            <button type="button" class="seg-btn active" data-vp="desktop">Desktop</button>
+            <button type="button" class="seg-btn" data-vp="mobile">Mobiel (390px)</button>
           </div>
         </div>
-
-        <div class="anim-stage-grid">
-          <div class="anim-pad light" data-replay-anim="1">
-            <div id="anim-svg-light" style="color:#111318;"></div>
-            <span style="font-size:12px;color:#525866;font-weight:600;">Daglicht (Spierwit)</span>
-          </div>
-          <div class="anim-pad velvet" data-replay-anim="1">
-            <div id="anim-svg-velvet" style="color:#FFFFFF;"></div>
-            <span style="font-size:12px;color:#B4BCCB;font-weight:600;">Avond (Grafiet-Inkt)</span>
-          </div>
-          <div class="anim-pad tile-wrap" data-replay-anim="1">
-            <div class="squircle-preview" id="anim-app-tile"></div>
-            <span style="font-size:12px;color:var(--ink-muted);font-weight:600;">App-start &amp; dossier-tegel</span>
-          </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
+          <select id="mix-layout" class="select-pill" aria-label="Opzet"></select>
+          <select id="mix-dir" class="select-pill" aria-label="Logo"></select>
+          <select id="mix-icon" class="select-pill" aria-label="Icoon"></select>
+          <select id="mix-preset" class="select-pill" aria-label="Kleuren"></select>
+          <select id="mix-font" class="select-pill" aria-label="Font">
+            <option value="jakarta">Plus Jakarta Sans</option>
+            <option value="outfit">Outfit</option>
+            <option value="sora">Sora</option>
+            <option value="dmsans">DM Sans</option>
+            <option value="bricolage">Bricolage</option>
+          </select>
+          <a href="homepage.html" target="_blank" rel="noopener" id="open-mix-tab" class="btn-lite">Open in nieuw tabblad ↗</a>
         </div>
       </div>
 
-      <!-- 6 Wordmark / Lockup Variants -->
-      <div class="card" style="margin-bottom:18px;">
-        <h2 class="sub-title">A. 6 eigen logo-varianten (zuiver woordmerk, icoon ervoor &amp; geïntegreerde schuine h)</h2>
-        <p class="lead" style="font-size:13.5px;">Klik op een kaart om dit logo direct op de live homepage van Stap 1 te laden.</p>
-        <div class="compare-strip" id="compare-strip"></div>
-      </div>
-
-      <!-- 6 Iterated Icons -->
-      <div class="card" style="margin-bottom:18px;">
-        <h2 class="sub-title">B. 6 doorontwikkelde Huis-h iconen (I1 t/m I6)</h2>
-        <p class="lead" style="font-size:13.5px;margin-bottom:12px;">Elk icoon schaalt scherp naar 16px browsertabblad en app-tegel.</p>
-        <div class="grid-3" id="icon-archive-grid"></div>
-      </div>
-
-      <!-- 4 Huzzo Finishes + 5 Fonts -->
-      <div class="eq-2" style="margin-bottom:18px;">
-        <div class="card">
-          <h2 class="sub-title">C. 4 Huzzo-DNA afwerkingen (dicht bij eigen huisstijl)</h2>
-          <p class="lead" style="font-size:13px;margin-bottom:12px;">Spierwit, warm filmpapier, Zwitsers monochroom of grafiet-inkt.</p>
-          <div class="grid-2" style="grid-template-columns:1fr 1fr;gap:12px;" id="finish-grid"></div>
-        </div>
-
-        <div class="card">
-          <h2 class="sub-title">D. 5 lettertypen voor koppen &amp; cijfers</h2>
-          <p class="lead" style="font-size:13px;margin-bottom:12px;">Klik om direct op de live homepage uit Stap 1 te testen.</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="font-grid"></div>
-        </div>
-      </div>
-
-      <!-- Test-Lab + Competitor Analysis -->
-      <div class="eq-2" style="margin-bottom:18px;">
-        <div class="card">
-          <h2 class="sub-title">Test-Lab: iPhone Homescreen naast banken &amp; Funda</h2>
-          <div class="iphone-frame" style="margin-top:12px;">
-            <div class="iphone-top"><span>11:45</span><div class="notch"></div><span>5G 94%</span></div>
-            <div class="app-grid">
-              <div class="app-tile"><div class="app-sq" style="background:#FF6200;color:#FFFFFF;">ING</div><span>ING</span></div>
-              <div class="app-tile"><div class="app-sq" style="background:#000099;color:#FF6200;">Rabo</div><span>Rabobank</span></div>
-              <div class="app-tile"><div class="app-sq" style="background:#F7A100;color:#FFFFFF;">funda</div><span>funda</span></div>
-              <div class="app-tile is-huzzo"><div class="app-sq" id="phone-huzzo-icon"></div><span id="phone-huzzo-lbl">Huzzo</span></div>
-              <div class="app-tile"><div class="app-sq" style="background:#111827;color:#FFFFFF;">R</div><span>Revolut</span></div>
-              <div class="app-tile"><div class="app-sq" style="background:#2F855A;color:#FFFFFF;">bunq</div><span>bunq</span></div>
-              <div class="app-tile"><div class="app-sq" style="background:#004C4C;color:#FACC15;">ABN</div><span>ABN AMRO</span></div>
-              <div class="app-tile"><div class="app-sq" style="background:#C61118;color:#FFFFFF;">Hyp</div><span>Hypotheker</span></div>
-              <div class="app-tile"><div class="app-sq" style="background:#25D366;color:#FFFFFF;">WA</div><span>WhatsApp</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 class="sub-title">Concurrentieanalyse &amp; Benchmark (design, niet alleen kleur)</h2>
-          <table class="comp-table">
-            <thead><tr><th>Merk</th><th>Hoe zij het aanpakken</th><th>Hoe Huzzo Designs A, B en C winnen</th></tr></thead>
-            <tbody>
-              <tr><td><strong>De Hypotheker</strong></td><td>Rood-blauw, grote rekenknop, vestigingen + reviewscore centraal</td><td>Huzzo zet direct het vooraf ingevulde brondossier op het podium</td></tr>
-              <tr><td><strong>Viisi</strong></td><td>Hoogopgeleid zakelijk, adviesgesprek boeken als hoofdactie</td><td>Wel dezelfde diepgang, maar jong en direct zelf controleerbaar</td></tr>
-              <tr><td><strong>Ikbenfrits</strong></td><td>Informeel geel/blauw, dashboard-screenshots om openheid te tonen</td><td>Geen statisch plaatje: echt klikbare controle- en AI-status (Design A/B)</td></tr>
-              <tr><td><strong>Gen H (UK)</strong></td><td>Sterke emotionele hoofdlijn over woonkansen en productblokken</td><td>Zelfde eerlijke hoofdvraag in Design C, plus Nederlandse brondata</td></tr>
-              <tr><td><strong>Revolut + Belastingdienst</strong></td><td>Aantrekkelijk strak design gekoppeld aan vooraf ingevuld gemak</td><td>Monumentale belofte met directe controleerbaarheid zonder formulieren</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="chrome-mock">
-          <div class="chrome-tabs">
-            <div class="c-tab active"><span class="fav16" id="fav-16"></span><span>Huzzo dossier, Nora &amp; Sam</span></div>
-            <div class="c-tab"><span class="fav16" style="background:#F7A100;color:#fff;font-size:9px;font-weight:800;">f</span><span>funda.nl</span></div>
-            <div class="c-tab"><span class="fav16" style="background:#154273;color:#fff;font-size:9px;font-weight:800;">M</span><span>MijnOverheid</span></div>
-          </div>
-          <div class="chrome-url">https://app.huzzo.nl/dossier/nora-en-sam</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STAP 3: STEMRONDE & DELEN -->
-    <section class="step-panel" id="step-3">
-      <div class="vote-banner">
-        <div>
-          <strong class="vb-head">Stap 3: Geef jouw scores en kopieer jouw stem voor #huzzo-design1</strong>
-          <p>Iedereen begint leeg zodat niemand wordt gestuurd. Kies rechtsboven jouw naam (Roger, Thijs of Chris), geef per homepage-design en logo een rapportcijfer (1 tot 5) en kopieer je samenvatting.</p>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" class="btn-outline" id="btn-copy-url">Kopieer vaste link met mijn stem</button>
-          <button type="button" class="btn-primary" id="btn-copy-slack">Kopieer stem voor #huzzo-design1</button>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom:18px;">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
-          <h2 class="sec-title" style="font-size:22px;margin-bottom:0;">Overzicht van onze drieën naast elkaar</h2>
-          <div id="copy-feedback" style="font-size:13px;color:var(--ok);font-weight:700;"></div>
-        </div>
-        <div class="grid-3" id="founder-summary-cards"></div>
-      </div>
-
-      <div class="eq-2">
-        <div class="card">
-          <h2 class="sub-title" id="score-heading">Rapportcijfers Homepage Designs (A, B, C) &amp; Logo's</h2>
-          <p class="lead" style="font-size:13.5px;margin-bottom:14px;">Scoor op 1 tot 5: vertrouwd én jong tegelijk, geen oude hypotheeksite, product op het podium.</p>
-          <div id="vote-cards" style="display:grid;gap:12px;"></div>
-        </div>
-
-        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
-          <div>
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-              <h2 class="sub-title">Feedbackmuur op naam</h2>
-              <div class="seg-group" id="fb-filter-bar">
-                <button type="button" class="seg-btn active" data-fbfilter="all">Alle</button>
-                <button type="button" class="seg-btn" data-fbfilter="Roger">Roger</button>
-                <button type="button" class="seg-btn" data-fbfilter="Thijs">Thijs</button>
-                <button type="button" class="seg-btn" data-fbfilter="Chris">Chris</button>
-              </div>
-            </div>
-
-            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-              <select id="fb-topic-select" class="select-pill" aria-label="Onderwerp">
-                <option value="Design A/B/C">Homepage Design A / B / C</option>
-                <option value="Logo W1-W6">Logo W1 t/m W6</option>
-                <option value="Geanimeerde Huis-h">Geanimeerde Huis-h</option>
-                <option value="Iconen I1-I6">Iconen I1 t/m I6</option>
-                <option value="Algemeen">Algemeen</option>
-              </select>
-              <input id="fb-main-input" class="fb-input" type="text" placeholder="Kies eerst rechtsboven jouw naam...">
-              <button type="button" class="btn-primary" id="fb-main-add">Plaats</button>
-            </div>
-
-            <div id="feedback-wall" style="display:grid;gap:10px;max-height:520px;overflow-y:auto;"></div>
-          </div>
-        </div>
+      <div class="mix-frame-wrap" id="mix-frame-wrap">
+        <iframe id="mix-frame" title="Huzzo Jouw Mix Live" src=""></iframe>
       </div>
     </section>
   </main>
 
-  <!-- Fixed Bottom Guided Bar -->
-  <aside class="guided-bar" aria-label="Navigatiebalk">
-    <div class="guided-inner">
-      <div class="guided-comment">
-        <button type="button" class="ctx-chip" id="bar-ctx" title="Spring naar live homepage">Live: Design A + W3 + I6 + H1</button>
-        <input id="bar-input" class="fb-input" type="text" placeholder="Kies eerst rechtsboven jouw naam om te reageren...">
-        <button type="button" class="btn-outline" id="bar-save">Bewaar</button>
-        <span id="bar-saved-msg" style="font-size:11.5px;color:#0F9D68;font-weight:700;"></span>
-      </div>
-      <div class="guided-progress" id="bar-progress">Nog geen naam gekozen</div>
-      <div class="guided-nav">
-        <button type="button" class="btn-outline" id="btn-prev-step">Vorige</button>
-        <button type="button" class="btn-primary" id="btn-next-step">Volgende: Logo's &amp; Iconen →</button>
+  <aside class="bottom-mix-bar">
+    <div class="bottom-mix-inner">
+      <div class="mix-pills" id="bottom-mix-pills"></div>
+      <div style="display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end;">
+        <input type="text" class="note-in" id="mix-note" placeholder="Korte opmerking bij jouw mix...">
+        <button type="button" class="btn-lite" id="btn-copy-mix">Kopieer mijn mix voor Slack</button>
+        <button type="button" class="btn-dark" id="btn-view-mix">Bekijk jouw mix groot →</button>
       </div>
     </div>
   </aside>
 
 <script>
 (function () {
-  var LAYOUTS = window.HUZZO_LAYOUTS || [];
-  var DIRS = window.HUZZO_DIRS;
+  var SHOWCASE = window.HUZZO_SHOWCASE || [];
+  var DIRS = window.HUZZO_DIRS || {};
   var PRESETS = window.HUZZO_PRESETS || [];
   var ICONS = window.HUZZO_ICON_ARCHIVE || [];
   var DIR_KEYS = ["w1", "w2", "w3", "w4", "w5", "w6"];
-  var FONTS = [
-    { id: "jakarta", name: "Plus Jakarta Sans", css: "\"Plus Jakarta Sans\", sans-serif", note: "Modern geometrisch" },
-    { id: "outfit", name: "Outfit", css: "\"Outfit\", sans-serif", note: "Zacht afgerond" },
-    { id: "sora", name: "Sora", css: "\"Sora\", sans-serif", note: "Strak architecturaal" },
-    { id: "dmsans", name: "DM Sans", css: "\"DM Sans\", sans-serif", note: "Helder neutraal" },
-    { id: "bricolage", name: "Bricolage", css: "\"Bricolage Grotesque\", sans-serif", note: "Karaktervol & jong" }
-  ];
-  var AUTHORS = ["Roger", "Thijs", "Chris"];
 
-  /* 100% Neutrale startstand: NIEMAND heeft vooraf favorieten of cijfers ingevuld */
   var state = {
-    step: 1,
+    view: "showroom",
+    author: "",
     layout: "a",
     dir: "w3",
     icon: "I6",
     preset: "h1",
     font: "jakarta",
     vp: "desktop",
-    fbFilter: "all",
-    author: "",
-    animLoopOnce: false,
-    favLayouts: { Roger: [], Thijs: [], Chris: [] },
-    favLogos: { Roger: [], Thijs: [], Chris: [] },
-    favIcons: { Roger: [], Thijs: [], Chris: [] },
-    favPresets: { Roger: [], Thijs: [], Chris: [] },
-    favFont: { Roger: "", Thijs: "", Chris: "" },
-    votes: {
-      Roger: { a: [0,0,0], b: [0,0,0], c: [0,0,0], w1: [0,0,0], w2: [0,0,0], w3: [0,0,0], w4: [0,0,0], w5: [0,0,0], w6: [0,0,0] },
-      Thijs: { a: [0,0,0], b: [0,0,0], c: [0,0,0], w1: [0,0,0], w2: [0,0,0], w3: [0,0,0], w4: [0,0,0], w5: [0,0,0], w6: [0,0,0] },
-      Chris: { a: [0,0,0], b: [0,0,0], c: [0,0,0], w1: [0,0,0], w2: [0,0,0], w3: [0,0,0], w4: [0,0,0], w5: [0,0,0], w6: [0,0,0] }
-    },
-    comments: []
+    note: ""
   };
 
-  function getLayoutObj(id) {
-    for (var i = 0; i < LAYOUTS.length; i++) if (LAYOUTS[i].id === id) return LAYOUTS[i];
-    return LAYOUTS[0];
-  }
-  function getPreset(id) {
-    var key = window.resolveHuzzoPreset ? window.resolveHuzzoPreset(id) : id;
-    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === key) return PRESETS[i];
-    return PRESETS[0];
-  }
-  function getFont(id) {
-    for (var i = 0; i < FONTS.length; i++) if (FONTS[i].id === id) return FONTS[i];
-    return FONTS[0];
-  }
-  function resolveSvgVars(svg, ink, bg, accent, dot) {
-    return svg
-      .replace(/var\(--dot[^)]*\)/g, dot)
-      .replace(/var\(--accent[^)]*\)/g, accent)
-      .replace(/var\(--bg[^)]*\)/g, bg)
-      .replace(/currentColor/g, ink);
-  }
-
-  function mergeShared(incoming) {
-    if (!incoming || typeof incoming !== "object") return;
-    if (incoming.layout && window.resolveHuzzoLayout) state.layout = window.resolveHuzzoLayout(incoming.layout);
-    if (incoming.dir && window.resolveHuzzoDir) state.dir = window.resolveHuzzoDir(incoming.dir);
-    if (incoming.icon && window.resolveHuzzoIcon) state.icon = window.resolveHuzzoIcon(incoming.icon);
-    if (incoming.preset && window.resolveHuzzoPreset) state.preset = window.resolveHuzzoPreset(incoming.preset);
-    if (incoming.font) state.font = incoming.font;
-    AUTHORS.forEach(function (p) {
-      if (incoming.favLayouts && Array.isArray(incoming.favLayouts[p])) state.favLayouts[p] = incoming.favLayouts[p];
-      if (incoming.favLogos && Array.isArray(incoming.favLogos[p])) state.favLogos[p] = incoming.favLogos[p];
-      if (incoming.favIcons && Array.isArray(incoming.favIcons[p])) state.favIcons[p] = incoming.favIcons[p];
-      if (incoming.favPresets && Array.isArray(incoming.favPresets[p])) state.favPresets[p] = incoming.favPresets[p];
-      if (incoming.favFont && incoming.favFont[p]) state.favFont[p] = incoming.favFont[p];
-      if (incoming.votes && incoming.votes[p]) {
-        Object.keys(state.votes[p]).forEach(function (k) {
-          if (Array.isArray(incoming.votes[p][k])) state.votes[p][k] = incoming.votes[p][k];
-        });
-      }
-    });
-    if (Array.isArray(incoming.comments)) {
-      var seen = {};
-      state.comments.forEach(function (c) { seen[c.id] = true; });
-      incoming.comments.forEach(function (c) {
-        if (c && c.id && !seen[c.id]) { state.comments.push(c); seen[c.id] = true; }
-      });
-    }
-  }
-
   try {
-    var saved = localStorage.getItem("huzzo_r3_neutral_state");
-    if (saved) mergeShared(JSON.parse(saved));
+    var saved = localStorage.getItem("huzzo_showroom_v1");
+    if (saved) {
+      var parsed = JSON.parse(saved);
+      if (parsed.layout) state.layout = window.resolveHuzzoLayout(parsed.layout);
+      if (parsed.dir) state.dir = window.resolveHuzzoDir(parsed.dir);
+      if (parsed.icon) state.icon = window.resolveHuzzoIcon(parsed.icon);
+      if (parsed.preset) state.preset = window.resolveHuzzoPreset(parsed.preset);
+      if (parsed.font) state.font = parsed.font;
+      if (parsed.note) state.note = parsed.note;
+    }
   } catch (e) {}
 
-  if (location.hash.indexOf("#state=") === 0) {
-    try {
-      var parsed = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7)))));
-      mergeShared(parsed);
-    } catch (e) {}
-  }
-
   var qp = new URLSearchParams(location.search);
+  if (qp.get("view") === "mix") state.view = "mix";
   if (qp.get("layout")) state.layout = window.resolveHuzzoLayout(qp.get("layout"));
   if (qp.get("dir")) state.dir = window.resolveHuzzoDir(qp.get("dir"));
   if (qp.get("icon")) state.icon = window.resolveHuzzoIcon(qp.get("icon"));
   if (qp.get("preset")) state.preset = window.resolveHuzzoPreset(qp.get("preset"));
   if (qp.get("font")) state.font = qp.get("font");
-  var stp = Number(qp.get("step"));
-  if (stp >= 1 && stp <= 3) state.step = stp;
 
   function saveState() {
-    try {
-      localStorage.setItem("huzzo_r3_neutral_state", JSON.stringify({
-        layout: state.layout, dir: state.dir, icon: state.icon, preset: state.preset, font: state.font,
-        favLayouts: state.favLayouts, favLogos: state.favLogos, favIcons: state.favIcons,
-        favPresets: state.favPresets, favFont: state.favFont, votes: state.votes, comments: state.comments
-      }));
-    } catch (e) {}
+    try { localStorage.setItem("huzzo_showroom_v1", JSON.stringify(state)); } catch (e) {}
   }
 
-  function requireAuthor() {
-    if (state.author) return true;
-    var ab = document.getElementById("author-bar");
-    if (ab) {
-      ab.classList.add("needs-pick");
-      ab.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      setTimeout(function () { ab.classList.remove("needs-pick"); }, 2200);
+  function findNum(field, val) {
+    for (var i = 0; i < SHOWCASE.length; i++) {
+      if (SHOWCASE[i][field] === val) return "#" + SHOWCASE[i].num;
     }
-    var msg = document.getElementById("bar-saved-msg");
-    if (msg) {
-      msg.textContent = "Kies eerst rechtsboven jouw naam";
-      setTimeout(function () { msg.textContent = ""; }, 2200);
-    }
-    return false;
+    return val;
   }
 
-  function whoBadgesHtml(mapObj, itemId) {
-    var tags = AUTHORS.filter(function (p) {
-      return Array.isArray(mapObj[p]) && mapObj[p].indexOf(itemId) !== -1;
-    }).map(function (p) {
-      return '<span class="who-tag who-' + p + '">' + p[0] + "</span>";
+  function buildUrl(item, embed) {
+    return "homepage.html?layout=" + encodeURIComponent(item.layout) +
+      "&dir=" + encodeURIComponent(item.dir) +
+      "&icon=" + encodeURIComponent(item.icon) +
+      "&preset=" + encodeURIComponent(item.preset) +
+      "&font=" + encodeURIComponent(item.font) +
+      (embed ? "&embed=1" : "");
+  }
+
+  /* Render the 6 Complete Live Homepage Thumbnails once */
+  function mountShowroom() {
+    var grid = document.getElementById("showroom-grid");
+    grid.innerHTML = SHOWCASE.map(function (s) {
+      var urlEmbed = buildUrl(s, true);
+      var urlFull = buildUrl(s, false);
+      return '<div class="page-card">' +
+        '<div class="page-win-bar">' +
+          '<span>#' + s.num + ' ' + s.name + ' (' + (DIRS[s.dir] ? DIRS[s.dir].num : s.dir) + ' + ' + s.icon + ' + ' + s.preset.toUpperCase() + ')</span>' +
+          '<a class="shot-open-link" href="' + urlFull + '" target="_blank" rel="noopener">Open ↗</a>' +
+        '</div>' +
+        '<div class="shot-stage" data-open-full="' + s.num + '">' +
+          '<iframe class="shot-frame" src="' + urlEmbed + '" title="Homepage ' + s.num + '" loading="eager"></iframe>' +
+        '</div>' +
+        '<div class="card-foot">' +
+          '<div class="mix-btns">' +
+            '<button type="button" class="mix-btn" data-pick-field="layout" data-pick-val="' + s.layout + '">Opzet #' + s.num + '</button>' +
+            '<button type="button" class="mix-btn" data-pick-field="dir" data-pick-val="' + s.dir + '">Logo #' + s.num + '</button>' +
+            '<button type="button" class="mix-btn" data-pick-field="icon" data-pick-val="' + s.icon + '">Icoon #' + s.num + '</button>' +
+            '<button type="button" class="mix-btn" data-pick-field="preset" data-pick-val="' + s.preset + '">Kleuren #' + s.num + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
     }).join("");
-    return tags ? ('<span class="who-row">' + tags + "</span>") : "";
+
+    grid.querySelectorAll("[data-open-full]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        var n = Number(el.dataset.openFull);
+        var found = SHOWCASE.filter(function (x) { return x.num === n; })[0];
+        if (!found) return;
+        state.layout = found.layout; state.dir = found.dir; state.icon = found.icon;
+        state.preset = found.preset; state.font = found.font;
+        state.view = "mix";
+        saveState();
+        renderUI();
+        window.scrollTo(0, 0);
+      });
+    });
+
+    grid.querySelectorAll("[data-pick-field]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state[btn.dataset.pickField] = btn.dataset.pickVal;
+        saveState();
+        renderUI();
+      });
+    });
+
+    scaleShowroomFrames();
   }
 
-  function toggleStar(mapObj, itemId) {
-    if (!requireAuthor()) return false;
-    var arr = mapObj[state.author] || [];
-    var idx = arr.indexOf(itemId);
-    if (idx === -1) arr.push(itemId); else arr.splice(idx, 1);
-    mapObj[state.author] = arr;
-    saveState();
-    return true;
+  function scaleShowroomFrames() {
+    document.querySelectorAll(".shot-stage").forEach(function (stage) {
+      var frame = stage.querySelector(".shot-frame");
+      if (!frame) return;
+      var w = stage.clientWidth;
+      if (w > 0) frame.style.transform = "scale(" + (w / 1440) + ")";
+    });
   }
 
-  var homeFrame = document.getElementById("home-frame");
-  var homeFrameInitialized = false;
-
-  function initHomeFrameIfNeeded() {
-    if (!homeFrame || homeFrameInitialized) return;
-    homeFrameInitialized = true;
-    homeFrame.src = "homepage.html?layout=" + encodeURIComponent(state.layout) +
-      "&dir=" + encodeURIComponent(state.dir) +
-      "&icon=" + encodeURIComponent(state.icon) +
-      "&preset=" + encodeURIComponent(state.preset) +
-      "&font=" + encodeURIComponent(state.font) + "&embed=1";
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(scaleShowroomFrames);
+    var gridEl = document.getElementById("showroom-grid");
+    if (gridEl) ro.observe(gridEl);
   }
+  window.addEventListener("resize", scaleShowroomFrames);
 
-  function syncIframe() {
-    initHomeFrameIfNeeded();
-    if (homeFrame && homeFrame.contentWindow) {
-      homeFrame.contentWindow.postMessage({
-        layout: state.layout,
-        dir: state.dir,
-        icon: state.icon,
-        preset: state.preset,
-        font: state.font
+  /* Live Mix Frame with 3-layer sync */
+  var mixFrame = document.getElementById("mix-frame");
+  var mixInitialized = false;
+  function syncMixFrame() {
+    if (!mixFrame) return;
+    if (!mixInitialized) {
+      mixInitialized = true;
+      mixFrame.src = buildUrl(state, true);
+    } else if (mixFrame.contentWindow) {
+      mixFrame.contentWindow.postMessage({
+        layout: state.layout, dir: state.dir, icon: state.icon, preset: state.preset, font: state.font
       }, "*");
     }
-    var openLink = document.getElementById("open-home-link");
-    if (openLink) {
-      openLink.href = "homepage.html?layout=" + encodeURIComponent(state.layout) +
-        "&dir=" + encodeURIComponent(state.dir) +
-        "&icon=" + encodeURIComponent(state.icon) +
-        "&preset=" + encodeURIComponent(state.preset) +
-        "&font=" + encodeURIComponent(state.font);
-    }
-    var lSel = document.getElementById("home-layout-select"); if (lSel) lSel.value = state.layout;
-    var dSel = document.getElementById("home-dir-select"); if (dSel) dSel.value = state.dir;
-    var iSel = document.getElementById("home-icon-select"); if (iSel) iSel.value = state.icon;
-    var pSel = document.getElementById("home-preset-select"); if (pSel) pSel.value = state.preset;
-    var fSel = document.getElementById("home-font-select"); if (fSel) fSel.value = state.font;
+    var openLink = document.getElementById("open-mix-tab");
+    if (openLink) openLink.href = buildUrl(state, false);
   }
-
-  if (homeFrame) homeFrame.addEventListener("load", syncIframe);
+  if (mixFrame) mixFrame.addEventListener("load", syncMixFrame);
   window.addEventListener("message", function (ev) {
-    if (ev.data && ev.data.huzzoHomeReady) syncIframe();
+    if (ev.data && ev.data.huzzoHomeReady) syncMixFrame();
   });
 
-  function renderDesignPicker() {
-    var myLays = state.author ? (state.favLayouts[state.author] || []) : [];
-    document.getElementById("design-picker-grid").innerHTML = LAYOUTS.map(function (lay) {
-      var isAct = state.layout === lay.id;
-      var isFav = myLays.indexOf(lay.id) !== -1;
-      return '<div class="design-pick-card ' + (isAct ? "active" : "") + '" data-pick-layout="' + lay.id + '">' +
-        '<div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
-            '<span class="tag-pill">' + lay.code + '</span>' +
-            whoBadgesHtml(state.favLayouts, lay.id) +
-          '</div>' +
-          '<strong style="font-family:var(--font-display);font-size:18px;display:block;margin-bottom:4px;">' + lay.title + '</strong>' +
-          '<div style="font-size:12px;font-weight:700;color:#1D4ED8;margin-bottom:6px;">' + lay.subtitle + '</div>' +
-          '<p style="font-size:13px;color:var(--ink-muted);line-height:1.45;">' + lay.note + '</p>' +
-        '</div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-          '<span style="font-size:12px;font-weight:700;color:' + (isAct ? "#1D4ED8" : "#525866") + ';">' + (isAct ? "Nu zichtbaar hieronder" : "Klik om live te bekijken") + '</span>' +
-          '<button type="button" class="star-btn ' + (isFav ? "on" : "") + '" data-star-layout="' + lay.id + '">' + (isFav ? "★ " + state.author : "☆ Kies deze") + '</button>' +
-        '</div>' +
-      '</div>';
-    }).join("");
-
-    document.querySelectorAll("[data-pick-layout]").forEach(function (c) {
-      c.addEventListener("click", function (ev) {
-        if (ev.target && ev.target.closest("[data-star-layout]")) return;
-        state.layout = c.dataset.pickLayout; saveState(); renderAll();
-      });
-    });
-    document.querySelectorAll("[data-star-layout]").forEach(function (b) {
-      b.addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        if (toggleStar(state.favLayouts, b.dataset.starLayout)) {
-          state.layout = b.dataset.starLayout;
-          saveState();
-          renderAll();
-        }
-      });
-    });
-
-    var curLay = getLayoutObj(state.layout);
-    document.getElementById("live-design-heading").textContent = "Live Preview: " + curLay.code + " (" + curLay.title + ")";
-  }
-
-  function renderAnimShowcase() {
-    var pr = getPreset(state.preset);
-    var card = document.getElementById("anim-showcase-card");
-    if (!card) return;
-    card.classList.toggle("hz-anim-once", Boolean(state.animLoopOnce));
-
-    document.getElementById("anim-svg-light").innerHTML = resolveSvgVars(window.getHuzzoAnimatedHIcon(74), "#111318", "#FFFFFF", pr.accent, pr.dot);
-    document.getElementById("anim-svg-velvet").innerHTML = resolveSvgVars(window.getHuzzoAnimatedHIcon(74), "#FFFFFF", "#12141B", pr.accent, pr.dot);
-    var tile = document.getElementById("anim-app-tile");
-    tile.style.background = "#111318";
-    tile.style.color = "#FFFFFF";
-    tile.innerHTML = resolveSvgVars(window.getHuzzoAnimatedHIcon(44), "#FFFFFF", "#111318", pr.accent, pr.dot);
-
-    var isFavAnim = state.author && (state.favIcons[state.author] || []).indexOf("I6") !== -1;
-    var btnStarAnim = document.getElementById("btn-star-anim");
-    btnStarAnim.classList.toggle("on", Boolean(isFavAnim));
-    btnStarAnim.textContent = isFavAnim ? ("★ " + state.author) : "☆ Kies animatie";
-    document.getElementById("anim-who").innerHTML = whoBadgesHtml(state.favIcons, "I6");
-    document.getElementById("btn-toggle-loop").textContent = state.animLoopOnce ? "Herhaal: 1x per klik" : "Herhaal: continu";
-  }
-
-  function renderIconArchive() {
-    var myIcons = state.author ? (state.favIcons[state.author] || []) : [];
-    var pr = getPreset(state.preset);
-    document.getElementById("icon-archive-grid").innerHTML = ICONS.map(function (ic) {
-      var isFav = myIcons.indexOf(ic.id) !== -1;
-      var isAct = state.icon === ic.id;
-      var wSvg = resolveSvgVars(ic.svg(40), "#111318", "#FFFFFF", pr.accent, pr.dot);
-      var dSvg = resolveSvgVars(ic.svg(40), "#FFFFFF", "#12141B", pr.accent, pr.dot);
-      return '<div class="icon-card ' + (isAct ? "active " : "") + '" data-pick-icon="' + ic.id + '">' +
-        '<div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;"><strong style="font-size:13.5px;">' + ic.name + '</strong><div style="display:inline-flex;align-items:center;gap:4px;">' + (isAct ? '<span class="tag-pill">Actief</span>' : "") + whoBadgesHtml(state.favIcons, ic.id) + '</div></div>' +
-          '<div class="icon-stage-pair"><div class="icon-pad w">' + wSvg + '</div><div class="icon-pad d">' + dSvg + '</div></div>' +
-          '<p style="font-size:12.5px;color:var(--ink-muted);margin-top:9px;">' + ic.note + '</p>' +
-        '</div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="tag-pill">' + ic.tag + '</span><button type="button" class="star-btn ' + (isFav ? "on" : "") + '" data-star-icon="' + ic.id + '">' + (isFav ? "★ " + state.author : "☆ Kies deze") + '</button></div>' +
-      '</div>';
-    }).join("");
-
-    document.querySelectorAll("[data-pick-icon]").forEach(function (card) {
-      card.addEventListener("click", function (ev) {
-        if (ev.target && ev.target.closest("[data-star-icon]")) return;
-        state.icon = card.dataset.pickIcon; saveState(); renderAll();
-      });
-    });
-    document.querySelectorAll("[data-star-icon]").forEach(function (b) {
-      b.addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        if (toggleStar(state.favIcons, b.dataset.starIcon)) {
-          state.icon = b.dataset.starIcon; saveState(); renderAll();
-        }
-      });
-    });
-  }
-
-  function renderFinishesAndFonts() {
-    var myPr = state.author ? (state.favPresets[state.author] || []) : [];
-    document.getElementById("finish-grid").innerHTML = PRESETS.map(function (pr) {
-      var isAct = state.preset === pr.id;
-      var isFav = myPr.indexOf(pr.id) !== -1;
-      return '<div class="finish-card ' + (isAct ? "active" : "") + '" data-pick-preset="' + pr.id + '">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-          '<strong>' + pr.code + ' ' + pr.name + '</strong>' + whoBadgesHtml(state.favPresets, pr.id) +
-        '</div>' +
-        '<div style="height:44px;border-radius:10px;border:1px solid rgba(17,19,24,0.12);background:' + pr.bg + ';display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:' + pr.ink + ';">' +
-          '<span style="font-weight:800;font-size:13px;">huzzo<span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:' + pr.dot + ';margin-left:1px;"></span></span>' +
-          '<span style="padding:3px 9px;border-radius:999px;font-size:10px;font-weight:700;background:' + pr.cta + ';color:' + pr.ctaInk + ';">Knop</span>' +
-        '</div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-          '<span style="font-size:11.5px;color:var(--ink-muted);">' + pr.note + '</span>' +
-          '<button type="button" class="star-btn ' + (isFav ? "on" : "") + '" style="padding:5px 10px;font-size:11.5px;" data-star-preset="' + pr.id + '">' + (isFav ? "★" : "☆") + '</button>' +
-        '</div>' +
-      '</div>';
-    }).join("");
-
-    document.querySelectorAll("[data-pick-preset]").forEach(function (c) {
-      c.addEventListener("click", function (ev) {
-        if (ev.target && ev.target.closest("[data-star-preset]")) return;
-        state.preset = c.dataset.pickPreset; saveState(); renderAll();
-      });
-    });
-    document.querySelectorAll("[data-star-preset]").forEach(function (b) {
-      b.addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        if (toggleStar(state.favPresets, b.dataset.starPreset)) {
-          state.preset = b.dataset.starPreset; saveState(); renderAll();
-        }
-      });
-    });
-
-    document.getElementById("font-grid").innerHTML = FONTS.map(function (f) {
-      var isAct = state.font === f.id;
-      return '<button type="button" class="font-card ' + (isAct ? "active" : "") + '" data-pick-font="' + f.id + '">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11.5px;font-weight:700;color:var(--ink-muted);">' + f.name + '</span>' + (isAct ? '<span class="tag-pill">Actief</span>' : '') + '</div>' +
-        '<div style="font-family:' + f.css + ';font-weight:800;font-size:18px;letter-spacing:-0.03em;">Zeker weten</div>' +
-        '<div style="font-size:11px;color:var(--ink-muted);">' + f.note + '</div>' +
-      '</button>';
-    }).join("");
-    document.querySelectorAll("[data-pick-font]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        state.font = b.dataset.pickFont;
-        if (state.author) state.favFont[state.author] = b.dataset.pickFont;
-        saveState();
-        renderAll();
-      });
-    });
-  }
-
-  function renderStep3() {
-    document.getElementById("founder-summary-cards").innerHTML = AUTHORS.map(function (p) {
-      var lays = (state.favLayouts[p] || []).map(function (id) { return getLayoutObj(id).code; }).join(", ") || "nog geen stem";
-      var logos = (state.favLogos[p] || []).map(function (k) {
-        var rk = window.resolveHuzzoDir(k);
-        return DIRS[rk].num + " " + DIRS[rk].name;
-      }).join(", ") || "nog geen stem";
-      var icons = (state.favIcons[p] || []).join(", ") || "nog geen stem";
-      var colors = (state.favPresets[p] || []).map(function (id) { return getPreset(id).code; }).join(", ") || "nog geen stem";
-      var commCount = state.comments.filter(function (c) { return c.author === p; }).length;
-      return '<div class="meta-box" style="margin-bottom:0;background:var(--card);border-width:' + (p === state.author ? "2px" : "1px") + ';border-color:' + (p === state.author ? "#1D4ED8" : "var(--border)") + ';">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:15px;"><i class="author-dot who-' + p + '"></i>' + p + '</span><span class="tag-pill">' + commCount + ' opmerkingen</span></div>' +
-        '<p style="font-size:13px;"><strong>Homepage Design:</strong> ' + lays + '</p>' +
-        '<p style="font-size:13px;"><strong>Logo:</strong> ' + logos + '</p>' +
-        '<p style="font-size:13px;"><strong>Iconen &amp; Kleur:</strong> ' + icons + ' | ' + colors + '</p>' +
-      '</div>';
-    }).join("");
-
-    var whoTitle = state.author ? ("als " + state.author) : "(kies eerst rechtsboven jouw naam)";
-    document.getElementById("score-heading").textContent = "Rapportcijfers (1 tot 5) " + whoTitle;
-    var labels = ["Vertrouwd én jong tegelijk", "Geen oude hypotheeksite", "Product op het podium"];
-    var cur = state.author ? state.votes[state.author] : null;
-    var itemsToScore = LAYOUTS.map(function (l) { return { id: l.id, title: l.code + ": " + l.title, sub: l.subtitle }; })
-      .concat(DIR_KEYS.map(function (k) { return { id: k, title: DIRS[k].num + ": " + DIRS[k].name, sub: DIRS[k].family }; }));
-
-    document.getElementById("vote-cards").innerHTML = itemsToScore.map(function (item) {
-      var arr = (cur && cur[item.id]) ? cur[item.id] : [0, 0, 0];
-      var sum = (arr[0] || 0) + (arr[1] || 0) + (arr[2] || 0);
-      var rows = labels.map(function (lbl, idx) {
-        var btns = [1, 2, 3, 4, 5].map(function (n) {
-          return '<button type="button" class="s-btn ' + (arr[idx] === n ? "active" : "") + '" data-vk="' + item.id + '" data-qi="' + idx + '" data-val="' + n + '">' + n + "</button>";
-        }).join("");
-        return '<div class="score-row"><span>' + lbl + '</span><div class="score-btns">' + btns + "</div></div>";
-      }).join("");
-      return '<div class="meta-box" style="margin-bottom:0;background:var(--card-alt);">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div><strong>' + item.title + '</strong><span style="display:block;font-size:11.5px;color:var(--ink-muted);">' + item.sub + '</span></div><span class="tag-pill">' + sum + "/15</span></div>" +
-        rows + "</div>";
-    }).join("");
-
-    document.querySelectorAll(".s-btn").forEach(function (b) {
-      b.addEventListener("click", function () {
-        if (!requireAuthor()) return;
-        state.votes[state.author][b.dataset.vk][Number(b.dataset.qi)] = Number(b.dataset.val);
-        saveState();
-        renderStep3();
-      });
-    });
-
-    document.getElementById("fb-main-input").placeholder = state.author ? ("Schrijf feedback als " + state.author + "...") : "Kies eerst rechtsboven jouw naam...";
-    var items = state.comments.filter(function (c) { return state.fbFilter === "all" || c.author === state.fbFilter; });
-    document.getElementById("feedback-wall").innerHTML = items.length ? items.slice().reverse().map(function (c) {
-      var safeText = String(c.text || "").replace(/</g, "&lt;");
-      return '<div class="fb-item">' +
-        '<div class="fb-head"><div style="display:flex;align-items:center;gap:6px;"><span class="who-tag who-' + c.author + '">' + c.author + '</span><span class="tag-pill">' + c.topic + '</span></div><span style="color:var(--ink-muted);">' + c.time + '</span></div>' +
-        '<div style="font-size:13.5px;">' + safeText + '</div>' +
-      '</div>';
-    }).join("") : '<p style="font-size:13px;color:var(--ink-muted);">Nog geen opmerkingen geplaatst. Iedereen begint blanco.</p>';
-  }
-
-  function addComment(topic, text) {
-    if (!requireAuthor()) return false;
-    var clean = String(text || "").trim();
-    if (!clean) return false;
-    var now = new Date();
-    var hh = String(now.getHours()).padStart(2, "0");
-    var mm = String(now.getMinutes()).padStart(2, "0");
-    state.comments.push({
-      id: "c" + Date.now() + Math.floor(Math.random() * 999),
-      author: state.author,
-      topic: topic,
-      text: clean,
-      time: "15 dec " + hh + ":" + mm
-    });
-    saveState();
-    return true;
-  }
-
-  function renderAll() {
-    var d = DIRS[state.dir] || DIRS.w3;
-    var pr = getPreset(state.preset);
-    var lay = getLayoutObj(state.layout);
-    document.documentElement.setAttribute("data-dir", d.id);
-    document.documentElement.setAttribute("data-surface", "light");
-
-    document.querySelectorAll(".step-pill").forEach(function (b) {
-      var n = Number(b.dataset.step);
-      b.classList.toggle("active", n === state.step);
-      b.classList.toggle("done", n < state.step);
-    });
-    document.querySelectorAll(".step-panel").forEach(function (p) { p.classList.toggle("active", p.id === "step-" + state.step); });
+  function renderUI() {
+    document.querySelectorAll(".v-tab").forEach(function (t) { t.classList.toggle("active", t.dataset.view === state.view); });
+    document.querySelectorAll(".view-panel").forEach(function (p) { p.classList.toggle("active", p.id === "view-" + state.view); });
     document.querySelectorAll(".author-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.author === state.author); });
-    document.getElementById("author-lbl").textContent = state.author ? "Actief als:" : "Kies eerst jouw naam:";
 
-    /* 6 Logo Cards in Step 2 */
-    var myLogos = state.author ? (state.favLogos[state.author] || []) : [];
-    document.getElementById("compare-strip").innerHTML = DIR_KEYS.map(function (k) {
-      var item = DIRS[k];
-      var isFavL = myLogos.indexOf(k) !== -1;
-      var wmW = resolveSvgVars(item.wordmarkSvg(22), "#111318", "#FFFFFF", pr.accent, pr.dot);
-      var wmD = resolveSvgVars(item.wordmarkSvg(22), "#FFFFFF", "#12141B", pr.accent, pr.dot);
-      return '<div class="cmp-card ' + (k === state.dir ? "active" : "") + '" data-pick-card="' + k + '">' +
-        '<div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;"><span class="tag-pill">' + item.family + '</span>' + whoBadgesHtml(state.favLogos, k) + '</div>' +
-          '<strong style="font-size:15px;display:block;margin-bottom:8px;">' + item.num + ". " + item.name + '</strong>' +
-          '<div class="cmp-dual">' +
-            '<div class="cmp-stage w">' + wmW + '</div>' +
-            '<div class="cmp-stage d">' + wmD + '</div>' +
-          '</div>' +
-          '<p style="font-size:12px;color:var(--ink-muted);margin-top:8px;">' + item.subtitle + '</p>' +
-        '</div>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-          '<span style="font-size:11.5px;font-weight:700;color:' + (k === state.dir ? "#1D4ED8" : "var(--ink-muted)") + ';">' + (k === state.dir ? "Actief op live homepage" : "Klik om live te testen") + '</span>' +
-          '<button type="button" class="star-btn ' + (isFavL ? "on" : "") + '" data-star-logo="' + k + '">' + (isFavL ? "★ " + state.author : "☆ Kies deze") + "</button>" +
-        '</div>' +
-      '</div>';
-    }).join("");
-
-    document.querySelectorAll("[data-pick-card]").forEach(function (c) {
-      c.addEventListener("click", function (ev) {
-        if (ev.target && ev.target.closest("[data-star-logo]")) return;
-        state.dir = c.dataset.pickCard; saveState(); renderAll();
-      });
-    });
-    document.querySelectorAll("[data-star-logo]").forEach(function (b) {
-      b.addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        if (toggleStar(state.favLogos, b.dataset.starLogo)) {
-          state.dir = b.dataset.starLogo; saveState(); renderAll();
-        }
-      });
+    document.querySelectorAll("[data-pick-field]").forEach(function (btn) {
+      var act = state[btn.dataset.pickField] === btn.dataset.pickVal;
+      btn.classList.toggle("picked", act);
     });
 
-    /* Step 2 Test-Lab vectors */
-    var tileBg = "#111318";
-    var pSq = document.getElementById("phone-huzzo-icon");
-    pSq.style.background = tileBg; pSq.style.color = "#FFFFFF";
-    pSq.innerHTML = resolveSvgVars(window.getHuzzoIconSvg(state.icon, 32), "#FFFFFF", tileBg, pr.accent, pr.dot);
-    document.getElementById("phone-huzzo-lbl").textContent = "Huzzo " + state.icon;
-    var f16 = document.getElementById("fav-16");
-    f16.style.background = tileBg; f16.style.color = "#FFFFFF";
-    f16.innerHTML = resolveSvgVars(window.getHuzzoIconSvg(state.icon, 12), "#FFFFFF", tileBg, pr.accent, pr.dot);
+    var lSel = document.getElementById("mix-layout"); if (lSel) lSel.value = state.layout;
+    var dSel = document.getElementById("mix-dir"); if (dSel) dSel.value = state.dir;
+    var iSel = document.getElementById("mix-icon"); if (iSel) iSel.value = state.icon;
+    var pSel = document.getElementById("mix-preset"); if (pSel) pSel.value = state.preset;
+    var fSel = document.getElementById("mix-font"); if (fSel) fSel.value = state.font;
 
-    /* Bottom Bar */
-    document.getElementById("bar-ctx").textContent = "Live: " + lay.code + " + " + d.num + " + " + state.icon + " + " + pr.code;
-    document.getElementById("bar-input").placeholder = state.author ? ("Snelle opmerking als " + state.author + "...") : "Kies eerst rechtsboven jouw naam om te reageren...";
-    if (state.author) {
-      var myComm = state.comments.filter(function (c) { return c.author === state.author; }).length;
-      document.getElementById("bar-progress").textContent = state.author + ": " + (state.favLayouts[state.author] || []).length + " designs, " + (state.favLogos[state.author] || []).length + " logo, " + myComm + " notes";
-    } else {
-      document.getElementById("bar-progress").textContent = "Blanco stemstand (kies rechtsboven jouw naam)";
-    }
-    document.getElementById("btn-prev-step").style.visibility = state.step === 1 ? "hidden" : "visible";
-    var nextLabels = {
-      1: "Volgende: Logo's & Iconen →",
-      2: "Volgende: Stemronde & Delen →",
-      3: "Kopieer mijn stem voor #huzzo-design1"
-    };
-    document.getElementById("btn-next-step").textContent = nextLabels[state.step];
+    document.getElementById("bottom-mix-pills").innerHTML =
+      '<span style="color:#525866;">Jouw mix:</span>' +
+      '<span class="mix-tag">Opzet ' + findNum("layout", state.layout) + '</span>' +
+      '<span class="mix-tag">Logo ' + findNum("dir", state.dir) + ' (' + (DIRS[state.dir] ? DIRS[state.dir].num : state.dir) + ')</span>' +
+      '<span class="mix-tag">Icoon ' + findNum("icon", state.icon) + ' (' + state.icon + ')</span>' +
+      '<span class="mix-tag">Kleuren ' + findNum("preset", state.preset) + ' (' + state.preset.toUpperCase() + ')</span>';
 
-    renderDesignPicker();
-    renderAnimShowcase();
-    renderIconArchive();
-    renderFinishesAndFonts();
-    renderStep3();
-    syncIframe();
+    document.getElementById("btn-view-mix").textContent = state.view === "mix" ? "← Terug naar alle 6" : "Bekijk jouw mix groot →";
+    syncMixFrame();
+    if (state.view === "showroom") scaleShowroomFrames();
   }
 
-  function copySlackSummary() {
-    if (!requireAuthor()) return;
-    var p = state.author;
-    var lays = (state.favLayouts[p] || []).map(function (id) { return getLayoutObj(id).code + " (" + getLayoutObj(id).title + ")"; }).join(", ") || "geen";
-    var logos = (state.favLogos[p] || []).map(function (k) {
-      var rk = window.resolveHuzzoDir(k);
-      return DIRS[rk].num + " " + DIRS[rk].name;
-    }).join(", ") || "geen";
-    var icons = (state.favIcons[p] || []).join(", ") || "geen";
-    var colors = (state.favPresets[p] || []).map(function (id) { return getPreset(id).code + " " + getPreset(id).name; }).join(", ") || "geen";
-    var notes = state.comments.filter(function (c) { return c.author === p; }).map(function (c) { return "- [" + c.topic + "] " + c.text; }).join("\n");
-    var txt = "Stem van " + p + " (Huzzo Designreview):\n- Homepage Design: " + lays + "\n- Logo: " + logos + "\n- Iconen: " + icons + "\n- Kleurafwerking: " + colors + (notes ? "\nOpmerkingen:\n" + notes : "");
-    if (navigator.clipboard) navigator.clipboard.writeText(txt);
-    document.getElementById("copy-feedback").textContent = "Stem van " + p + " gekopieerd voor #huzzo-design1.";
-    document.getElementById("bar-saved-msg").textContent = "Gekopieerd voor #huzzo-design1";
-    setTimeout(function () { document.getElementById("bar-saved-msg").textContent = ""; }, 2200);
-  }
+  /* Populate Mix Dropdowns */
+  document.getElementById("mix-layout").innerHTML = SHOWCASE.map(function (s) {
+    return '<option value="' + s.layout + '">Opzet #' + s.num + ': ' + s.name + '</option>';
+  }).join("");
+  document.getElementById("mix-dir").innerHTML = DIR_KEYS.map(function (k) {
+    return '<option value="' + k + '">Logo ' + findNum("dir", k) + ' (' + DIRS[k].num + ' ' + DIRS[k].name + ')</option>';
+  }).join("");
+  document.getElementById("mix-icon").innerHTML = ICONS.map(function (ic) {
+    return '<option value="' + ic.id + '">Icoon ' + findNum("icon", ic.id) + ' (' + ic.name + ')</option>';
+  }).join("");
+  document.getElementById("mix-preset").innerHTML = PRESETS.map(function (pr) {
+    return '<option value="' + pr.id + '">Kleuren ' + findNum("preset", pr.id) + ' (' + pr.name + ')</option>';
+  }).join("");
 
-  /* Wiring */
-  document.querySelectorAll(".step-pill").forEach(function (b) {
-    b.addEventListener("click", function () { state.step = Number(b.dataset.step); renderAll(); window.scrollTo(0, 0); });
+  ["mix-layout", "mix-dir", "mix-icon", "mix-preset", "mix-font"].forEach(function (id) {
+    var mapKey = { "mix-layout": "layout", "mix-dir": "dir", "mix-icon": "icon", "mix-preset": "preset", "mix-font": "font" }[id];
+    document.getElementById(id).addEventListener("change", function () {
+      state[mapKey] = this.value;
+      saveState();
+      renderUI();
+    });
   });
-  document.getElementById("btn-goto-logos").addEventListener("click", function () {
-    state.step = 2; renderAll(); window.scrollTo(0, 0);
+
+  document.querySelectorAll(".v-tab").forEach(function (t) {
+    t.addEventListener("click", function () { state.view = t.dataset.view; saveState(); renderUI(); window.scrollTo(0, 0); });
+  });
+  document.getElementById("btn-back-all").addEventListener("click", function () {
+    state.view = "showroom"; saveState(); renderUI(); window.scrollTo(0, 0);
+  });
+  document.getElementById("btn-view-mix").addEventListener("click", function () {
+    state.view = state.view === "mix" ? "showroom" : "mix"; saveState(); renderUI(); window.scrollTo(0, 0);
   });
   document.querySelectorAll(".author-btn").forEach(function (b) {
-    b.addEventListener("click", function () { state.author = b.dataset.author; renderAll(); });
+    b.addEventListener("click", function () { state.author = b.dataset.author; saveState(); renderUI(); });
   });
-
-  document.getElementById("btn-replay-anim").addEventListener("click", renderAnimShowcase);
-  document.querySelectorAll("[data-replay-anim]").forEach(function (el) { el.addEventListener("click", renderAnimShowcase); });
-  document.getElementById("btn-toggle-loop").addEventListener("click", function () { state.animLoopOnce = !state.animLoopOnce; renderAnimShowcase(); });
-  document.getElementById("btn-star-anim").addEventListener("click", function () {
-    if (toggleStar(state.favIcons, "I6")) { state.icon = "I6"; saveState(); renderAll(); }
-  });
-  document.getElementById("btn-anim-live").addEventListener("click", function () {
-    state.icon = "I6"; state.step = 1; saveState(); renderAll(); window.scrollTo(0, 0);
-  });
-
-  document.getElementById("btn-prev-step").addEventListener("click", function () {
-    if (state.step > 1) { state.step -= 1; renderAll(); window.scrollTo(0, 0); }
-  });
-  document.getElementById("btn-next-step").addEventListener("click", function () {
-    if (state.step < 3) { state.step += 1; renderAll(); window.scrollTo(0, 0); }
-    else { copySlackSummary(); }
-  });
-
-  document.getElementById("bar-ctx").addEventListener("click", function () {
-    state.step = 1; renderAll(); window.scrollTo(0, 0);
-  });
-  document.getElementById("bar-save").addEventListener("click", function () {
-    var inp = document.getElementById("bar-input");
-    var lay = getLayoutObj(state.layout);
-    var d = DIRS[state.dir] || DIRS.w3;
-    if (addComment(lay.code + " + " + d.num, inp.value)) {
-      inp.value = ""; renderAll();
-      document.getElementById("bar-saved-msg").textContent = "Opgeslagen als " + state.author;
-      setTimeout(function () { document.getElementById("bar-saved-msg").textContent = ""; }, 2000);
-    }
-  });
-  document.getElementById("fb-main-add").addEventListener("click", function () {
-    var inp = document.getElementById("fb-main-input");
-    var top = document.getElementById("fb-topic-select").value;
-    if (addComment(top, inp.value)) { inp.value = ""; renderAll(); }
-  });
-
-  document.querySelectorAll("[data-fbfilter]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      state.fbFilter = b.dataset.fbfilter;
-      document.querySelectorAll("[data-fbfilter]").forEach(function (x) { x.classList.toggle("active", x.dataset.fbfilter === state.fbFilter); });
-      renderStep3();
-    });
-  });
-
-  var lSel = document.getElementById("home-layout-select");
-  if (lSel) lSel.addEventListener("change", function () { state.layout = this.value; saveState(); renderAll(); });
-  var dSel = document.getElementById("home-dir-select");
-  if (dSel) {
-    dSel.innerHTML = DIR_KEYS.map(function (k) {
-      return '<option value="' + k + '">Logo ' + DIRS[k].num + ": " + DIRS[k].name + "</option>";
-    }).join("");
-    dSel.addEventListener("change", function () { state.dir = this.value; saveState(); renderAll(); });
-  }
-  var iSel = document.getElementById("home-icon-select");
-  if (iSel) {
-    iSel.innerHTML = ICONS.map(function (ic) { return '<option value="' + ic.id + '">Icoon ' + ic.name + "</option>"; }).join("");
-    iSel.addEventListener("change", function () { state.icon = this.value; saveState(); renderAll(); });
-  }
-  var pSel = document.getElementById("home-preset-select");
-  if (pSel) {
-    pSel.innerHTML = PRESETS.map(function (pr) { return '<option value="' + pr.id + '">' + pr.code + " " + pr.name + "</option>"; }).join("");
-    pSel.addEventListener("change", function () { state.preset = this.value; saveState(); renderAll(); });
-  }
-  var fSel = document.getElementById("home-font-select");
-  if (fSel) fSel.addEventListener("change", function () {
-    state.font = this.value;
-    if (state.author) state.favFont[state.author] = this.value;
-    saveState(); renderAll();
-  });
-
   document.querySelectorAll("[data-vp]").forEach(function (b) {
     b.addEventListener("click", function () {
       state.vp = b.dataset.vp;
       document.querySelectorAll("[data-vp]").forEach(function (x) { x.classList.toggle("active", x.dataset.vp === state.vp); });
-      document.getElementById("iframe-wrap").classList.toggle("mobile", state.vp === "mobile");
+      document.getElementById("mix-frame-wrap").classList.toggle("mobile", state.vp === "mobile");
     });
   });
 
-  document.getElementById("btn-copy-url").addEventListener("click", function () {
-    if (!requireAuthor()) return;
-    var payload = btoa(unescape(encodeURIComponent(JSON.stringify({
-      layout: state.layout, dir: state.dir, icon: state.icon, preset: state.preset, font: state.font,
-      favLayouts: state.favLayouts, favLogos: state.favLogos, favIcons: state.favIcons,
-      favPresets: state.favPresets, favFont: state.favFont, votes: state.votes, comments: state.comments
-    }))));
-    var url = location.href.split("#")[0] + "#state=" + payload;
-    location.hash = "state=" + payload;
-    if (navigator.clipboard) navigator.clipboard.writeText(url);
-    document.getElementById("copy-feedback").textContent = "Vaste link met stem van " + state.author + " gekopieerd.";
-  });
-  document.getElementById("btn-copy-slack").addEventListener("click", copySlackSummary);
+  var noteInput = document.getElementById("mix-note");
+  noteInput.value = state.note || "";
+  noteInput.addEventListener("input", function () { state.note = this.value; saveState(); });
 
-  renderAll();
+  document.getElementById("btn-copy-mix").addEventListener("click", function () {
+    var who = state.author || "Onbekend (kies naam)";
+    var url = location.href.split("?")[0].split("#")[0] + "?view=mix&layout=" + state.layout + "&dir=" + state.dir + "&icon=" + state.icon + "&preset=" + state.preset + "&font=" + state.font;
+    var txt = "Mijn Huzzo Homepage Mix (" + who + "):\n- Opzet: " + findNum("layout", state.layout) + "\n- Logo: " + findNum("dir", state.dir) + " (" + DIRS[state.dir].num + " " + DIRS[state.dir].name + ")\n- Icoon: " + findNum("icon", state.icon) + " (" + state.icon + ")\n- Kleuren: " + findNum("preset", state.preset) + " (" + state.preset.toUpperCase() + ")" + (state.note ? "\nOpmerking: " + state.note : "") + "\nLive bekijken: " + url;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    var ok = document.getElementById("copy-ok");
+    if (ok) { ok.textContent = "Jouw mix gekopieerd voor Slack."; setTimeout(function () { ok.textContent = ""; }, 2400); }
+    this.textContent = "Gekopieerd";
+    var self = this;
+    setTimeout(function () { self.textContent = "Kopieer mijn mix voor Slack"; }, 2000);
+  });
+
+  mountShowroom();
+  renderUI();
 })();
 </script>
 </body>

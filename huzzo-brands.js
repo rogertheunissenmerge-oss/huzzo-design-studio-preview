@@ -1,26 +1,20 @@
 /* Huzzo Bespoke Brand Systems, Huzzo-DNA & 3 Design-Architectuurrichtingen (15 dec 2026) */
 window.HUZZO_LAYOUTS = [
-  {
-    id: "a",
-    code: "Design A",
-    title: "Product op het Podium",
-    subtitle: "Revolut x Vooraf Ingevuld (Brief p. 4, 12, 15)",
-    note: "Monumentale typografie bovenin (weinig woorden, één ding groot) en daaronder meteen het interactieve 6-stappen dossier waarin je controleert in plaats van invult."
-  },
-  {
-    id: "b",
-    code: "Design B",
-    title: "Zwitsers Bento-Dossier",
-    subtitle: "Awwwards Fintech x Brief-grid precisie",
-    note: "Strak architectonisch raster met directe bron-verificatie, transparante 32-aanbieders-spreiding en jouw eigen AI (MCP) zij aan zij boven de vouw."
-  },
-  {
-    id: "c",
-    code: "Design C",
-    title: "Quirky & Inkt-Contrast",
-    subtitle: "Room for the quirky (Brief p. 13 & 14)",
-    note: "Menselijke vriend-aan-de-keukentafel toon naast een diep grafiet-inkt rekenpaneel dat ook eerlijk durft te zeggen: wacht nog even."
-  }
+  { id: "a", code: "Design A", title: "Licht & Leefstijl", subtitle: "Loftbeeld + zwevende cijfers", img: "assets/lifestyle-hero.jpg" },
+  { id: "b", code: "Design B", title: "Architectuur & Rust", subtitle: "Full-bleed gevel + Klopt-balk", img: "assets/hero-architecture.jpg" },
+  { id: "c", code: "Design C", title: "Modernist & Contrast", subtitle: "Split foto + inkt reality-check", img: "assets/hero-pine.jpg" },
+  { id: "d", code: "Design D", title: "Product op het Podium", subtitle: "Grote belofte + 6-stappen dossier", img: "assets/lifestyle-living.jpg" },
+  { id: "e", code: "Design E", title: "Woonbeleving & Terras", subtitle: "Dakterras + zwevende hoofdkaart", img: "assets/lifestyle-terrace.jpg" },
+  { id: "f", code: "Design F", title: "Bento & Sleutels", subtitle: "Bento-raster met foto's + AI", img: "assets/calm-morning.jpg" }
+];
+
+window.HUZZO_SHOWCASE = [
+  { num: 1, name: "Licht & Leefstijl", layout: "a", dir: "w3", icon: "I6", preset: "h1", font: "jakarta" },
+  { num: 2, name: "Architectuur & Rust", layout: "b", dir: "w5", icon: "I1", preset: "h2", font: "outfit" },
+  { num: 3, name: "Modernist & Contrast", layout: "c", dir: "w2", icon: "I4", preset: "h3", font: "bricolage" },
+  { num: 4, name: "Product op het Podium", layout: "d", dir: "w1", icon: "I3", preset: "h4", font: "jakarta" },
+  { num: 5, name: "Woonbeleving & Terras", layout: "e", dir: "w4", icon: "I2", preset: "h5", font: "dmsans" },
+  { num: 6, name: "Bento & Sleutels", layout: "f", dir: "w6", icon: "I5", preset: "h6", font: "sora" }
 ];
 
 window.HUZZO_DIRS = {
@@ -178,7 +172,7 @@ window.HUZZO_DIRS = {
 };
 
 window.resolveHuzzoLayout = function (id) {
-  return (id === "a" || id === "b" || id === "c") ? id : "a";
+  return (id === "a" || id === "b" || id === "c" || id === "d" || id === "e" || id === "f") ? id : "a";
 };
 
 window.resolveHuzzoDir = function (id) {
@@ -259,42 +253,56 @@ window.getHuzzoIconSvg = function (iconId, size) {
 };
 
 window.HUZZO_PRESETS = [
-  /* 4 Gedisciplineerde Huzzo-DNA Kleurafwerkingen (dicht bij eigen huisstijl uit Design Brief p. 4, 6 & 13) */
+  /* 6 Huzzo-DNA Kleurafwerkingen (#1 t/m #6, dicht bij eigen huisstijl) */
   {
     id: "h1", code: "H1", group: "licht", groupLabel: "Daglicht",
-    name: "Huzzo Zuiver (Spierwit + Inkt)", note: "Spierwit uit de basis, diep inkt, koningsblauw accent en de rode bakenpunt",
+    name: "Spierwit & Inkt", note: "Spierwit, diep inkt, Huzzo-blauw accent en rode bakenpunt",
     glow1: "rgba(29,78,216,0.07)", glow2: "rgba(225,45,57,0.05)", bg: "#FFFFFF", soft: "#F7F8FA", card: "#FFFFFF",
     ink: "#111318", muted: "#525866", border: "#E4E7EC",
     accent: "#1D4ED8", cta: "#111318", ctaInk: "#FFFFFF", dot: "#E12D39", dark: false
   },
   {
     id: "h2", code: "H2", group: "licht", groupLabel: "Daglicht",
-    name: "Huzzo Papier & Film (Brief p. 4)", note: "Warm papier uit de huidige productfilm, Huzzo-blauw knop en frisse rode punt",
+    name: "Warm Papier & Huzzo-blauw", note: "Warm papier uit de productfilm, Huzzo-blauw knop en rode punt",
     glow1: "rgba(29,78,216,0.06)", glow2: "rgba(224,58,47,0.05)", bg: "#FAF8F4", soft: "#F3EFE8", card: "#FFFFFF",
     ink: "#141518", muted: "#5A5B63", border: "#E7E2D8",
     accent: "#1E40AF", cta: "#1E40AF", ctaInk: "#FFFFFF", dot: "#E03A2F", dark: false
   },
   {
-    id: "h3", code: "H3", group: "licht", groupLabel: "Daglicht",
-    name: "Huzzo Architectuur (Monochroom)", note: "Zwitserse helderheid: puur zwart-wit met alléén de rode Huzzo-punt als kleuraccent",
+    id: "h3", code: "H3", group: "avond", groupLabel: "Avond",
+    name: "Diep Grafiet-Inkt", note: "Diep grafiet-inkt van pagina 13 uit de brief met spierwit en rode punt",
+    glow1: "rgba(29,78,216,0.16)", glow2: "rgba(240,68,56,0.10)", bg: "#12141B", soft: "#1A1D27", card: "#202430",
+    ink: "#F8FAFC", muted: "#B4BCCB", border: "rgba(255,255,255,0.13)",
+    accent: "#60A5FA", cta: "#FFFFFF", ctaInk: "#12141B", dot: "#F04438", dark: true
+  },
+  {
+    id: "h4", code: "H4", group: "licht", groupLabel: "Daglicht",
+    name: "Zwitsers Monochroom", note: "Zwitserse helderheid: zwart-wit met alléén de rode Huzzo-punt",
     glow1: "rgba(17,19,24,0.04)", glow2: "rgba(217,38,50,0.05)", bg: "#FFFFFF", soft: "#F6F6F7", card: "#FFFFFF",
     ink: "#111318", muted: "#565B66", border: "#E2E4E9",
     accent: "#111318", cta: "#111318", ctaInk: "#FFFFFF", dot: "#D92632", dark: false
   },
   {
-    id: "h4", code: "H4", group: "avond", groupLabel: "Avond (Brief p. 13)",
-    name: "Huzzo Avond (Grafiet-Inkt)", note: "Het diepe grafiet-inkt van pagina 13 uit jullie brief voor rust na 22:00",
-    glow1: "rgba(29,78,216,0.16)", glow2: "rgba(240,68,56,0.10)", bg: "#12141B", soft: "#1A1D27", card: "#202430",
-    ink: "#F8FAFC", muted: "#B4BCCB", border: "rgba(255,255,255,0.13)",
-    accent: "#60A5FA", cta: "#FFFFFF", ctaInk: "#12141B", dot: "#F04438", dark: true
+    id: "h5", code: "H5", group: "licht", groupLabel: "Daglicht",
+    name: "Zacht Zandwit & Marine", note: "Warm zandwit met koningsblauw accent en diep marine ink",
+    glow1: "rgba(29,78,216,0.08)", glow2: "rgba(225,45,57,0.04)", bg: "#FCFBF9", soft: "#F4F1EC", card: "#FFFFFF",
+    ink: "#0F1F3D", muted: "#4A5975", border: "#E6E1D8",
+    accent: "#1D4ED8", cta: "#0F1F3D", ctaInk: "#FFFFFF", dot: "#E12D39", dark: false
+  },
+  {
+    id: "h6", code: "H6", group: "licht", groupLabel: "Daglicht",
+    name: "Helder IJsblauw & Inkt", note: "Spierwit met lichte hemelsblauwe gloed, marine-inkt en rode punt",
+    glow1: "rgba(2,132,199,0.10)", glow2: "rgba(225,45,57,0.04)", bg: "#FFFFFF", soft: "#F5F9FE", card: "#FFFFFF",
+    ink: "#0B1B3D", muted: "#495E80", border: "#DBE7F5",
+    accent: "#0284C7", cta: "#0B1B3D", ctaInk: "#FFFFFF", dot: "#E12D39", dark: false
   }
 ];
 
 window.resolveHuzzoPreset = function (presetId) {
   var alias = {
-    p01: "h1", p02: "h2", p03: "h3", p04: "h1", p05: "h1", p06: "h2", p07: "h4", p08: "h4",
-    k01: "h1", k05: "h2", k08: "h1", k09: "h4",
-    v01: "h1", v06: "h2", v16: "h4"
+    p01: "h1", p02: "h2", p03: "h4", p04: "h6", p05: "h1", p06: "h2", p07: "h3", p08: "h3",
+    k01: "h1", k05: "h2", k08: "h6", k09: "h3",
+    v01: "h6", v06: "h2", v16: "h3"
   };
   var key = alias[presetId] || presetId;
   var list = window.HUZZO_PRESETS || [];

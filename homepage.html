@@ -63,10 +63,55 @@
   html[data-layout="a"] .hero-design-a { display: block; }
   html[data-layout="b"] .hero-design-b { display: block; }
   html[data-layout="c"] .hero-design-c { display: block; }
+  html[data-layout="d"] .hero-design-d { display: block; }
+  html[data-layout="e"] .hero-design-e { display: block; }
+  html[data-layout="f"] .hero-design-f { display: block; }
 
-  /* Design A: Product op het Podium (Revolut x Vooraf Ingevuld) */
+  /* Layout B: Architectuur & Rust Full-Bleed Canvas */
+  .arch-banner {
+    position: relative; margin: 22px 0 54px; border-radius: 28px; overflow: hidden;
+    min-height: 600px; border: 1px solid var(--border); box-shadow: var(--shadow-card);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .arch-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+  .arch-scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(98deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.90) 42%, rgba(255, 255, 255, 0.14) 76%, transparent 100%);
+  }
+  html[data-surface="schemer"] .arch-scrim {
+    background: linear-gradient(98deg, rgba(18, 20, 27, 0.96) 0%, rgba(18, 20, 27, 0.88) 44%, rgba(18, 20, 27, 0.18) 78%, transparent 100%);
+  }
+  .arch-inner { position: relative; z-index: 2; padding: 48px 44px 28px; max-width: 600px; }
+  .arch-dock {
+    position: relative; z-index: 2; padding: 0 28px 26px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .arch-pill-card {
+    background: #FFFFFF; color: #111318; border-radius: 18px; padding: 15px 18px;
+    border: 1px solid rgba(17, 19, 24, 0.10); box-shadow: 0 18px 36px -10px rgba(17, 19, 24, 0.22);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+
+  /* Layout C: Modernist 50/50 Photo + Charcoal Ink Split */
+  .split-ink-hero {
+    display: grid; grid-template-columns: 1fr 1fr; margin: 22px 0 54px; border-radius: 28px;
+    overflow: hidden; min-height: 615px; border: 1px solid var(--border); box-shadow: var(--shadow-card);
+  }
+  .split-ink-photo { position: relative; min-height: 440px; }
+  .split-ink-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+  .split-ink-float {
+    position: absolute; top: 22px; left: 22px; background: #FFFFFF; color: #111318;
+    border-radius: 14px; padding: 10px 14px; display: inline-flex; align-items: center; gap: 9px;
+    font-size: 13px; font-weight: 700; box-shadow: 0 14px 28px rgba(17, 19, 24, 0.20);
+  }
+  .split-ink-panel {
+    background: #12141B; color: #F8FAFC; padding: 44px 40px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+  }
+
+  /* Layout D: Product op het Podium (Revolut x Vooraf Ingevuld) */
   .hero-a-head {
-    max-width: 820px; margin: 0 auto; text-align: center; padding: 48px 0 30px;
+    max-width: 820px; margin: 0 auto; text-align: center; padding: 44px 0 28px;
   }
   .hero-a-title {
     font-family: var(--font-display); font-size: clamp(2.65rem, 4.9vw, 4.35rem);
@@ -85,7 +130,7 @@
   }
   .hero-a-ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
   .stage-win-a {
-    max-width: 1080px; margin: 0 auto 56px; background: var(--card); border: 1px solid var(--border);
+    max-width: 1080px; margin: 0 auto 54px; background: var(--card); border: 1px solid var(--border);
     border-radius: 24px; box-shadow: 0 28px 60px -18px rgba(17, 19, 24, 0.14); overflow: hidden;
   }
   .win-a-bar {
@@ -108,49 +153,45 @@
     padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
   }
 
-  /* Design B: Zwitsers Editorial & Bento-Architectuur */
+  /* Layout E: Woonbeleving & Terras Panorama + Zwevende Hoofdkaart */
+  .terrace-hero-wrap { padding: 20px 0 54px; }
+  .terrace-panorama {
+    position: relative; height: 390px; border-radius: 28px; overflow: hidden;
+    border: 1px solid var(--border); box-shadow: var(--shadow-card);
+  }
+  .terrace-panorama img { width: 100%; height: 100%; object-fit: cover; object-position: center 34%; display: block; }
+  .terrace-float-card {
+    position: relative; z-index: 4; max-width: 1080px; margin: -92px auto 0;
+    background: #FFFFFF; color: #111318; border-radius: 24px; padding: 30px 34px;
+    border: 1px solid rgba(17, 19, 24, 0.10); box-shadow: 0 26px 56px -14px rgba(17, 19, 24, 0.22);
+    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center;
+  }
+
+  /* Layout F: Visual Photo + UI Bento Mosaic */
   .hero-b-grid {
-    display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 28px; align-items: stretch; padding: 44px 0 56px;
+    display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: stretch; padding: 40px 0 54px;
   }
-  .hero-b-left {
-    display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
-    padding-right: 12px;
-  }
+  .hero-b-left { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding-right: 10px; }
   .mono-kicker {
     font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em;
     color: var(--ink-muted); text-transform: uppercase;
   }
-  .bento-hero-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-  }
+  .bento-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .b-cell {
     background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px;
     display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
   }
+  .b-cell.photo-cell { padding: 0; overflow: hidden; min-height: 175px; position: relative; }
+  .b-cell.photo-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .b-cell.photo-cell .photo-pill {
+    position: absolute; bottom: 10px; left: 10px; background: #FFFFFF; color: #111318;
+    padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    box-shadow: 0 6px 14px rgba(17,19,24,0.18);
+  }
   .b-cell.span-2 { grid-column: span 2; }
   .b-cell.ink-cell { background: #12141B; color: #F8FAFC; border-color: rgba(255,255,255,0.12); }
 
-  /* Design C: Quirky Kinetic & Inkt-Contrast */
-  .hero-c-grid {
-    display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 40px; align-items: center; padding: 46px 0 58px;
-  }
-  .c-badge-mark {
-    display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px;
-    background: var(--card); border: 1px solid var(--border); margin-bottom: 18px; font-size: 13px; font-weight: 700;
-  }
-  .c-title {
-    font-family: "Bricolage Grotesque", var(--font-display); font-size: clamp(2.6rem, 4.5vw, 4.05rem);
-    font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; color: var(--ink); margin-bottom: 18px;
-  }
-  .c-title .orange-dot {
-    display: inline-block; width: 0.19em; height: 0.19em; border-radius: 50%;
-    background: var(--dot); margin-left: 0.06em; color: transparent; overflow: hidden; line-height: 0; vertical-align: 0.02em;
-  }
-  .reality-stage {
-    background: #12141B; color: #F8FAFC; border-radius: 24px; padding: 26px;
-    border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 28px 58px -16px rgba(12, 14, 22, 0.42);
-    display: flex; flex-direction: column; gap: 18px;
-  }
+  /* Shared C/B interactive pills */
   .rc-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
   .rc-tab {
     padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
@@ -362,7 +403,8 @@
 
   @media (max-width: 980px) {
     .hero, .dossier-grid, .split-living, .lenders-wrap, .terrace-split,
-    .win-a-body, .hero-b-grid, .hero-c-grid { grid-template-columns: 1fr; }
+    .win-a-body, .hero-b-grid, .split-ink-hero, .arch-dock, .terrace-float-card { grid-template-columns: 1fr; }
+    .terrace-float-card { margin-top: -36px; padding: 22px; }
     .bento-4 { grid-template-columns: 1fr 1fr; }
     .bento-hero-grid { grid-template-columns: 1fr; }
     .b-cell.span-2 { grid-column: span 1; }
@@ -408,17 +450,141 @@
   <main class="hero-ambient">
     <div class="wrap">
 
-      <!-- DESIGN A: Product op het Podium (Revolut x Vooraf Ingevuld) -->
+      <!-- LAYOUT A (#1): Licht & Leefstijl -->
       <div class="hero-design hero-design-a">
-        <div class="hero-a-head">
-          <div class="hero-badge" style="margin-bottom:18px;">
-            <span class="hero-badge-dot"></span>
-            <span>Zonder bank-belang</span>
-            <span aria-hidden="true">|</span>
-            <span>Direct uit UWV, Belastingdienst &amp; Kadaster</span>
+        <div class="hero">
+          <div>
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              <span>Zonder bank-belang</span>
+              <span aria-hidden="true">|</span>
+              <span>Direct uit UWV, Belastingdienst &amp; Kadaster</span>
+            </div>
+            <h1 class="hero-title">Het grootste besluit van je leven. Zeker <span style="white-space:nowrap;">weten<span class="orange-dot">.</span></span></h1>
+            <p class="hero-lead">Huzzo haalt jouw gegevens direct uit de bron, rekent alle 32 aanbieders door en zet je eigen hypotheekdossier klaar.</p>
+            <div class="hero-ctas">
+              <a href="#start" class="btn-cta lg">Maak een account</a>
+              <a href="#product" class="btn-sec">Bekijk jouw dossier</a>
+            </div>
+            <div class="source-bar" aria-label="Bronnen">
+              <span class="source-label">Uit de bron:</span>
+              <span class="source-chip"><i></i>UWV</span>
+              <span class="source-chip"><i></i>Belastingdienst</span>
+              <span class="source-chip"><i></i>Kadaster</span>
+              <span class="source-chip"><i></i>MijnDUO</span>
+              <span class="source-chip"><i></i>Eigen AI</span>
+            </div>
           </div>
-          <h1 class="hero-a-title">Het grootste besluit van je leven. Zeker weten<span class="orange-dot">.</span></h1>
-          <p class="hero-a-lead">Huzzo haalt jouw gegevens uit de bron, rekent alle 32 aanbieders door en zet je hypotheekdossier klaar. Jij controleert en beslist.</p>
+
+          <div class="hero-media-stage">
+            <div class="hero-photo-card">
+              <img src="assets/lifestyle-hero.jpg" alt="Stel lacht samen in hun lichte nieuwe Nederlandse woning">
+            </div>
+            <div class="hud-card hud-top">
+              <div class="hud-row">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="hud-mark-box" id="hero-hud-mark-a"></div>
+                  <span class="hud-cap">Maximaal indicatief</span>
+                </div>
+                <span class="hud-ok">Bron: UWV</span>
+              </div>
+              <div class="hud-val tabular-nums" id="hero-max-val-a">€ 468.500</div>
+              <div class="hud-sub">Dossier Nora &amp; Sam, direct gecontroleerd</div>
+            </div>
+            <div class="hud-card hud-bot">
+              <div class="hud-row">
+                <span class="hud-cap">Netto maandlast indicatief</span>
+                <span class="hud-cap tabular-nums" style="color:var(--accent-strong);font-weight:700;">10 jaar vast 3,61%</span>
+              </div>
+              <div class="hud-val tabular-nums" id="hero-net-val-a">€ 1.536 / mnd</div>
+              <div class="hud-bar"><div class="hud-bar-fill"></div></div>
+              <div class="hud-sub">Alle 32 aanbieders zonder verborgen sturing</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYOUT B (#2): Architectuur & Rust (Full-Bleed) -->
+      <div class="hero-design hero-design-b">
+        <div class="arch-banner">
+          <img class="arch-bg" src="assets/hero-architecture.jpg" alt="Zonnig Nederlands woonhuis in helder ochtendlicht">
+          <div class="arch-scrim"></div>
+          <div class="arch-inner">
+            <div class="hero-badge" style="margin-bottom:18px;">
+              <span class="hero-badge-dot"></span>
+              <span>AFM-vergunning in aanvraag</span>
+              <span aria-hidden="true">|</span>
+              <span>32 aanbieders</span>
+            </div>
+            <h1 class="hero-title" style="font-size:clamp(2.5rem,4.3vw,3.85rem);">Eén dossier. Je hele hypotheekleven. Van <span style="white-space:nowrap;">jou<span class="orange-dot">.</span></span></h1>
+            <p class="hero-lead" style="margin-bottom:24px;">Geen losse formulieren invullen. Controleer wat al uit UWV en Kadaster klaarstaat.</p>
+            <div class="hero-ctas" style="margin-bottom:0;">
+              <a href="#start" class="btn-cta lg">Start jouw dossier</a>
+              <a href="#product" class="btn-sec">Bekijk momenten</a>
+            </div>
+          </div>
+          <div class="arch-dock">
+            <div class="arch-pill-card">
+              <div style="display:flex;align-items:center;gap:10px;"><div class="hud-mark-box" id="hero-hud-mark-b"></div><div><div style="font-size:11.5px;color:#525866;">UWV Inkomen</div><strong class="tabular-nums">€ 104.500 / jr</strong></div></div>
+              <button type="button" class="pill-klopt confirmed js-b-klopt">Klopt</button>
+            </div>
+            <div class="arch-pill-card">
+              <div><div style="font-size:11.5px;color:#525866;">Kadaster Koopsom</div><strong class="tabular-nums">€ 455.000</strong></div>
+              <button type="button" class="pill-klopt confirmed js-b-klopt">Klopt</button>
+            </div>
+            <div class="arch-pill-card">
+              <div><div style="font-size:11.5px;color:#525866;">Netto maandlast (10 jr)</div><strong class="tabular-nums" id="hero-net-val-b">€ 1.536 / mnd</strong></div>
+              <span style="font-size:11.5px;font-weight:700;color:#0F9D68;">3,61%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYOUT C (#3): Modernist & Contrast (Split Foto + Grafiet-Inkt) -->
+      <div class="hero-design hero-design-c">
+        <div class="split-ink-hero">
+          <div class="split-ink-photo">
+            <img src="assets/hero-pine.jpg" alt="Modernistische Nederlandse woning in warm zonlicht">
+            <div class="split-ink-float">
+              <span id="hero-hud-mark-c" style="display:inline-flex;align-items:center;"></span>
+              <span>Bronnen live: UWV &amp; Kadaster</span>
+            </div>
+          </div>
+          <div class="split-ink-panel">
+            <div>
+              <div class="mono-kicker" style="color:#94A3B8;margin-bottom:14px;">EERLIJK REKENWERK VOORDAT JE BIEDT</div>
+              <h1 style="font-family:'Bricolage Grotesque',var(--font-display);font-size:clamp(2.35rem,3.8vw,3.45rem);font-weight:800;line-height:1.03;letter-spacing:-0.035em;margin-bottom:14px;">Weten waar je staat. Voordat je <span style="white-space:nowrap;">biedt<span style="color:var(--dot);">.</span></span></h1>
+              <p style="font-size:15px;color:#CBD5E1;line-height:1.55;">Iedereen aan tafel verdient aan de deal. Jij koopt één keer. Huzzo rekent alles eerlijk door, ook als even wachten slimmer is.</p>
+            </div>
+            <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;">
+              <div class="rc-tabs" id="rc-tabs">
+                <button type="button" class="rc-tab active" data-rc="0">Bod € 455.000</button>
+                <button type="button" class="rc-tab" data-rc="1">Overbieden +€ 25k</button>
+                <button type="button" class="rc-tab" data-rc="2">Even wachten</button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div><div style="font-size:12px;color:#94A3B8;" id="rc-k1">Maximaal uit UWV</div><div style="font-family:var(--font-display);font-size:26px;font-weight:800;" class="tabular-nums" id="rc-v1">€ 468.500</div></div>
+                <div><div style="font-size:12px;color:#94A3B8;" id="rc-k2">Netto maandlast</div><div style="font-family:var(--font-display);font-size:26px;font-weight:800;" class="tabular-nums" id="rc-v2">€ 1.536 / mnd</div></div>
+              </div>
+              <div class="rc-verdict" id="rc-verdict">Past ruim met € 420 / mnd buffer over</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <a href="#start" class="btn-cta lg" style="background:#FFFFFF;color:#12141B;">Start jouw dossier</a>
+              <span style="font-size:12.5px;color:#94A3B8;">Alle 32 aanbieders zonder sturing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYOUT D (#4): Product op het Podium -->
+      <div class="hero-design hero-design-d">
+        <div class="hero-a-head">
+          <div class="hero-badge" style="margin-bottom:16px;">
+            <span class="hero-badge-dot"></span>
+            <span>Controleren, niet invullen</span>
+          </div>
+          <h1 class="hero-a-title">Het grootste besluit van je leven. Zeker <span style="white-space:nowrap;">weten<span class="orange-dot">.</span></span></h1>
+          <p class="hero-a-lead">Jouw vooraf ingevulde dossier direct op tafel, met alle 32 aanbieders en je eigen AI.</p>
           <div class="hero-a-ctas">
             <a href="#start" class="btn-cta lg">Maak een account</a>
             <a href="#product" class="btn-sec">Bekijk alle 8 momenten</a>
@@ -428,7 +594,7 @@
         <div class="stage-win-a">
           <div class="win-a-bar">
             <div style="display:flex;align-items:center;gap:10px;">
-              <div class="hud-mark-box" id="hero-hud-mark-a"></div>
+              <div class="hud-mark-box" id="hero-hud-mark-d"></div>
               <strong style="font-size:14px;">Dossier Nora &amp; Sam</strong>
               <span class="hud-ok">Bron-gecontroleerd</span>
             </div>
@@ -449,8 +615,8 @@
                 <span class="hud-cap tabular-nums" style="font-weight:700;color:var(--accent-strong);" id="win-a-rate">10 jaar vast 3,61%</span>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-                <div><div class="hud-cap">Maximaal indicatief</div><div class="hud-val tabular-nums" id="hero-max-val-a">€ 468.500</div></div>
-                <div><div class="hud-cap">Netto maandlast</div><div class="hud-val tabular-nums" id="hero-net-val-a">€ 1.536 / mnd</div></div>
+                <div><div class="hud-cap">Maximaal indicatief</div><div class="hud-val tabular-nums" id="hero-max-val-d">€ 468.500</div></div>
+                <div><div class="hud-cap">Netto maandlast</div><div class="hud-val tabular-nums" id="hero-net-val-d">€ 1.536 / mnd</div></div>
               </div>
               <div>
                 <div class="hud-bar"><div class="hud-bar-fill" id="win-a-fill" style="width:76%;"></div></div>
@@ -461,107 +627,78 @@
         </div>
       </div>
 
-      <!-- DESIGN B: Zwitsers Editorial & Bento-Architectuur -->
-      <div class="hero-design hero-design-b">
-        <div class="hero-b-grid">
-          <div class="hero-b-left">
-            <div>
-              <div class="mono-kicker" style="margin-bottom:14px;">01 / VOORAF INGEVULD HYPOTHEEKDOSSIER</div>
-              <h1 class="hero-title" style="font-size:clamp(2.35rem,3.8vw,3.45rem);">Eén dossier. Je hele hypotheekleven. Van jou<span class="orange-dot">.</span></h1>
-              <p class="hero-lead" style="margin-bottom:24px;">Controleer wat al uit UWV, Belastingdienst en Kadaster is opgehaald. Werk zelf door in alle rust, of laat je eigen AI meelezen.</p>
-              <div class="hero-ctas">
-                <a href="#start" class="btn-cta lg">Start jouw dossier</a>
-                <a href="#product" class="btn-sec">Bekijk rekenwerk</a>
-              </div>
-            </div>
-            <div style="padding-top:18px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:18px;font-size:12.5px;color:var(--ink-muted);">
-              <span><strong style="color:var(--ink);">AFM-vergunning in aanvraag</strong></span>
-              <span>Alle 32 aanbieders in beeld</span>
-              <span>Geen verborgen sturing</span>
-            </div>
+      <!-- LAYOUT E (#5): Woonbeleving & Terras Panorama + Zwevende Hoofdkaart -->
+      <div class="hero-design hero-design-e">
+        <div class="terrace-hero-wrap">
+          <div class="terrace-panorama">
+            <img src="assets/lifestyle-terrace.jpg" alt="Stel proost op hun zonnige Nederlandse dakterras">
           </div>
-
-          <div class="bento-hero-grid">
-            <div class="b-cell span-2">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-                <div style="display:flex;align-items:center;gap:10px;">
-                  <div class="hud-mark-box" id="hero-hud-mark-b"></div>
-                  <div><div class="mono-kicker">DOSSIER NORA &amp; SAM</div><strong style="font-size:15px;">Controleren, niet invullen</strong></div>
-                </div>
-                <span class="hud-ok">Bronnen live</span>
+          <div class="terrace-float-card">
+            <div>
+              <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;">
+                <div class="hud-mark-box" id="hero-hud-mark-e"></div>
+                <span style="font-size:12.5px;font-weight:700;color:#525866;">JOUW HUZZO, BLIJFT VAN JOU</span>
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                <div class="src-row-a"><div><div style="font-size:11px;color:var(--ink-muted);">UWV Loonheffing</div><strong class="tabular-nums">€ 104.500 / jr</strong></div><button type="button" class="pill-klopt confirmed js-b-klopt">Klopt</button></div>
-                <div class="src-row-a"><div><div style="font-size:11px;color:var(--ink-muted);">Kadaster Koopsom</div><strong class="tabular-nums">€ 455.000</strong></div><button type="button" class="pill-klopt confirmed js-b-klopt">Klopt</button></div>
+              <h1 style="font-family:var(--font-display);font-size:clamp(2.1rem,3.4vw,3.1rem);font-weight:800;line-height:1.05;letter-spacing:-0.03em;margin-bottom:10px;">Een nieuw huis voelt licht. Je hypotheek <span style="white-space:nowrap;">ook<span style="color:var(--dot);">.</span></span></h1>
+              <p style="font-size:15px;color:#525866;line-height:1.55;">Alle cijfers uit de bron op één plek en altijd mee te nemen naar een volgend huis of verbouwing.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;background:#F7F8FA;padding:18px;border-radius:16px;border:1px solid #E4E7EC;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <span style="font-size:12.5px;color:#525866;">Indicatief max.</span>
+                <strong style="font-family:var(--font-display);font-size:24px;" class="tabular-nums">€ 468.500</strong>
               </div>
-            </div>
-
-            <div class="b-cell">
-              <div class="mono-kicker">02 / ALLE AANBIEDERS</div>
-              <div class="hud-val tabular-nums" id="hero-net-val-b">€ 1.536 / mnd</div>
-              <div style="font-size:12.5px;color:var(--ink-muted);">10 jr vast vanaf 3,61% over 32 verstrekkers, inclusief partijen zonder aanstelling.</div>
-            </div>
-
-            <div class="b-cell ink-cell">
-              <div class="mono-kicker" style="color:#94A3B8;">03 / EIGEN AI (MCP)</div>
-              <div style="font-family:var(--font-mono);font-size:12px;line-height:1.5;color:#E2E8F0;">huzzo.dossier.check()<br><span style="color:#34D399;">buffer_na_koop: +€ 420/mnd</span></div>
-              <div style="font-size:12px;color:#CBD5E1;">Claude of ChatGPT kijkt desgewenst mee.</div>
-            </div>
-
-            <div class="b-cell span-2" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;">
-              <div><div class="mono-kicker">8 HYPOTHEEKMOMENTEN</div><div style="font-size:13.5px;font-weight:700;">Eerste huis, zzp, verbouwen, oversluiten of rente die afloopt</div></div>
-              <a href="#product" class="btn-outline" style="padding:7px 14px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;font-weight:700;">Test eigen cijfers ↓</a>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <span style="font-size:12.5px;color:#525866;">Netto maandlast (3,61%)</span>
+                <strong style="font-family:var(--font-display);font-size:20px;" class="tabular-nums">€ 1.536 / mnd</strong>
+              </div>
+              <a href="#start" class="btn-cta" style="width:100%;">Start je eigen dossier</a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- DESIGN C: Quirky Kinetic & Eerlijk Anti-Bank Contrast -->
-      <div class="hero-design hero-design-c">
-        <div class="hero-c-grid">
-          <div>
-            <div class="c-badge-mark">
-              <span id="hero-hud-mark-c" style="display:inline-flex;align-items:center;"></span>
-              <span>Slimme vriend aan de keukentafel</span>
+      <!-- LAYOUT F (#6): Visual Photo + UI Bento Mosaic -->
+      <div class="hero-design hero-design-f">
+        <div class="hero-b-grid">
+          <div class="hero-b-left">
+            <div>
+              <div class="mono-kicker" style="margin-bottom:14px;">VOOR MENSEN DIE ZELF WILLEN KIJKEN</div>
+              <h1 class="hero-title" style="font-size:clamp(2.45rem,4vw,3.6rem);">Sleutels in zicht. Cijfers uit de <span style="white-space:nowrap;">bron<span class="orange-dot">.</span></span></h1>
+              <p class="hero-lead" style="margin-bottom:24px;">Controleer wat al uit UWV, Belastingdienst en Kadaster klaarstaat en reken door met je eigen AI.</p>
+              <div class="hero-ctas">
+                <a href="#start" class="btn-cta lg">Start jouw dossier</a>
+                <a href="#product" class="btn-sec">Bekijk voorbeelden</a>
+              </div>
             </div>
-            <h1 class="c-title">Weten waar je staat. Voordat je biedt<span class="orange-dot">.</span></h1>
-            <p class="hero-lead">Iedereen aan tafel verdient aan de deal. Jij koopt één keer. Huzzo haalt je brondata op, rekent alle aanbieders eerlijk door en zegt het ook als nog even wachten beter is.</p>
-            <div class="hero-ctas">
-              <a href="#start" class="btn-cta lg">Check jouw situatie</a>
-              <a href="#product" class="btn-sec">Speel met eigen geld</a>
-            </div>
-            <div class="source-bar" aria-label="Bronnen">
-              <span class="source-label">Uit de bron:</span>
-              <span class="source-chip"><i></i>UWV</span>
-              <span class="source-chip"><i></i>Belastingdienst</span>
-              <span class="source-chip"><i></i>Kadaster</span>
-              <span class="source-chip"><i></i>MijnDUO</span>
-              <span class="source-chip"><i></i>Eigen AI</span>
+            <div style="padding-top:18px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:18px;font-size:12.5px;color:var(--ink-muted);">
+              <span><strong style="color:var(--ink);">AFM-vergunning in aanvraag</strong></span>
+              <span>32 geldverstrekkers</span>
+              <span>Ook voor zzp en oversluiten</span>
             </div>
           </div>
 
-          <div class="reality-stage">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-              <strong style="font-size:14px;color:#FFFFFF;">Eerlijke Reality-Check (Nora &amp; Sam)</strong>
-              <span class="mono-kicker" style="color:#94A3B8;">BRIEFKADER PAG. 13</span>
+          <div class="bento-hero-grid">
+            <div class="b-cell photo-cell">
+              <img src="assets/calm-morning.jpg" alt="Huissleutels in zacht Nederlands ochtendlicht">
+              <span class="photo-pill">Eerste sleutel of volgend huis</span>
             </div>
-            <div class="rc-tabs" id="rc-tabs">
-              <button type="button" class="rc-tab active" data-rc="0">Bod € 455.000</button>
-              <button type="button" class="rc-tab" data-rc="1">Overbieden +€ 25k</button>
-              <button type="button" class="rc-tab" data-rc="2">Even wachten</button>
+            <div class="b-cell photo-cell">
+              <img src="assets/dossier-object.jpg" alt="Architecturaal hypotheekdossier op licht bureau">
+              <span class="photo-pill">Jouw blijvende dossier</span>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px;border-radius:16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);">
-              <div>
-                <div style="font-size:12px;color:#94A3B8;" id="rc-k1">Maximaal uit UWV</div>
-                <div style="font-family:var(--font-display);font-size:28px;font-weight:800;color:#FFFFFF;" class="tabular-nums" id="rc-v1">€ 468.500</div>
+            <div class="b-cell">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div class="hud-mark-box" id="hero-hud-mark-f"></div>
+                <span class="hud-ok">Bron live</span>
               </div>
-              <div>
-                <div style="font-size:12px;color:#94A3B8;" id="rc-k2">Netto maandlast</div>
-                <div style="font-family:var(--font-display);font-size:28px;font-weight:800;color:#FFFFFF;" class="tabular-nums" id="rc-v2">€ 1.536 / mnd</div>
-              </div>
+              <div class="hud-val tabular-nums" style="font-size:23px;">€ 468.500</div>
+              <div style="font-size:12px;color:var(--ink-muted);">UWV + Kadaster geverifieerd</div>
             </div>
-            <div class="rc-verdict" id="rc-verdict">Past ruim met € 420 / mnd buffer over</div>
-            <div style="font-size:13px;color:#CBD5E1;line-height:1.5;" id="rc-note">Ook zonder extra spaargeld houd je maandelijks lucht. Alle 32 aanbieders blijven in beeld zonder sturing.</div>
+            <div class="b-cell ink-cell">
+              <div class="mono-kicker" style="color:#94A3B8;">EIGEN AI (MCP)</div>
+              <div style="font-family:var(--font-mono);font-size:12px;line-height:1.45;color:#E2E8F0;">huzzo.check()<br><span style="color:#34D399;">buffer: +€ 420 / mnd</span></div>
+              <div style="font-size:12px;color:#CBD5E1;">Claude of ChatGPT leest veilig mee.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -718,9 +855,12 @@
     <div class="dock-head"><span>Design &amp; merk testen</span><button type="button" class="dock-toggle" id="dock-toggle">Verberg</button></div>
     <div class="dock-body">
       <div class="dock-row">
-        <button type="button" class="chip-sm active" data-layout="a">Design A</button>
-        <button type="button" class="chip-sm" data-layout="b">Design B</button>
-        <button type="button" class="chip-sm" data-layout="c">Design C</button>
+        <button type="button" class="chip-sm active" data-layout="a">#1</button>
+        <button type="button" class="chip-sm" data-layout="b">#2</button>
+        <button type="button" class="chip-sm" data-layout="c">#3</button>
+        <button type="button" class="chip-sm" data-layout="d">#4</button>
+        <button type="button" class="chip-sm" data-layout="e">#5</button>
+        <button type="button" class="chip-sm" data-layout="f">#6</button>
       </div>
       <div class="dock-row">
         <button type="button" class="chip-sm" data-dir="w1">W1</button>
@@ -748,7 +888,7 @@
     var iconHtml20 = window.getHuzzoIconSvg ? window.getHuzzoIconSvg(iconId, 20) : dir.iconSvg(20);
     document.getElementById("nav-lockup").innerHTML = dir.wordmarkSvg(32);
     document.getElementById("footer-lockup").innerHTML = dir.wordmarkSvg(32);
-    ["hero-hud-mark-a", "hero-hud-mark-b", "hero-hud-mark-c", "podium-hud-mark"].forEach(function (elId) {
+    ["hero-hud-mark-a", "hero-hud-mark-b", "hero-hud-mark-c", "hero-hud-mark-d", "hero-hud-mark-e", "hero-hud-mark-f", "podium-hud-mark"].forEach(function (elId) {
       var el = document.getElementById(elId);
       if (el) el.innerHTML = iconHtml20;
     });
@@ -823,8 +963,8 @@
       btn.addEventListener("click", function () { btn.classList.toggle("confirmed"); });
     });
     document.getElementById("win-a-rate").textContent = d.rate;
-    document.getElementById("hero-max-val-a").textContent = d.max;
-    document.getElementById("hero-net-val-a").textContent = d.net;
+    document.getElementById("hero-max-val-d").textContent = d.max;
+    document.getElementById("hero-net-val-d").textContent = d.net;
     document.getElementById("win-a-fill").style.width = d.fill;
     document.getElementById("win-a-foot").textContent = d.foot;
   }
@@ -901,6 +1041,8 @@
     if (activeIdx === 1) {
       var hmA = document.getElementById("hero-max-val-a"); if (hmA) hmA.textContent = fmtEUR(adjLoan + 38500);
       var hnA = document.getElementById("hero-net-val-a"); if (hnA) hnA.textContent = fmtEUR(adjMonthly) + " / mnd";
+      var hmD = document.getElementById("hero-max-val-d"); if (hmD) hmD.textContent = fmtEUR(adjLoan + 38500);
+      var hnD = document.getElementById("hero-net-val-d"); if (hnD) hnD.textContent = fmtEUR(adjMonthly) + " / mnd";
       var hnB = document.getElementById("hero-net-val-b"); if (hnB) hnB.textContent = fmtEUR(adjMonthly) + " / mnd";
     }
     document.getElementById("verify-list").innerHTML = s.rows.map(function (r, i) {
