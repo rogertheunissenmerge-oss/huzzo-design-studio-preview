@@ -10,50 +10,50 @@
   --code-bg: #0B162C;
 }
 
-/* Standaard (Ronde 2: Phantom Iris & Ink, zero Coolblue oranje) */
+/* Standaard (Huzzo Zuiver: spierwit, diep grafiet-inkt, Huzzo-blauw & rode bakenpunt) */
 :root,
 html[data-dir="d1"],
 html[data-dir="d1"][data-surface="light"] {
   --bg: #FFFFFF;
-  --bg-soft: #F6F6FD;
-  --surface: #F6F6FD;
-  --surface-2: #ECECFE;
+  --bg-soft: #F7F8FA;
+  --surface: #F7F8FA;
+  --surface-2: #EEF0F4;
   --card: #FFFFFF;
-  --card-alt: #FAFAFE;
-  --ink: #0F1020;
-  --ink-2: #1E2038;
-  --ink-muted: #4E5170;
-  --ink-subtle: #696D8C;
-  --muted: #4E5170;
-  --border: #E3E4F2;
-  --accent: #635BFF;
-  --accent-strong: #4F46E5;
-  --accent-soft: rgba(99, 91, 255, 0.11);
-  --cta: #0F1020;
-  --cta-bg: #0F1020;
-  --cta-hover: #252746;
+  --card-alt: #FAFBFD;
+  --ink: #111318;
+  --ink-2: #232732;
+  --ink-muted: #525866;
+  --ink-subtle: #6E7585;
+  --muted: #525866;
+  --border: #E4E7EC;
+  --accent: #1D4ED8;
+  --accent-strong: #1E40AF;
+  --accent-soft: rgba(29, 78, 216, 0.09);
+  --cta: #111318;
+  --cta-bg: #111318;
+  --cta-hover: #252A36;
   --cta-ink: #FFFFFF;
   --cta-sec-bg: #FFFFFF;
-  --cta-sec-ink: #0F1020;
-  --dot: #FF5C8A;
+  --cta-sec-ink: #111318;
+  --dot: #E12D39;
   --good: #0F9D68;
   --ok: #0F9D68;
   --ok-soft: rgba(15, 157, 104, 0.12);
   --good-soft: rgba(15, 157, 104, 0.12);
-  --nav-bg: rgba(255, 255, 255, 0.88);
-  --glass-bg: rgba(255, 255, 255, 0.90);
-  --glass-border: rgba(227, 228, 242, 0.94);
-  --glow-1: rgba(99, 91, 255, 0.13);
+  --nav-bg: rgba(255, 255, 255, 0.90);
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(228, 231, 236, 0.95);
+  --glow-1: rgba(29, 78, 216, 0.07);
   --glow-2: transparent;
-  --hero-fade: radial-gradient(660px 420px at 8% 12%, rgba(99, 91, 255, 0.13), transparent 72%), radial-gradient(520px 360px at 90% 18%, rgba(255, 92, 138, 0.08), transparent 70%), #FFFFFF;
-  --footer-bg: #0F1020;
+  --hero-fade: radial-gradient(640px 380px at 12% 8%, rgba(29, 78, 216, 0.07), transparent 72%), radial-gradient(480px 320px at 88% 14%, rgba(225, 45, 57, 0.05), transparent 70%), #FFFFFF;
+  --footer-bg: #111318;
   --footer-ink: #FFFFFF;
   --footer-muted: rgba(248, 250, 252, 0.72);
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --radius: 20px;
   --radius-sm: 12px;
-  --shadow-card: 0 18px 44px -12px rgba(15, 16, 32, 0.09);
-  --shadow-cta: 0 12px 26px -8px rgba(15, 16, 32, 0.28);
+  --shadow-card: 0 18px 44px -12px rgba(17, 19, 24, 0.08);
+  --shadow-cta: 0 12px 26px -8px rgba(17, 19, 24, 0.24);
 }
 
 html[data-dir="d1"][data-surface="schemer"] {
