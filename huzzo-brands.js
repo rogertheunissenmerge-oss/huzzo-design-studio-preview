@@ -128,111 +128,111 @@ window.HUZZO_PRESETS = [
   /* Groep A: Fris Daglicht & Hemels (v01-v05) */
   {
     id: "v01", code: "V01", group: "daglicht", groupLabel: "Fris Daglicht",
-    name: "Wit & Hemel (KLM-fade)", note: "Luchtblauwe ochtend-fade in spierwit",
-    fadeTop: "#DCF0FE", bg: "#FFFFFF", soft: "#F2F8FE", card: "#FFFFFF",
-    ink: "#0B1B3D", muted: "#4A6080", border: "#D8E8F8",
+    name: "Wit & Hemel (KLM-gloed)", note: "Subtiele hemelsblauwe hoekgloed op spierwit",
+    glow1: "rgba(14,165,233,0.14)", glow2: "rgba(255,92,26,0.06)", bg: "#FFFFFF", soft: "#F7FAFD", card: "#FFFFFF",
+    ink: "#0B1B3D", muted: "#4A6080", border: "#DCE8F5",
     accent: "#0EA5E9", cta: "#FF5C1A", ctaInk: "#FFFFFF", dot: "#FF5C1A", dark: false
   },
   {
     id: "v02", code: "V02", group: "daglicht", groupLabel: "Fris Daglicht",
-    name: "Hemels & Koraal", note: "Sprankelend azuur met warm koraal-baken",
-    fadeTop: "#DFF3FF", bg: "#FFFFFF", soft: "#F0F8FF", card: "#FFFFFF",
-    ink: "#0B1B3D", muted: "#475F80", border: "#D5E8FA",
+    name: "Hemels & Koraal", note: "Zachte azuur-adem op spierwit met koraalstip",
+    glow1: "rgba(0,153,247,0.13)", glow2: "rgba(255,107,74,0.07)", bg: "#FFFFFF", soft: "#F7FAFE", card: "#FFFFFF",
+    ink: "#0B1B3D", muted: "#475F80", border: "#DCE8F6",
     accent: "#0099F7", cta: "#FF6B4A", ctaInk: "#FFFFFF", dot: "#FF6B4A", dark: false
   },
   {
     id: "v03", code: "V03", group: "daglicht", groupLabel: "Fris Daglicht",
-    name: "Helder IJsblauw", note: "Koele ijsfade over de hele pagina",
-    fadeTop: "#CBE6FD", bg: "#F4FAFF", soft: "#E5F2FD", card: "#FFFFFF",
-    ink: "#0A224E", muted: "#445D82", border: "#C8E0F7",
+    name: "Helder IJsblauw", note: "Koele subtiele ijsgloed op helder wit",
+    glow1: "rgba(2,132,199,0.14)", glow2: "rgba(56,189,248,0.08)", bg: "#FFFFFF", soft: "#F5F9FE", card: "#FFFFFF",
+    ink: "#0A224E", muted: "#445D82", border: "#D6E6F7",
     accent: "#0284C7", cta: "#0A224E", ctaInk: "#FFFFFF", dot: "#0284C7", dark: false
   },
   {
     id: "v04", code: "V04", group: "daglicht", groupLabel: "Fris Daglicht",
     name: "Ochtendmist & Kobalt", note: "Zwitserse fintech precisie met kobaltblauw",
-    fadeTop: "#DCE9FD", bg: "#F7FAFF", soft: "#EEF4FC", card: "#FFFFFF",
-    ink: "#09132B", muted: "#435574", border: "#D3E0F2",
+    glow1: "rgba(29,78,216,0.10)", glow2: "rgba(14,165,233,0.07)", bg: "#FFFFFF", soft: "#F6F9FD", card: "#FFFFFF",
+    ink: "#09132B", muted: "#435574", border: "#DCE4F2",
     accent: "#1D4ED8", cta: "#09132B", ctaInk: "#FFFFFF", dot: "#0EA5E9", dark: false
   },
   {
     id: "v05", code: "V05", group: "daglicht", groupLabel: "Fris Daglicht",
-    name: "Zomerlucht & Zonlicht", note: "Heldere zomerhemel met gouden knop",
-    fadeTop: "#DFF2FE", bg: "#FFFFFF", soft: "#F3F9FE", card: "#FFFFFF",
-    ink: "#0F294A", muted: "#4B6280", border: "#D7E8F6",
+    name: "Zomerlucht & Zonlicht", note: "Wit met subtiel helderblauw en gouden knop",
+    glow1: "rgba(14,165,233,0.11)", glow2: "rgba(245,158,11,0.08)", bg: "#FFFFFF", soft: "#F8FAFC", card: "#FFFFFF",
+    ink: "#0F294A", muted: "#4B6280", border: "#DDE7F3",
     accent: "#0284C7", cta: "#D97706", ctaInk: "#FFFFFF", dot: "#F59E0B", dark: false
   },
 
   /* Groep B: Warm Licht & Menselijk (v06-v10) */
   {
     id: "v06", code: "V06", group: "warm", groupLabel: "Warm Licht",
-    name: "Zonnig Wit & Oranje Fade", note: "Zachte perzik-oranje fade in helder wit",
-    fadeTop: "#FFE7DB", bg: "#FFFFFF", soft: "#FFF6F1", card: "#FFFFFF",
-    ink: "#0B1B3D", muted: "#5C514B", border: "#F5DFD4",
+    name: "Zonnig Wit & Oranje Gloed", note: "Spierwit met heel lichte warme zon-aura",
+    glow1: "rgba(255,92,26,0.09)", glow2: "rgba(14,165,233,0.07)", bg: "#FFFFFF", soft: "#FAF8F7", card: "#FFFFFF",
+    ink: "#0B1B3D", muted: "#585250", border: "#EBE3DF",
     accent: "#EA580C", cta: "#FF5C1A", ctaInk: "#FFFFFF", dot: "#FF5C1A", dark: false
   },
   {
     id: "v07", code: "V07", group: "warm", groupLabel: "Warm Licht",
-    name: "Abrikoos & Marine", note: "Warm Nederlands daglicht met fris teal-accent",
-    fadeTop: "#FFEDE0", bg: "#FFFDFB", soft: "#FFF5EE", card: "#FFFFFF",
-    ink: "#102242", muted: "#585A6B", border: "#F2E2D5",
+    name: "Abrikoos & Marine", note: "Helder wit met zacht warme toets en teal-accent",
+    glow1: "rgba(249,115,22,0.09)", glow2: "rgba(13,148,136,0.07)", bg: "#FFFFFF", soft: "#FAF9F8", card: "#FFFFFF",
+    ink: "#102242", muted: "#555A6B", border: "#EAE4DF",
     accent: "#0D9488", cta: "#F97316", ctaInk: "#FFFFFF", dot: "#F97316", dark: false
   },
   {
     id: "v08", code: "V08", group: "warm", groupLabel: "Warm Licht",
-    name: "Zacht Linnen & Salie", note: "Natuurlijke rust met saliegroen en terrakotta",
-    fadeTop: "#E3F5EC", bg: "#FFFFFF", soft: "#F2FAF6", card: "#FFFFFF",
-    ink: "#0F2C27", muted: "#49635D", border: "#D2EBE0",
+    name: "Zacht Linnen & Salie", note: "Subtiel saliegroen baken op zuiver wit",
+    glow1: "rgba(5,150,105,0.09)", glow2: "rgba(234,88,12,0.05)", bg: "#FFFFFF", soft: "#F7FAF8", card: "#FFFFFF",
+    ink: "#0F2C27", muted: "#49635D", border: "#DCEBE4",
     accent: "#059669", cta: "#0F2C27", ctaInk: "#FFFFFF", dot: "#EA580C", dark: false
   },
   {
     id: "v09", code: "V09", group: "warm", groupLabel: "Warm Licht",
-    name: "Krijtwit & Huidig Rood", note: "Huidig Huzzo-rood als nulmeting om te vergelijken",
-    fadeTop: "#F9EFEF", bg: "#FFFFFF", soft: "#FAF4F4", card: "#FFFFFF",
-    ink: "#1B1918", muted: "#5C5352", border: "#EADADA",
+    name: "Krijtwit & Huidig Rood", note: "Huidig Huzzo-rood als subtiele nulmeting",
+    glow1: "rgba(173,31,35,0.08)", glow2: "rgba(173,31,35,0.03)", bg: "#FFFFFF", soft: "#FAF8F8", card: "#FFFFFF",
+    ink: "#1B1918", muted: "#5C5352", border: "#EAE2E2",
     accent: "#AD1F23", cta: "#AD1F23", ctaInk: "#FFFFFF", dot: "#AD1F23", dark: false
   },
   {
     id: "v10", code: "V10", group: "warm", groupLabel: "Warm Licht",
-    name: "Gouden Ochtendlicht", note: "Warm zonlicht met diep marine contrast",
-    fadeTop: "#FEF1D4", bg: "#FFFFFF", soft: "#FDF9EF", card: "#FFFFFF",
-    ink: "#14213D", muted: "#5B5850", border: "#EFE4CC",
+    name: "Gouden Ochtendlicht", note: "Heel licht goud accent met diep marine contrast",
+    glow1: "rgba(217,119,6,0.09)", glow2: "rgba(14,165,233,0.05)", bg: "#FFFFFF", soft: "#FAF9F6", card: "#FFFFFF",
+    ink: "#14213D", muted: "#5B5850", border: "#ECE6D9",
     accent: "#B45309", cta: "#14213D", ctaInk: "#FFFFFF", dot: "#D97706", dark: false
   },
 
   /* Groep C: Modern Fintech & Eigenzinnig (v11-v15) */
   {
     id: "v11", code: "V11", group: "fintech", groupLabel: "Modern Fintech",
-    name: "Wit & Mintblauw", note: "Aquamarijn fade met krachtig oranje baken",
-    fadeTop: "#D9F5F2", bg: "#FFFFFF", soft: "#F1F9F8", card: "#FFFFFF",
-    ink: "#0D2235", muted: "#4A6274", border: "#D4ECEA",
+    name: "Wit & Mintblauw", note: "Helder wit met zachte aquamarijn hoekgloed",
+    glow1: "rgba(8,145,178,0.12)", glow2: "rgba(255,92,26,0.06)", bg: "#FFFFFF", soft: "#F6FAFA", card: "#FFFFFF",
+    ink: "#0D2235", muted: "#4A6274", border: "#DCECEE",
     accent: "#0891B2", cta: "#FF5C1A", ctaInk: "#FFFFFF", dot: "#FF5C1A", dark: false
   },
   {
     id: "v12", code: "V12", group: "fintech", groupLabel: "Modern Fintech",
-    name: "Noordzee Petrol & Zandwit", note: "Nederlands designgevoel, rijk petrolblauw",
-    fadeTop: "#DDF0F2", bg: "#FAFDFD", soft: "#EEF7F8", card: "#FFFFFF",
-    ink: "#0C3344", muted: "#496775", border: "#CFE4E8",
+    name: "Noordzee Petrol & Wit", note: "Rustig Nederlands petrol met warme stip op wit",
+    glow1: "rgba(14,116,144,0.11)", glow2: "rgba(240,90,40,0.06)", bg: "#FFFFFF", soft: "#F6FAFA", card: "#FFFFFF",
+    ink: "#0C3344", muted: "#496775", border: "#DAE9EC",
     accent: "#0E7490", cta: "#F05A28", ctaInk: "#FFFFFF", dot: "#F05A28", dark: false
   },
   {
     id: "v13", code: "V13", group: "fintech", groupLabel: "Modern Fintech",
-    name: "Indigo Mist & Helderwit", note: "Moderne platform-look met cyaan stip",
-    fadeTop: "#E4E8FE", bg: "#FFFFFF", soft: "#F3F5FF", card: "#FFFFFF",
-    ink: "#161B4D", muted: "#50557E", border: "#D9DDF8",
+    name: "Indigo Mist & Wit", note: "Fijn indigo-accent op wit met cyaan bakenstip",
+    glow1: "rgba(79,70,229,0.09)", glow2: "rgba(6,182,212,0.07)", bg: "#FFFFFF", soft: "#F7F8FC", card: "#FFFFFF",
+    ink: "#161B4D", muted: "#50557E", border: "#E1E4F4",
     accent: "#4F46E5", cta: "#4F46E5", ctaInk: "#FFFFFF", dot: "#06B6D4", dark: false
   },
   {
     id: "v14", code: "V14", group: "fintech", groupLabel: "Modern Fintech",
-    name: "Lavendel Daglicht (Stripe)", note: "Zachte lila-fade met strak diep indigo",
-    fadeTop: "#ECE7FE", bg: "#FFFFFF", soft: "#F6F3FF", card: "#FFFFFF",
-    ink: "#1E1B4B", muted: "#55527A", border: "#DFD7FA",
+    name: "Lavendel Daglicht", note: "Minimale lila hoekgloed op wit, diep indigo",
+    glow1: "rgba(109,40,217,0.08)", glow2: "rgba(249,115,22,0.06)", bg: "#FFFFFF", soft: "#F8F7FC", card: "#FFFFFF",
+    ink: "#1E1B4B", muted: "#55527A", border: "#E5E0F5",
     accent: "#6D28D9", cta: "#1E1B4B", ctaInk: "#FFFFFF", dot: "#F97316", dark: false
   },
   {
     id: "v15", code: "V15", group: "fintech", groupLabel: "Modern Fintech",
-    name: "Smaragd & IJs (Duurzaam)", note: "Fris groen voor energiezuinig wonen",
-    fadeTop: "#DCFCE7", bg: "#FFFFFF", soft: "#F0FDF4", card: "#FFFFFF",
-    ink: "#0B2E26", muted: "#45635C", border: "#CBEFD9",
+    name: "Smaragd & IJs", note: "Spierwit met subtiel groen voor duurzaam wonen",
+    glow1: "rgba(16,185,129,0.10)", glow2: "rgba(14,165,233,0.06)", bg: "#FFFFFF", soft: "#F6FBF8", card: "#FFFFFF",
+    ink: "#0B2E26", muted: "#45635C", border: "#D7EDE2",
     accent: "#059669", cta: "#0B2E26", ctaInk: "#FFFFFF", dot: "#10B981", dark: false
   },
 
@@ -240,35 +240,35 @@ window.HUZZO_PRESETS = [
   {
     id: "v16", code: "V16", group: "schemer", groupLabel: "Zacht Schemer",
     name: "Schemerblauw (KLM Avond)", note: "Kalme avondhemel zonder zwart gevoel",
-    fadeTop: "#243A63", bg: "#192742", soft: "#203152", card: "#223457",
+    glow1: "rgba(86,204,242,0.14)", glow2: "rgba(255,107,43,0.08)", bg: "#192742", soft: "#203152", card: "#223457",
     ink: "#F8FAFC", muted: "#B8CAE0", border: "rgba(255,255,255,0.14)",
     accent: "#56CCF2", cta: "#FF6B2B", ctaInk: "#FFFFFF", dot: "#FF6B2B", dark: true
   },
   {
     id: "v17", code: "V17", group: "schemer", groupLabel: "Zacht Schemer",
     name: "Kobalt Nacht (Revolut Avond)", note: "Koninklijk blauw met helder lichtblauw",
-    fadeTop: "#1F335C", bg: "#14203B", soft: "#1B2B4E", card: "#1D2E52",
+    glow1: "rgba(56,189,248,0.14)", glow2: "rgba(29,78,216,0.14)", bg: "#14203B", soft: "#1B2B4E", card: "#1D2E52",
     ink: "#F8FAFC", muted: "#B5C6E0", border: "rgba(255,255,255,0.14)",
     accent: "#38BDF8", cta: "#38BDF8", ctaInk: "#09132B", dot: "#38BDF8", dark: true
   },
   {
     id: "v18", code: "V18", group: "schemer", groupLabel: "Zacht Schemer",
     name: "Noordzee Schemer (Petrol)", note: "Diep zeegroen-blauw met warm oranje baken",
-    fadeTop: "#1E3E52", bg: "#162B3A", soft: "#1D384B", card: "#1F3B4F",
+    glow1: "rgba(34,211,238,0.13)", glow2: "rgba(255,107,43,0.08)", bg: "#162B3A", soft: "#1D384B", card: "#1F3B4F",
     ink: "#F8FAFC", muted: "#B6CDD9", border: "rgba(255,255,255,0.14)",
     accent: "#22D3EE", cta: "#FF6B2B", ctaInk: "#FFFFFF", dot: "#FF6B2B", dark: true
   },
   {
     id: "v19", code: "V19", group: "schemer", groupLabel: "Zacht Schemer",
     name: "Diep Indigo & Koraal", note: "Moderne schemer met zacht koraalroze accent",
-    fadeTop: "#272B59", bg: "#1B1E42", soft: "#232754", card: "#262B5C",
+    glow1: "rgba(129,140,248,0.14)", glow2: "rgba(251,113,133,0.08)", bg: "#1B1E42", soft: "#232754", card: "#262B5C",
     ink: "#F8FAFC", muted: "#C3C7E8", border: "rgba(255,255,255,0.14)",
     accent: "#818CF8", cta: "#FB7185", ctaInk: "#FFFFFF", dot: "#FB7185", dark: true
   },
   {
     id: "v20", code: "V20", group: "schemer", groupLabel: "Zacht Schemer",
     name: "Zacht Slate & Goudlicht", note: "Rustig leiblauw met warm goudaccent",
-    fadeTop: "#263547", bg: "#1B2736", soft: "#223042", card: "#26364A",
+    glow1: "rgba(251,191,36,0.10)", glow2: "rgba(56,189,248,0.08)", bg: "#1B2736", soft: "#223042", card: "#26364A",
     ink: "#F8FAFC", muted: "#BCCAD8", border: "rgba(255,255,255,0.14)",
     accent: "#FBBF24", cta: "#FBBF24", ctaInk: "#142030", dot: "#FBBF24", dark: true
   }
@@ -305,7 +305,8 @@ window.applyHuzzoPreset = function (presetId) {
   st.setProperty("--cta-hover", pr.cta);
   st.setProperty("--cta-ink", pr.ctaInk);
   st.setProperty("--dot", pr.dot);
-  st.setProperty("--hero-fade", "linear-gradient(180deg, " + pr.fadeTop + " 0%, " + pr.soft + " 46%, " + pr.bg + " 100%)");
+  st.setProperty("--glow-2", "transparent");
+  st.setProperty("--hero-fade", "radial-gradient(660px 420px at 8% 12%, " + pr.glow1 + ", transparent 72%), radial-gradient(520px 360px at 90% 18%, " + pr.glow2 + ", transparent 70%), " + pr.bg);
   st.setProperty("--nav-bg", pr.dark ? "rgba(20, 32, 59, 0.88)" : "rgba(255, 255, 255, 0.88)");
   st.setProperty("--cta-sec-bg", pr.dark ? "rgba(255,255,255,0.10)" : "#FFFFFF");
   st.setProperty("--cta-sec-ink", pr.ink);
