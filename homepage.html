@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl" data-dir="d1" data-surface="light">
+<html lang="nl" data-dir="l1" data-icon="I6" data-surface="light">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
@@ -13,13 +13,17 @@
 <script>
   (function () {
     var p = new URLSearchParams(window.location.search);
-    var d = p.get("dir");
+    var dRaw = p.get("dir");
+    var d = window.resolveHuzzoDir ? window.resolveHuzzoDir(dRaw || "l1") : (dRaw || "l1");
+    var icRaw = p.get("icon");
+    var ic = window.resolveHuzzoIcon ? window.resolveHuzzoIcon(icRaw || "I6") : (icRaw || "I6");
     var s = p.get("surface");
-    var pr = p.get("preset");
-    var f = p.get("font");
+    var pr = p.get("preset") || "k01";
+    var f = p.get("font") || "jakarta";
     if (d && window.HUZZO_DIRS && window.HUZZO_DIRS[d]) document.documentElement.setAttribute("data-dir", d);
+    document.documentElement.setAttribute("data-icon", ic);
     if (s === "light" || s === "schemer") document.documentElement.setAttribute("data-surface", s);
-    if (pr && window.applyHuzzoPreset) window.applyHuzzoPreset(pr);
+    if (window.applyHuzzoPreset) window.applyHuzzoPreset(pr);
     if (f) document.documentElement.setAttribute("data-font", f);
     if (p.get("embed") === "1" || p.get("nodock") === "1") {
       document.documentElement.setAttribute("data-embed", "1");
@@ -504,9 +508,12 @@
     <div class="dock-head"><span>Logo &amp; kleur kiezen</span><button type="button" class="dock-toggle" id="dock-toggle">Verberg</button></div>
     <div class="dock-body">
       <div class="dock-row">
-        <button type="button" class="chip-sm active" data-dir="d1">01 Zuiver + Los</button>
-        <button type="button" class="chip-sm" data-dir="d2">02 Geïntegreerd</button>
-        <button type="button" class="chip-sm" data-dir="d3">03 Zegel + huzzo.</button>
+        <button type="button" class="chip-sm active" data-dir="l1">01A</button>
+        <button type="button" class="chip-sm" data-dir="l2">01B</button>
+        <button type="button" class="chip-sm" data-dir="l3">03A</button>
+        <button type="button" class="chip-sm" data-dir="l4">03B</button>
+        <button type="button" class="chip-sm" data-dir="l5">02A</button>
+        <button type="button" class="chip-sm" data-dir="l6">02B</button>
       </div>
       <div class="dock-row">
         <select id="dock-preset" class="chip-sm" style="max-width:210px;padding:5px 8px;" aria-label="20 kleurvarianten"></select>
@@ -518,12 +525,16 @@
 <script>
 (function () {
   function renderBrandVectors() {
-    var dKey = document.documentElement.getAttribute("data-dir") || "d1";
-    var dir = window.HUZZO_DIRS[dKey] || window.HUZZO_DIRS.d1;
+    var rawDir = document.documentElement.getAttribute("data-dir") || "l1";
+    var dKey = window.resolveHuzzoDir ? window.resolveHuzzoDir(rawDir) : rawDir;
+    var dir = window.HUZZO_DIRS[dKey] || window.HUZZO_DIRS.l1;
+    var rawIcon = document.documentElement.getAttribute("data-icon") || "I6";
+    var iconId = window.resolveHuzzoIcon ? window.resolveHuzzoIcon(rawIcon) : rawIcon;
+    var iconHtml = window.getHuzzoIconSvg ? window.getHuzzoIconSvg(iconId, 20) : dir.iconSvg(20);
     document.getElementById("nav-lockup").innerHTML = dir.wordmarkSvg(32);
     document.getElementById("footer-lockup").innerHTML = dir.wordmarkSvg(32);
-    document.getElementById("hero-hud-mark").innerHTML = dir.iconSvg(20);
-    document.getElementById("podium-hud-mark").innerHTML = dir.iconSvg(20);
+    document.getElementById("hero-hud-mark").innerHTML = iconHtml;
+    document.getElementById("podium-hud-mark").innerHTML = iconHtml;
   }
 
   var SCENARIOS = [
@@ -624,22 +635,34 @@
 
   window.addEventListener("message", function (ev) {
     if (!ev.data || typeof ev.data !== "object") return;
-    if (ev.data.dir && window.HUZZO_DIRS[ev.data.dir]) syncDock("data-dir", ev.data.dir);
+    if (ev.data.dir) {
+      var resolvedDir = window.resolveHuzzoDir ? window.resolveHuzzoDir(ev.data.dir) : ev.data.dir;
+      if (window.HUZZO_DIRS[resolvedDir]) syncDock("data-dir", resolvedDir);
+    }
+    if (ev.data.icon) {
+      var resolvedIcon = window.resolveHuzzoIcon ? window.resolveHuzzoIcon(ev.data.icon) : ev.data.icon;
+      document.documentElement.setAttribute("data-icon", resolvedIcon);
+      renderBrandVectors();
+    }
     if (ev.data.font) document.documentElement.setAttribute("data-font", ev.data.font);
     if (ev.data.preset && window.applyHuzzoPreset) {
-      window.applyHuzzoPreset(ev.data.preset);
-      if (dockSelect) dockSelect.value = ev.data.preset;
+      var applied = window.applyHuzzoPreset(ev.data.preset);
+      if (dockSelect && applied) dockSelect.value = applied.id;
     } else if (ev.data.surface) {
       syncDock("data-surface", ev.data.surface);
     }
   });
 
   var p = new URLSearchParams(window.location.search);
-  if (p.get("dir") && window.HUZZO_DIRS[p.get("dir")]) syncDock("data-dir", p.get("dir"));
+  var initDir = window.resolveHuzzoDir ? window.resolveHuzzoDir(p.get("dir") || "l1") : (p.get("dir") || "l1");
+  syncDock("data-dir", initDir);
+  var initIcon = window.resolveHuzzoIcon ? window.resolveHuzzoIcon(p.get("icon") || "I6") : (p.get("icon") || "I6");
+  document.documentElement.setAttribute("data-icon", initIcon);
   if (p.get("font")) document.documentElement.setAttribute("data-font", p.get("font"));
-  if (p.get("preset") && window.applyHuzzoPreset) {
-    window.applyHuzzoPreset(p.get("preset"));
-    if (dockSelect) dockSelect.value = p.get("preset");
+  var initPreset = p.get("preset") || "k01";
+  if (window.applyHuzzoPreset) {
+    var prObj = window.applyHuzzoPreset(initPreset);
+    if (dockSelect && prObj) dockSelect.value = prObj.id;
   } else if (p.get("surface") === "light" || p.get("surface") === "schemer") {
     syncDock("data-surface", p.get("surface"));
   }
@@ -647,6 +670,9 @@
   renderMoments();
   renderDossier();
   renderBrandVectors();
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ huzzoHomeReady: true }, "*");
+  }
 })();
 </script>
 </body>

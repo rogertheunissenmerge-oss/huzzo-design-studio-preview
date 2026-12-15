@@ -10,50 +10,50 @@
   --code-bg: #0B162C;
 }
 
-/* Richting 01: Helder Thuis (KLM x Nederlandse rust) */
+/* Standaard (Ronde 2: Phantom Iris & Ink, zero Coolblue oranje) */
 :root,
 html[data-dir="d1"],
 html[data-dir="d1"][data-surface="light"] {
   --bg: #FFFFFF;
-  --bg-soft: #F7FAFD;
-  --surface: #F7FAFD;
-  --surface-2: #EEF5FC;
+  --bg-soft: #F6F6FD;
+  --surface: #F6F6FD;
+  --surface-2: #ECECFE;
   --card: #FFFFFF;
-  --card-alt: #FAFBFD;
-  --ink: #0B1B3D;
-  --ink-2: #1E3256;
-  --ink-muted: #4A6080;
-  --ink-subtle: #647B99;
-  --muted: #4A6080;
-  --border: #D8E8F8;
-  --accent: #0EA5E9;
-  --accent-strong: #0284C7;
-  --accent-soft: rgba(14, 165, 233, 0.12);
-  --cta: #FF5C1A;
-  --cta-bg: #FF5C1A;
-  --cta-hover: #E54D10;
+  --card-alt: #FAFAFE;
+  --ink: #0F1020;
+  --ink-2: #1E2038;
+  --ink-muted: #4E5170;
+  --ink-subtle: #696D8C;
+  --muted: #4E5170;
+  --border: #E3E4F2;
+  --accent: #635BFF;
+  --accent-strong: #4F46E5;
+  --accent-soft: rgba(99, 91, 255, 0.11);
+  --cta: #0F1020;
+  --cta-bg: #0F1020;
+  --cta-hover: #252746;
   --cta-ink: #FFFFFF;
   --cta-sec-bg: #FFFFFF;
-  --cta-sec-ink: #0B1B3D;
-  --dot: #FF5C1A;
+  --cta-sec-ink: #0F1020;
+  --dot: #FF5C8A;
   --good: #0F9D68;
   --ok: #0F9D68;
   --ok-soft: rgba(15, 157, 104, 0.12);
   --good-soft: rgba(15, 157, 104, 0.12);
-  --nav-bg: rgba(255, 255, 255, 0.86);
-  --glass-bg: rgba(255, 255, 255, 0.88);
-  --glass-border: rgba(216, 232, 248, 0.92);
-  --glow-1: rgba(14, 165, 233, 0.14);
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --glass-bg: rgba(255, 255, 255, 0.90);
+  --glass-border: rgba(227, 228, 242, 0.94);
+  --glow-1: rgba(99, 91, 255, 0.13);
   --glow-2: transparent;
-  --hero-fade: radial-gradient(660px 420px at 8% 12%, rgba(14, 165, 233, 0.14), transparent 72%), radial-gradient(520px 360px at 90% 18%, rgba(255, 92, 26, 0.06), transparent 70%), #FFFFFF;
-  --footer-bg: #0B1B3D;
+  --hero-fade: radial-gradient(660px 420px at 8% 12%, rgba(99, 91, 255, 0.13), transparent 72%), radial-gradient(520px 360px at 90% 18%, rgba(255, 92, 138, 0.08), transparent 70%), #FFFFFF;
+  --footer-bg: #0F1020;
   --footer-ink: #FFFFFF;
   --footer-muted: rgba(248, 250, 252, 0.72);
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --radius: 20px;
   --radius-sm: 12px;
-  --shadow-card: 0 18px 44px -12px rgba(11, 27, 61, 0.10);
-  --shadow-cta: 0 12px 26px -8px rgba(255, 92, 26, 0.36);
+  --shadow-card: 0 18px 44px -12px rgba(15, 16, 32, 0.09);
+  --shadow-cta: 0 12px 26px -8px rgba(15, 16, 32, 0.28);
 }
 
 html[data-dir="d1"][data-surface="schemer"] {
@@ -283,4 +283,37 @@ html[data-dir="d3"][data-surface="schemer"] {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Geanimeerde Huis-h punt (valt op schoorsteen, stuitert over dak, landt achter h) */
+@keyframes hzDotDrop {
+  0%   { transform: translate(19px, -16px) scale(0.9, 1.1); opacity: 0; }
+  7%   { transform: translate(19px, -4px) scale(0.92, 1.08); opacity: 1; }
+  18%  { transform: translate(19px, 5.2px) scale(1.18, 0.82); opacity: 1; }
+  29%  { transform: translate(27.5px, -3px) scale(0.95, 1.06); opacity: 1; }
+  40%  { transform: translate(36.5px, 14.2px) scale(1.14, 0.86); opacity: 1; }
+  50%  { transform: translate(49.5px, 12px) scale(0.95, 1.05); opacity: 1; }
+  63%  { transform: translate(59px, 49.4px) scale(1.16, 0.84); opacity: 1; }
+  70%  { transform: translate(59px, 41px) scale(0.97, 1.04); opacity: 1; }
+  76%  { transform: translate(59px, 49px) scale(1.06, 0.94); opacity: 1; }
+  82%, 100% { transform: translate(59px, 49px) scale(1, 1); opacity: 1; }
+}
+.hz-bounce-dot {
+  transform: translate(59px, 49px);
+  animation: hzDotDrop 3.6s cubic-bezier(0.28, 0.04, 0.32, 1) infinite;
+  will-change: transform, opacity;
+}
+.hz-anim-once .hz-bounce-dot {
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+.hz-anim-paused .hz-bounce-dot {
+  animation: none;
+  transform: translate(59px, 49px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hz-bounce-dot {
+    animation: none;
+    transform: translate(59px, 49px);
+  }
 }
