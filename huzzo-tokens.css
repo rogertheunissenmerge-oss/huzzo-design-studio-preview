@@ -1,0 +1,286 @@
+/* Huzzo Design Tokens, Ronde 1 versie 2 (3 Complete Merkwerelden x Licht/Schemer) */
+
+:root {
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-pill: 999px;
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --code-bg: #0B162C;
+}
+
+/* Richting 01: Helder Thuis (KLM x Nederlandse rust) */
+:root,
+html[data-dir="d1"],
+html[data-dir="d1"][data-surface="light"] {
+  --bg: #FFFFFF;
+  --bg-soft: #F2F8FE;
+  --surface: #F2F8FE;
+  --surface-2: #E5F2FD;
+  --card: #FFFFFF;
+  --card-alt: #F7FBFF;
+  --ink: #0B1B3D;
+  --ink-2: #1E3256;
+  --ink-muted: #4A6080;
+  --ink-subtle: #647B99;
+  --muted: #4A6080;
+  --border: #D8E8F8;
+  --accent: #0EA5E9;
+  --accent-strong: #0284C7;
+  --accent-soft: rgba(14, 165, 233, 0.12);
+  --cta: #FF5C1A;
+  --cta-bg: #FF5C1A;
+  --cta-hover: #E54D10;
+  --cta-ink: #FFFFFF;
+  --cta-sec-bg: #FFFFFF;
+  --cta-sec-ink: #0B1B3D;
+  --dot: #FF5C1A;
+  --good: #0F9D68;
+  --ok: #0F9D68;
+  --ok-soft: rgba(15, 157, 104, 0.12);
+  --good-soft: rgba(15, 157, 104, 0.12);
+  --nav-bg: rgba(255, 255, 255, 0.86);
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(216, 232, 248, 0.92);
+  --glow-1: rgba(14, 165, 233, 0.16);
+  --glow-2: rgba(255, 92, 26, 0.08);
+  --hero-fade: linear-gradient(180deg, #DCF0FE 0%, #EFF8FF 42%, #FFFFFF 100%);
+  --footer-bg: #0B1B3D;
+  --footer-ink: #FFFFFF;
+  --footer-muted: rgba(248, 250, 252, 0.72);
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow-card: 0 18px 44px -12px rgba(11, 27, 61, 0.10);
+  --shadow-cta: 0 12px 26px -8px rgba(255, 92, 26, 0.36);
+}
+
+html[data-dir="d1"][data-surface="schemer"] {
+  --bg: #192742;
+  --bg-soft: #203152;
+  --surface: #203152;
+  --surface-2: #293E66;
+  --card: #223457;
+  --card-alt: #25395F;
+  --ink: #F8FAFC;
+  --ink-2: #E2ECF7;
+  --ink-muted: #B8CAE0;
+  --ink-subtle: #96ADC8;
+  --muted: #B8CAE0;
+  --border: rgba(255, 255, 255, 0.14);
+  --accent: #56CCF2;
+  --accent-strong: #56CCF2;
+  --accent-soft: rgba(86, 204, 242, 0.16);
+  --cta: #FF6B2B;
+  --cta-bg: #FF6B2B;
+  --cta-hover: #FF5512;
+  --cta-ink: #FFFFFF;
+  --cta-sec-bg: rgba(255, 255, 255, 0.08);
+  --cta-sec-ink: #FFFFFF;
+  --dot: #FF6B2B;
+  --good: #34D399;
+  --ok: #34D399;
+  --ok-soft: rgba(52, 211, 153, 0.16);
+  --good-soft: rgba(52, 211, 153, 0.16);
+  --nav-bg: rgba(25, 39, 66, 0.86);
+  --glass-bg: rgba(34, 52, 87, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glow-1: rgba(86, 204, 242, 0.18);
+  --glow-2: rgba(255, 107, 43, 0.11);
+  --hero-fade: linear-gradient(180deg, #243A63 0%, #1C2E4F 50%, #192742 100%);
+  --footer-bg: #111C33;
+  --footer-ink: #FFFFFF;
+  --footer-muted: rgba(248, 250, 252, 0.70);
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow-card: 0 22px 48px -12px rgba(7, 14, 30, 0.42);
+  --shadow-cta: 0 12px 26px -8px rgba(255, 107, 43, 0.36);
+}
+
+/* Richting 02: Scherp Fundament (Revolut x Zwitserse precisie) */
+html[data-dir="d2"],
+html[data-dir="d2"][data-surface="light"] {
+  --bg: #F7FAFF;
+  --bg-soft: #EEF4FC;
+  --surface: #EEF4FC;
+  --surface-2: #E0EBFA;
+  --card: #FFFFFF;
+  --card-alt: #F5F9FF;
+  --ink: #09132B;
+  --ink-2: #1A2847;
+  --ink-muted: #435574;
+  --ink-subtle: #5F7294;
+  --muted: #435574;
+  --border: #D3E0F2;
+  --accent: #1D4ED8;
+  --accent-strong: #1D4ED8;
+  --accent-soft: rgba(29, 78, 216, 0.10);
+  --cta: #09132B;
+  --cta-bg: #09132B;
+  --cta-hover: #1D4ED8;
+  --cta-ink: #FFFFFF;
+  --cta-sec-bg: #FFFFFF;
+  --cta-sec-ink: #09132B;
+  --dot: #0EA5E9;
+  --good: #0F9D68;
+  --ok: #0F9D68;
+  --ok-soft: rgba(15, 157, 104, 0.12);
+  --good-soft: rgba(15, 157, 104, 0.12);
+  --nav-bg: rgba(247, 250, 255, 0.88);
+  --glass-bg: rgba(255, 255, 255, 0.90);
+  --glass-border: rgba(211, 224, 242, 0.94);
+  --glow-1: rgba(29, 78, 216, 0.11);
+  --glow-2: rgba(14, 165, 233, 0.10);
+  --hero-fade: linear-gradient(180deg, #DCE9FD 0%, #EFF5FE 44%, #F7FAFF 100%);
+  --footer-bg: #09132B;
+  --footer-ink: #FFFFFF;
+  --footer-muted: rgba(248, 250, 252, 0.72);
+  --font-display: "Sora", -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 14px;
+  --radius-xl: 18px;
+  --radius-lg: 14px;
+  --radius-md: 11px;
+  --radius-sm: 10px;
+  --shadow-card: 0 18px 40px -12px rgba(9, 19, 43, 0.10);
+  --shadow-cta: 0 12px 24px -8px rgba(9, 19, 43, 0.28);
+}
+
+html[data-dir="d2"][data-surface="schemer"] {
+  --bg: #14203B;
+  --bg-soft: #1B2B4E;
+  --surface: #1B2B4E;
+  --surface-2: #243863;
+  --card: #1D2E52;
+  --card-alt: #21345D;
+  --ink: #F8FAFC;
+  --ink-2: #E2ECF7;
+  --ink-muted: #B5C6E0;
+  --ink-subtle: #92A8C9;
+  --muted: #B5C6E0;
+  --border: rgba(255, 255, 255, 0.14);
+  --accent: #38BDF8;
+  --accent-strong: #38BDF8;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --cta: #38BDF8;
+  --cta-bg: #38BDF8;
+  --cta-hover: #0EA5E9;
+  --cta-ink: #09132B;
+  --cta-sec-bg: rgba(255, 255, 255, 0.08);
+  --cta-sec-ink: #FFFFFF;
+  --dot: #38BDF8;
+  --good: #34D399;
+  --ok: #34D399;
+  --ok-soft: rgba(52, 211, 153, 0.16);
+  --good-soft: rgba(52, 211, 153, 0.16);
+  --nav-bg: rgba(20, 32, 59, 0.88);
+  --glass-bg: rgba(29, 46, 82, 0.90);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glow-1: rgba(56, 189, 248, 0.17);
+  --glow-2: rgba(29, 78, 216, 0.22);
+  --hero-fade: linear-gradient(180deg, #1F335C 0%, #182747 50%, #14203B 100%);
+  --footer-bg: #0E172C;
+  --footer-ink: #FFFFFF;
+  --footer-muted: rgba(248, 250, 252, 0.70);
+  --font-display: "Sora", -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 14px;
+  --radius-xl: 18px;
+  --radius-lg: 14px;
+  --radius-md: 11px;
+  --radius-sm: 10px;
+  --shadow-card: 0 22px 46px -12px rgba(5, 11, 24, 0.44);
+  --shadow-cta: 0 12px 24px -8px rgba(56, 189, 248, 0.30);
+}
+
+/* Richting 03: Modern Baken (N3XT x Nederlands modernisme, 100% BOIP-zuiver) */
+html[data-dir="d3"],
+html[data-dir="d3"][data-surface="light"] {
+  --bg: #FFFFFF;
+  --bg-soft: #F1F9F8;
+  --surface: #F1F9F8;
+  --surface-2: #E4F4F3;
+  --card: #FFFFFF;
+  --card-alt: #F6FBFB;
+  --ink: #0D2235;
+  --ink-2: #1E384F;
+  --ink-muted: #4A6274;
+  --ink-subtle: #647E90;
+  --muted: #4A6274;
+  --border: #D6E9E8;
+  --accent: #0891B2;
+  --accent-strong: #0E7490;
+  --accent-soft: rgba(8, 145, 178, 0.11);
+  --cta: #FF5C1A;
+  --cta-bg: #FF5C1A;
+  --cta-hover: #E0490F;
+  --cta-ink: #FFFFFF;
+  --cta-sec-bg: #FFFFFF;
+  --cta-sec-ink: #0D2235;
+  --dot: #FF5C1A;
+  --good: #0F9D68;
+  --ok: #0F9D68;
+  --ok-soft: rgba(15, 157, 104, 0.12);
+  --good-soft: rgba(15, 157, 104, 0.12);
+  --nav-bg: rgba(255, 255, 255, 0.86);
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(214, 233, 232, 0.94);
+  --glow-1: rgba(8, 145, 178, 0.13);
+  --glow-2: rgba(255, 92, 26, 0.08);
+  --hero-fade: linear-gradient(180deg, #D9F2F1 0%, #EEF9F8 44%, #FFFFFF 100%);
+  --footer-bg: #0D2235;
+  --footer-ink: #FFFFFF;
+  --footer-muted: rgba(248, 250, 252, 0.72);
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 18px;
+  --radius-sm: 11px;
+  --shadow-card: 0 18px 42px -12px rgba(13, 34, 53, 0.10);
+  --shadow-cta: 0 12px 26px -8px rgba(255, 92, 26, 0.35);
+}
+
+html[data-dir="d3"][data-surface="schemer"] {
+  --bg: #162B3A;
+  --bg-soft: #1D384B;
+  --surface: #1D384B;
+  --surface-2: #25465D;
+  --card: #1F3B4F;
+  --card-alt: #234359;
+  --ink: #F8FAFC;
+  --ink-2: #E2EFF5;
+  --ink-muted: #B6CDD9;
+  --ink-subtle: #94B2C2;
+  --muted: #B6CDD9;
+  --border: rgba(255, 255, 255, 0.14);
+  --accent: #22D3EE;
+  --accent-strong: #22D3EE;
+  --accent-soft: rgba(34, 211, 238, 0.16);
+  --cta: #FF6B2B;
+  --cta-bg: #FF6B2B;
+  --cta-hover: #FF5512;
+  --cta-ink: #FFFFFF;
+  --cta-sec-bg: rgba(255, 255, 255, 0.08);
+  --cta-sec-ink: #FFFFFF;
+  --dot: #FF6B2B;
+  --good: #34D399;
+  --ok: #34D399;
+  --ok-soft: rgba(52, 211, 153, 0.16);
+  --good-soft: rgba(52, 211, 153, 0.16);
+  --nav-bg: rgba(22, 43, 58, 0.88);
+  --glass-bg: rgba(31, 59, 79, 0.90);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glow-1: rgba(34, 211, 238, 0.16);
+  --glow-2: rgba(255, 107, 43, 0.11);
+  --hero-fade: linear-gradient(180deg, #1E3E52 0%, #193243 50%, #162B3A 100%);
+  --footer-bg: #10202C;
+  --footer-ink: #FFFFFF;
+  --footer-muted: rgba(248, 250, 252, 0.70);
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 18px;
+  --radius-sm: 11px;
+  --shadow-card: 0 22px 46px -12px rgba(6, 17, 25, 0.44);
+  --shadow-cta: 0 12px 26px -8px rgba(255, 107, 43, 0.35);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

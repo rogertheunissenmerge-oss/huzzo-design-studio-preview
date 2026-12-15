@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="nl" data-dir="d1" data-surface="light">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huzzo, jouw hypotheekdossier helder uit de bron</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="huzzo-tokens.css">
+<script src="huzzo-brands.js"></script>
+<script>
+  (function () {
+    var p = new URLSearchParams(window.location.search);
+    var d = p.get("dir");
+    var s = p.get("surface");
+    var pr = p.get("preset");
+    var f = p.get("font");
+    if (d && window.HUZZO_DIRS && window.HUZZO_DIRS[d]) document.documentElement.setAttribute("data-dir", d);
+    if (s === "light" || s === "schemer") document.documentElement.setAttribute("data-surface", s);
+    if (pr && window.applyHuzzoPreset) window.applyHuzzoPreset(pr);
+    if (f) document.documentElement.setAttribute("data-font", f);
+    if (p.get("embed") === "1" || p.get("nodock") === "1") {
+      document.documentElement.setAttribute("data-embed", "1");
+    }
+  })();
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+  html[data-embed="1"] #preview-dock { display: none !important; }
+  html[data-font="jakarta"] { --font-display: "Plus Jakarta Sans", -apple-system, sans-serif; }
+  html[data-font="outfit"] { --font-display: "Outfit", -apple-system, sans-serif; }
+  html[data-font="sora"] { --font-display: "Sora", -apple-system, sans-serif; }
+  html[data-font="dmsans"] { --font-display: "DM Sans", -apple-system, sans-serif; }
+  html[data-font="bricolage"] { --font-display: "Bricolage Grotesque", -apple-system, sans-serif; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  main, section, footer, header { max-width: 100%; overflow-x: clip; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; position: relative; }
+
+  /* Ambient Glow & Hero Color Fade-Out */
+  .hero-ambient {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(560px 360px at 88% 12%, var(--glow-2), transparent 68%),
+      var(--hero-fade);
+  }
+
+  /* Nav */
+  .nav-wrap {
+    position: sticky; top: 0; z-index: 60;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    background: var(--nav-bg); border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 20px; }
+  .logo-btn { display: inline-flex; align-items: center; color: var(--ink); }
+  .logo-btn svg { height: 32px; width: auto; display: block; }
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14.5px; font-weight: 500; color: var(--ink-muted); }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .btn-ghost { padding: 10px 16px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .btn-ghost:hover { background: var(--accent-soft); color: var(--ink); }
+
+  .btn-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 22px; border-radius: var(--radius-pill);
+    background: var(--cta-bg); color: var(--cta-ink);
+    font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em;
+    box-shadow: var(--shadow-cta); transition: transform 0.16s ease, background 0.18s ease;
+  }
+  .btn-cta:hover { background: var(--cta-hover); transform: translateY(-1px); }
+  .btn-cta.lg { padding: 15px 28px; font-size: 15.5px; }
+
+  .btn-sec {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 15px 24px; border-radius: var(--radius-pill);
+    background: var(--cta-sec-bg); color: var(--cta-sec-ink);
+    border: 1px solid var(--border); font-size: 15px; font-weight: 600;
+  }
+
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center;
+    padding: 52px 0 64px; min-height: 690px;
+  }
+  .hero > *, .dossier-grid > *, .split-living > *, .lenders-wrap > * { min-width: 0; }
+  .hero-badge {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; max-width: 100%;
+    padding: 7px 14px; border-radius: var(--radius-pill);
+    background: var(--card); border: 1px solid var(--border);
+    font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 22px;
+  }
+  .hero-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .hero-title {
+    font-family: var(--font-display); font-size: clamp(2.55rem, 4.6vw, 4.1rem);
+    font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; color: var(--ink); margin-bottom: 22px;
+  }
+  .hero-title .orange-dot,
+  .footer-top h2 span {
+    display: inline-block; width: 0.19em; height: 0.19em; border-radius: 50%;
+    background: var(--dot); margin-left: 0.06em; color: transparent;
+    overflow: hidden; line-height: 0; vertical-align: 0.02em; user-select: none;
+  }
+  .hero-lead { font-size: clamp(1.05rem, 1.45vw, 1.2rem); line-height: 1.6; color: var(--ink-muted); max-width: 530px; margin-bottom: 30px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .hero-subnote { font-size: 13.5px; color: var(--ink-subtle); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 34px; }
+  .pill-beta { font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-strong); }
+
+  .source-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 22px; border-top: 1px solid var(--border); }
+  .source-label { font-size: 12.5px; font-weight: 600; color: var(--ink-subtle); margin-right: 4px; }
+  .source-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--bg-soft); border: 1px solid var(--border); font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .source-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); display: inline-block; }
+
+  .hero-media-stage { position: relative; padding: 14px 14px 28px; }
+  .hero-photo-card { position: relative; border-radius: var(--radius-xl); overflow: hidden; aspect-ratio: 4 / 4.35; border: 1px solid var(--border); box-shadow: var(--shadow-card); background: var(--bg-soft); }
+  .hero-photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: 80% 26%; display: block; }
+
+  .hud-card {
+    position: absolute; background: #FFFFFF; border: 1px solid rgba(11, 27, 61, 0.11);
+    border-radius: 20px; padding: 14px 18px;
+    box-shadow: 0 20px 44px -10px rgba(11, 27, 61, 0.20); color: #0B1B3D; z-index: 4;
+  }
+  .hud-top { top: 28px; left: -12px; min-width: 248px; }
+  .hud-bot { bottom: 26px; right: -10px; min-width: 266px; }
+  .hud-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .hud-cap { font-size: 12px; font-weight: 600; color: #475569; }
+  .hud-ok { display: inline-flex; padding: 3px 9px; border-radius: var(--radius-pill); background: #E6F7F0; color: #0F9D68; font-size: 11.5px; font-weight: 700; }
+  .hud-val { font-family: var(--font-display); font-size: 27px; font-weight: 800; letter-spacing: -0.025em; color: #0B1B3D; line-height: 1.15; }
+  .hud-sub { font-size: 12px; color: #475569; margin-top: 3px; }
+  .hud-bar { height: 6px; border-radius: 99px; background: #E2E8F0; overflow: hidden; margin-top: 10px; }
+  .hud-bar-fill { width: 78%; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--dot)); }
+  .hud-mark-box { width: 34px; height: 34px; border-radius: 10px; background: #F1F5F9; border: 1px solid #E2E8F0; display: grid; place-items: center; flex-shrink: 0; color: #0B1B3D; }
+
+  /* Sections */
+  section.band { padding: 86px 0; }
+  section.band-soft { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .sec-head { max-width: 680px; margin-bottom: 36px; }
+  .sec-head h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.85rem); font-weight: 800; line-height: 1.09; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 14px; }
+  .sec-head p { font-size: 17px; color: var(--ink-muted); line-height: 1.6; }
+
+  .moments-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .moment-pill { padding: 9px 15px; border-radius: var(--radius-pill); background: var(--card); border: 1px solid var(--border); font-size: 13.5px; font-weight: 600; color: var(--ink-muted); }
+  .moment-pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  html[data-surface="schemer"] .moment-pill.active { background: var(--accent); color: #09132B; border-color: var(--accent); }
+
+  .podium-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); overflow: hidden; }
+  .podium-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 28px; border-bottom: 1px solid var(--border); background: var(--card-alt); }
+  .podium-title { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 16px; }
+  .podium-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center; color: var(--ink); }
+  .mode-switch { display: inline-flex; padding: 4px; border-radius: var(--radius-pill); background: var(--bg-soft); border: 1px solid var(--border); }
+  .mode-btn { padding: 8px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+  .mode-btn.active { background: var(--card); color: var(--ink); box-shadow: 0 3px 10px -2px rgba(10, 19, 54, 0.14); }
+  .podium-body { padding: 30px 28px; }
+  .dossier-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: start; }
+  .verify-list { display: grid; gap: 12px; }
+  .verify-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 18px; border-radius: var(--radius-md); background: var(--bg-soft); border: 1px solid var(--border); }
+  .verify-meta .src { font-size: 12px; font-weight: 600; color: var(--accent-strong); margin-bottom: 2px; }
+  .verify-meta .lbl { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .verify-meta .val { font-size: 13.5px; color: var(--ink-muted); margin-top: 2px; }
+  .verify-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .pill-klopt { padding: 6px 12px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 700; background: var(--ok-soft); color: var(--ok); }
+  .pill-klopt.confirmed { background: var(--ok); color: #ffffff; }
+  .pill-wijzig { padding: 6px 12px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 600; background: var(--card); color: var(--ink-muted); border: 1px solid var(--border); }
+
+  .calc-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+  .calc-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+  .kpi-tile { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; }
+  .kpi-tile .k { font-size: 12.5px; color: var(--ink-muted); font-weight: 500; margin-bottom: 6px; }
+  .kpi-tile .v { font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); }
+  .slider-wrap { margin: 18px 0 14px; }
+  .slider-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  input[type="range"].hz-range { width: 100%; accent-color: var(--accent); height: 6px; cursor: pointer; }
+  .calc-note { font-size: 13.5px; color: var(--ink-muted); padding: 14px 16px; background: var(--card); border-left: 3px solid var(--accent); border-radius: 10px; margin-top: 14px; }
+
+  .agent-view { display: none; background: var(--code-bg); color: #e2e8f0; border-radius: var(--radius-lg); padding: 26px; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.65; }
+  .agent-view.active { display: block; }
+  .dossier-grid.hidden { display: none; }
+  .agent-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); font-family: var(--font-body); }
+  .agent-head strong { color: #ffffff; font-size: 15px; }
+  .agent-copy { padding: 7px 14px; border-radius: var(--radius-pill); background: rgba(56, 189, 248, 0.16); color: #7dd3fc; font-size: 12.5px; font-weight: 600; }
+  .tok-k { color: #7dd3fc; } .tok-s { color: #34d399; } .tok-n { color: #ff8c5a; }
+
+  .split-living { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 46px; align-items: center; }
+  .living-frame { position: relative; border-radius: var(--radius-xl); overflow: hidden; aspect-ratio: 4 / 4.4; border: 1px solid var(--border); box-shadow: var(--shadow-card); }
+  .living-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .living-badge { position: absolute; bottom: 20px; left: 20px; right: 20px; background: #FFFFFF; color: #0B1B3D; border: 1px solid rgba(11, 27, 61, 0.11); box-shadow: 0 14px 32px rgba(11, 27, 61, 0.16); border-radius: 16px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .calm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+  .calm-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; }
+  .calm-tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--dot); margin-bottom: 6px; }
+  .calm-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .calm-card p { font-size: 14px; color: var(--ink-muted); }
+
+  .terrace-split {
+    display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: stretch;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-xl);
+    overflow: hidden; box-shadow: var(--shadow-card); margin-bottom: 30px;
+  }
+  .terrace-photo { position: relative; min-height: 360px; }
+  .terrace-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; display: block; }
+  .terrace-copy { padding: 38px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .terrace-copy h3 { font-family: var(--font-display); font-size: clamp(1.65rem, 2.6vw, 2.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); }
+  .terrace-copy p { font-size: 15.5px; color: var(--ink-muted); line-height: 1.6; }
+  .bento-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .bento-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .bento-num { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-strong); font-family: var(--font-display); font-weight: 800; font-size: 15px; display: grid; place-items: center; }
+  .bento-card h4 { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+  .bento-card p { font-size: 14px; color: var(--ink-muted); }
+
+  .lenders-wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: start; }
+  .lender-table-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-xl); overflow-x: auto; box-shadow: var(--shadow-card); }
+  .lender-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .lender-table th { text-align: left; padding: 15px 18px; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+  .lender-table td { padding: 15px 18px; border-bottom: 1px solid var(--border); }
+  .zero-fee { display: inline-flex; padding: 3px 9px; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-strong); font-size: 12px; font-weight: 700; }
+  .price-stack { display: grid; gap: 16px; }
+  .price-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+  .price-card.featured { border: 2px solid var(--accent); background: var(--bg-soft); }
+  .price-num { font-family: var(--font-display); font-size: 30px; font-weight: 800; margin: 8px 0 10px; }
+
+  .footer-cta { background: var(--footer-bg); color: var(--footer-ink); padding: 86px 0 54px; }
+  .footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding-bottom: 54px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+  .footer-top h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
+  .footer-bot { padding-top: 34px; display: flex; flex-direction: column; gap: 20px; }
+  .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  .footer-logo { color: #ffffff; }
+  .footer-logo svg { height: 32px; width: auto; display: block; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px; color: var(--footer-muted); }
+  .compliance-line { font-size: 13px; color: var(--footer-muted); max-width: 860px; }
+
+  /* Floating Switcher Dock (only in standalone view) */
+  .preview-dock {
+    position: fixed; right: 18px; bottom: 18px; z-index: 80;
+    background: var(--glass-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border); border-radius: 18px; padding: 12px 14px;
+    box-shadow: 0 22px 48px -12px rgba(10, 19, 54, 0.30);
+    max-width: calc(100vw - 36px); display: flex; flex-direction: column; gap: 8px;
+  }
+  .preview-dock.collapsed .dock-body { display: none; }
+  .dock-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 12px; font-weight: 700; }
+  .dock-toggle { font-size: 11.5px; padding: 3px 9px; border-radius: var(--radius-pill); background: var(--bg-soft); border: 1px solid var(--border); color: var(--ink-muted); }
+  .dock-body { display: flex; flex-direction: column; gap: 7px; }
+  .dock-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .chip-sm { padding: 5px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--card); font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+  .chip-sm.active { border-color: var(--accent); background: var(--ink); color: var(--bg); }
+  html[data-surface="schemer"] .chip-sm.active { background: var(--accent); color: #09132B; }
+
+  @media (max-width: 980px) {
+    .hero, .dossier-grid, .split-living, .lenders-wrap, .terrace-split { grid-template-columns: 1fr; }
+    .bento-4 { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hud-top { left: 10px; top: 14px; }
+    .hud-bot { right: 10px; bottom: 14px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; width: 100%; max-width: 100%; }
+    .nav { height: 64px; gap: 10px; }
+    .logo-btn svg { height: 26px; }
+    .btn-ghost { display: none; }
+    .nav-actions .btn-cta { padding: 9px 14px; font-size: 13px; white-space: nowrap; }
+    .hero { padding: 22px 0 40px; gap: 24px; min-height: auto; }
+    .hero-badge { font-size: 11px; padding: 6px 11px; }
+    .hero-title { font-size: 1.95rem; }
+    .btn-cta.lg, .btn-sec { width: 100%; padding: 13px 18px; font-size: 14.5px; }
+    .bento-4, .calm-grid, .calc-kpi-grid { grid-template-columns: 1fr; }
+    .hero-media-stage { padding: 0; }
+    .hud-top, .hud-bot { min-width: 0; position: static; margin-top: 12px; width: 100%; }
+    .preview-dock { left: 10px; right: 10px; bottom: 10px; padding: 10px 12px; max-width: calc(100% - 20px); }
+  }
+</style>
+</head>
+<body>
+
+  <header class="nav-wrap">
+    <div class="wrap nav">
+      <a href="index.html" class="logo-btn" id="nav-lockup" aria-label="huzzo"></a>
+      <nav class="nav-links" aria-label="Hoofdnavigatie">
+        <a href="#product">Hoe het werkt</a>
+        <a href="#rust">Voor elk moment</a>
+        <a href="#aanbieders">Alle aanbieders</a>
+        <a href="index.html">Merkreview (3 werelden)</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#product" class="btn-ghost">Inloggen</a>
+        <a href="#start" class="btn-cta">Maak een account</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero-ambient">
+    <div class="wrap hero">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>Portaal in Beta</span>
+          <span aria-hidden="true">|</span>
+          <span>563.582 woningkopers &amp; oversluiters in Nederland</span>
+        </div>
+        <h1 class="hero-title">Het grootste besluit van je leven. Zeker weten<span class="orange-dot">.</span></h1>
+        <p class="hero-lead">Huzzo haalt je gegevens direct uit de bron, rekent alle aanbieders door en zet jouw eigen hypotheekdossier klaar. Rustig, transparant en altijd van jou.</p>
+        <div class="hero-ctas">
+          <a href="#start" class="btn-cta lg">Maak een account</a>
+          <a href="#product" class="btn-sec">Bekijk jouw dossier</a>
+        </div>
+        <div class="hero-subnote">
+          <span class="pill-beta">Optioneel</span>
+          <span>Zelf controleren in je dossier, of je eigen Claude of ChatGPT laten meelezen.</span>
+        </div>
+        <div class="source-bar" aria-label="Bronnen">
+          <span class="source-label">Direct uit de bron:</span>
+          <span class="source-chip"><i></i>UWV</span>
+          <span class="source-chip"><i></i>Belastingdienst</span>
+          <span class="source-chip"><i></i>Kadaster</span>
+          <span class="source-chip"><i></i>MijnDUO</span>
+          <span class="source-chip"><i></i>HDN</span>
+          <span class="source-chip"><i></i>Eigen AI (MCP)</span>
+        </div>
+      </div>
+
+      <div class="hero-media-stage">
+        <div class="hero-photo-card">
+          <img src="assets/lifestyle-hero.jpg" alt="Stel lacht samen in hun lichte nieuwe Nederlandse woning">
+        </div>
+        <div class="hud-card hud-top">
+          <div class="hud-row">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="hud-mark-box" id="hero-hud-mark"></div>
+              <span class="hud-cap">Maximaal indicatief</span>
+            </div>
+            <span class="hud-ok">Bron: UWV</span>
+          </div>
+          <div class="hud-val tabular-nums" id="hero-max-val">€ 468.500</div>
+          <div class="hud-sub">Voorbeeld Nora &amp; Sam, direct gecontroleerd</div>
+        </div>
+        <div class="hud-card hud-bot">
+          <div class="hud-row">
+            <span class="hud-cap">Netto maandlast indicatief</span>
+            <span class="hud-cap tabular-nums" style="color:#0284C7;font-weight:700;">10 jaar vast 3,64%</span>
+          </div>
+          <div class="hud-val tabular-nums" id="hero-net-val">€ 1.542 / mnd</div>
+          <div class="hud-bar"><div class="hud-bar-fill"></div></div>
+          <div class="hud-sub">Alle 32 aanbieders zonder verborgen sturing</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="band band-soft" id="product">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Controleren, niet invullen.</h2>
+        <p>Kies een herkenbaar hypotheekmoment uit de praktijk en schuif met het eigen geld. Of schakel naar hoe jouw eigen AI het dossier ziet.</p>
+      </div>
+      <div class="moments-row" id="moments-bar" role="tablist"></div>
+      <div class="podium-card">
+        <div class="podium-top">
+          <div class="podium-title">
+            <div class="podium-mark" id="podium-hud-mark"></div>
+            <div>
+              <span id="podium-persona">Nora &amp; Sam (29 &amp; 31)</span>
+              <span style="font-weight:500;color:var(--ink-muted);font-size:14px;margin-left:8px;" id="podium-subtitle">Eerste huis samen</span>
+            </div>
+          </div>
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" data-mode="human">Voor jou</button>
+            <button type="button" class="mode-btn" data-mode="agent">Voor je eigen AI (optioneel)</button>
+          </div>
+        </div>
+        <div class="podium-body">
+          <div class="dossier-grid" id="human-dossier">
+            <div class="verify-list" id="verify-list"></div>
+            <div class="calc-box">
+              <div class="calc-kpi-grid">
+                <div class="kpi-tile"><div class="k">Indicatieve hypotheek</div><div class="v tabular-nums" id="calc-loan">€ 430.000</div></div>
+                <div class="kpi-tile"><div class="k">Indicatieve netto last</div><div class="v tabular-nums" id="calc-monthly">€ 1.542 / mnd</div></div>
+              </div>
+              <div class="slider-wrap">
+                <div class="slider-head"><span>Eigen geld meenemen</span><span class="tabular-nums" style="color:var(--accent-strong);" id="equity-readout">€ 25.000</span></div>
+                <input type="range" class="hz-range" id="equity-slider" min="0" max="150000" step="5000" value="25000" aria-label="Eigen geld meenemen">
+              </div>
+              <div class="calc-note" id="calc-note">“Kunnen we dit echt betalen, inclusief kosten en maandlasten?”</div>
+            </div>
+          </div>
+          <div class="agent-view" id="agent-view">
+            <div class="agent-head">
+              <strong>Huzzo MCP Dossier Endpoint (alleen-lezen voor jouw eigen AI)</strong>
+              <button type="button" class="agent-copy" id="copy-mcp-btn">Kopieer MCP-call</button>
+            </div>
+            <pre id="agent-json" style="white-space:pre-wrap;margin:0;"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="rust">
+    <div class="wrap split-living">
+      <div class="living-frame">
+        <img src="assets/lifestyle-living.jpg" alt="Ontspannen huiseigenaar met koffie op de bank">
+        <div class="living-badge">
+          <div><strong>Eén dossier. Geen losse mappen meer.</strong><div style="font-size:12.5px;color:#475569;">Elk cijfer wijst direct terug naar de bron.</div></div>
+          <span style="font-size:12.5px;font-weight:700;color:#0284C7;">100% van jou</span>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:10px;">
+          <h2>Rust op het moment dat het ertoe doet.</h2>
+          <p>Een bod geaccepteerd is eerst blijdschap en daarna vaak twijfel. Huzzo haalt de haast en onduidelijkheid uit elke stap.</p>
+        </div>
+        <div class="calm-grid">
+          <div class="calm-card"><span class="calm-tag">Overweldigd</span><h3>Eén vraag tegelijk</h3><p>Geen vaktaal en geen tegenstrijdige rekentools. Diepgang ligt klaar zodra je die zelf opent.</p></div>
+          <div class="calm-card"><span class="calm-tag">Bang voor een fout</span><h3>Geld, timing en risico samen</h3><p>Ook tegenvallers en aannames zie je vooraf op één plek, steeds met bronvermelding.</p></div>
+          <div class="calm-card"><span class="calm-tag">Paniek na het bod</span><h3>Deadlines staan al klaar</h3><p>Na het winnende bod zie je meteen wat wanneer nodig is voor het voorbehoud van financiering.</p></div>
+          <div class="calm-card"><span class="calm-tag">Machteloos</span><h3>Jij stuurt bij, niets zit vast</h3><p>Huzzo leest en vult vooraf in. Jij controleert en elk cijfer of document pas je met één klik aan.</p></div>
+          <div class="calm-card"><span class="calm-tag">Alleen twijfelen</span><h3>Ik weet het niet mag altijd</h3><p>Geen drempel en geen schaamte over regels. Huzzo kijkt met je mee in gewone mensentaal.</p></div>
+          <div class="calm-card"><span class="calm-tag">Wantrouwen</span><h3>Onafhankelijk vergelijken</h3><p>Alle aanbieders staan naast elkaar in beeld, zonder commerciële voorkeur of sturing op de lijst.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-soft">
+    <div class="wrap">
+      <div class="terrace-split">
+        <div class="terrace-photo">
+          <img src="assets/lifestyle-terrace.jpg" alt="Stel proost samen op hun dakterras in de zon">
+        </div>
+        <div class="terrace-copy">
+          <span class="pill-beta" style="align-self:flex-start;">Hele hypotheekleven</span>
+          <h3>Eén dossier. Je hele hypotheekleven. Van jou.</h3>
+          <p>Van je eerste huis kopen tot verbouwen, verduurzamen of een rentevaste periode die tussen 2026 en 2028 afloopt.</p>
+        </div>
+      </div>
+      <div class="bento-4">
+        <div class="bento-card"><div class="bento-num">1</div><h4>Bronnen ophalen</h4><p>UWV, Belastingdienst, MijnDUO en Kadaster vullen je uitgangspunt betrouwbaar voor.</p></div>
+        <div class="bento-card"><div class="bento-num">2</div><h4>Alles open vergelijken</h4><p>Je ziet rente, voorwaarden en maandlast bij elke geldverstrekker eerlijk naast elkaar.</p></div>
+        <div class="bento-card"><div class="bento-num">3</div><h4>Zelf of met je eigen AI</h4><p>Werk rustig zelf in je scherm of laat je eigen Claude of ChatGPT scenario's doorrekenen.</p></div>
+        <div class="bento-card"><div class="bento-num">4</div><h4>Meenemen voor later</h4><p>Je opgebouwde dossier blijft van jou voor later oversluiten, overwaarde of een volgend huis.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="aanbieders">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Alle aanbieders in beeld. Geen sturing.</h2>
+        <p>Wat je zelf controleert en aanlevert, doe je eenmalig digitaal in plaats van vijf keer opnieuw. Alle genoemde voorbeelden zijn indicatief.</p>
+      </div>
+      <div class="lenders-wrap">
+        <div class="lender-table-card">
+          <table class="lender-table">
+            <thead><tr><th>Aanbieder (indicatief voorbeeld)</th><th>10 jaar vast</th><th>Indicatieve maandlast</th><th>Zichtbaarheid</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Nationale-Nederlanden</strong></td><td class="tabular-nums">3,61%</td><td class="tabular-nums">€ 1.536</td><td><span class="zero-fee">Ook zonder aanstelling</span></td></tr>
+              <tr><td><strong>Obvion</strong></td><td class="tabular-nums">3,64%</td><td class="tabular-nums">€ 1.542</td><td>Volledig in beeld</td></tr>
+              <tr><td><strong>Rabobank</strong></td><td class="tabular-nums">3,66%</td><td class="tabular-nums">€ 1.548</td><td><span class="zero-fee">Ook zonder aanstelling</span></td></tr>
+              <tr><td><strong>ASN Bank</strong></td><td class="tabular-nums">3,69%</td><td class="tabular-nums">€ 1.554</td><td>Volledig in beeld</td></tr>
+              <tr><td><strong>MUNT Hypotheken</strong></td><td class="tabular-nums">3,62%</td><td class="tabular-nums">€ 1.539</td><td>Volledig in beeld</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="price-stack">
+          <div class="price-card featured"><h3>Dossier opbouwen &amp; doorrekenen</h3><div class="price-num tabular-nums">€ 0</div><p>Haal je gegevens uit de bron, test al je scenario's en bewaar je eigen dossier zolang je wilt.</p><a href="#start" class="btn-cta">Maak een account</a></div>
+          <div class="price-card"><h3>Advies en aanvraag</h3><div class="price-num" style="font-size:21px;color:var(--accent-strong);">Binnenkort beschikbaar</div><p>Scherp geprijsd zodra onze vergunning rond is. Wat je zelf al compleet hebt gezet, daar betaal je niet voor.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-cta" id="start">
+    <div class="wrap">
+      <div class="footer-top">
+        <h2>Jouw huzzo<span>.</span><br>Blijft van jou<span>.</span></h2>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="#product" class="btn-cta lg">Maak nu een account</a>
+          <a href="index.html" class="btn-sec" style="background:rgba(255,255,255,0.12);color:#ffffff;border-color:rgba(255,255,255,0.25);">Open Merkreview</a>
+        </div>
+      </div>
+      <div class="footer-bot">
+        <div class="footer-row">
+          <div class="footer-logo" id="footer-lockup"></div>
+          <div class="footer-links">
+            <a href="index.html?tab=merk">Logo &amp; Iconen</a>
+            <a href="index.html?tab=galerij">20 Homepages</a>
+            <a href="index.html?tab=testlab">Test-Lab</a>
+            <a href="index.html?tab=stemmen">Stemmen</a>
+          </div>
+        </div>
+        <p class="compliance-line">huzzo b.v., nijmegen. afm-vergunning in aanvraag. binnenkort kun je bij huzzo ook hypotheekadvies krijgen en een hypotheek aanvragen. alle getoonde cijfers op deze pagina zijn indicatieve voorbeelden.</p>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="preview-dock" id="preview-dock" aria-label="Merkrichting en kleur testen">
+    <div class="dock-head"><span>Logo &amp; kleur kiezen</span><button type="button" class="dock-toggle" id="dock-toggle">Verberg</button></div>
+    <div class="dock-body">
+      <div class="dock-row">
+        <button type="button" class="chip-sm active" data-dir="d1">01 Zuiver + Los</button>
+        <button type="button" class="chip-sm" data-dir="d2">02 Geïntegreerd</button>
+        <button type="button" class="chip-sm" data-dir="d3">03 Zegel + huzzo.</button>
+      </div>
+      <div class="dock-row">
+        <select id="dock-preset" class="chip-sm" style="max-width:210px;padding:5px 8px;" aria-label="20 kleurvarianten"></select>
+        <a href="index.html" class="chip-sm" style="margin-left:auto;">Merkreview</a>
+      </div>
+    </div>
+  </aside>
+
+<script>
+(function () {
+  function renderBrandVectors() {
+    var dKey = document.documentElement.getAttribute("data-dir") || "d1";
+    var dir = window.HUZZO_DIRS[dKey] || window.HUZZO_DIRS.d1;
+    document.getElementById("nav-lockup").innerHTML = dir.wordmarkSvg(32);
+    document.getElementById("footer-lockup").innerHTML = dir.wordmarkSvg(32);
+    document.getElementById("hero-hud-mark").innerHTML = dir.iconSvg(20);
+    document.getElementById("podium-hud-mark").innerHTML = dir.iconSvg(20);
+  }
+
+  var SCENARIOS = [
+    { id: "solo", pill: "Eerste huis alleen", persona: "Starter alleen (30)", sub: "€62.000 inkomen en studieschuld", quote: "“Kan ik alleen kopen bij €345.000 en toch mijn buffer overhouden?”", loan: 298000, monthly: 1125, eqDefault: 45000, rows: [{ src: "UWV Loonheffing", lbl: "Jaarinkomen vastgesteld", val: "€ 62.000 bruto per jaar" }, { src: "MijnDUO", lbl: "Studielening geverifieerd", val: "€ 28.400 restant SF35" }, { src: "Funda / Kadaster", lbl: "Beoogde woningprijs", val: "€ 345.000 kosten koper incl." }] },
+    { id: "couple", pill: "Eerste huis samen", persona: "Nora & Sam (29 & 31)", sub: "Twee salarissen, bod op €455.000", quote: "“Kunnen we dit echt betalen, inclusief kosten en maandlasten?”", loan: 430000, monthly: 1542, eqDefault: 25000, rows: [{ src: "UWV Loonheffing", lbl: "Gezamenlijk toetsinkomen", val: "€ 104.500 per jaar" }, { src: "Belastingdienst", lbl: "Eigenwoningforfait & aftrek", val: "Verwerkt in netto raming" }, { src: "Kadaster", lbl: "Beoogde koopprijs", val: "€ 455.000 (energielabel B)" }] },
+    { id: "zzp", pill: "Zzp 14 maanden", persona: "Amir & Sophie (33 & 32)", sub: "Eenmanszaak 14 maanden actief", quote: "“Welk inkomen telt echt mee en welke stukken vraagt een bank?”", loan: 392000, monthly: 1460, eqDefault: 35000, rows: [{ src: "Belastingdienst IB", lbl: "Winst + loondiensthistorie", val: "Gemiddelde 36 mnd berekend" }, { src: "KvK Uittreksel", lbl: "Startdatum onderneming", val: "14 maanden erkend bij 9 aanbieders" }, { src: "MijnDUO", lbl: "Geen studieschuld aangetroffen", val: "Gecontroleerd uit bron" }] },
+    { id: "next", pill: "Volgend huis", persona: "Eva & Jeroen (41 & 42)", sub: "Verkoop €500.000, koop €650.000", quote: "“Wat kost het precies zolang we twee huizen tegelijk hebben?”", loan: 540000, monthly: 1890, eqDefault: 110000, rows: [{ src: "Kadaster", lbl: "Overwaarde huidige woning", val: "€ 195.000 indicatief" }, { src: "Belastingdienst", lbl: "Bijleenregeling verwerkt", val: "Volledige eigenwoningreserve meegeteld" }, { src: "UWV Loonheffing", lbl: "Gezamenlijk toetsinkomen", val: "€ 134.000 bruto per jaar" }] },
+    { id: "reno", pill: "Verbouwen", persona: "Farah (44)", sub: "Verbouwing van €60.000", quote: "“Uit spaargeld betalen of mijn bestaande hypotheek verhogen?”", loan: 315000, monthly: 1088, eqDefault: 20000, rows: [{ src: "Kadaster", lbl: "Woningwaarde vóór verbouwing", val: "€ 485.000 indicatief" }, { src: "HDN / Bank", lbl: "Huidige leningdeel", val: "€ 255.000 tegen 2,1% vast" }, { src: "Energielabel", lbl: "Sprong van C naar A", val: "Extra duurzaamheidsruimte meegenomen" }] },
+    { id: "rate", pill: "Rente loopt af", persona: "Pieter (48)", sub: "1,8% rente eindigt juni 2027", quote: "“Wat betaal ik straks als mijn oude lage rente vervalt?”", loan: 270000, monthly: 965, eqDefault: 15000, rows: [{ src: "Huidig leningdeel", lbl: "Einde rentevaste periode", val: "1 juni 2027 (restant € 270.000)" }, { src: "Marktvergelijk", lbl: "Verschil verlengen of overstappen", val: "32 geldverstrekkers op totaalplaatje" }, { src: "Belastingdienst", lbl: "Netto rente-aftrek effect", val: "Automatisch bijgewerkt bij 3,64%" }] },
+    { id: "divorce", pill: "Scheiden", persona: "Alleen verder (40)", sub: "Huidige hypotheek €260.000", quote: "“Kan ik in mijn eigen huis blijven wonen na overname?”", loan: 285000, monthly: 1094, eqDefault: 10000, rows: [{ src: "UWV Loonheffing", lbl: "Eigen jaarinkomen", val: "€ 71.000 bruto per jaar" }, { src: "Kadaster", lbl: "Getaxeerde waarde-indicatie", val: "€ 395.000 (uitkooppartner berekend)" }, { src: "Acceptatieregels", lbl: "Beheernorm vs nieuwe norm", val: "Alleen-blijven toetsing meegenomen" }] },
+    { id: "pension", pill: "Overwaarde", persona: "Linda & Henk (68 & 70)", sub: "Gepensioneerd, woning €520.000", quote: "“Wat doet een kleine opname met ons netto pensioeninkomen?”", loan: 140000, monthly: 512, eqDefault: 0, rows: [{ src: "MijnPensioenoverzicht", lbl: "AOW + aanvullend pensioen", val: "€ 58.400 bruto per jaar" }, { src: "Kadaster", lbl: "Vrije overwaarde", val: "€ 460.000 op huidige woning" }, { src: "Seniorenregeling", lbl: "Werkelijke lastentoets", val: "Doorgerekend bij seniorenaanbieders" }] }
+  ];
+
+  var activeIdx = 1;
+  var slider = document.getElementById("equity-slider");
+  var fmtEUR = function (n) { return "€ " + Math.round(n).toLocaleString("nl-NL"); };
+
+  function renderMoments() {
+    document.getElementById("moments-bar").innerHTML = SCENARIOS.map(function (s, idx) {
+      return '<button type="button" class="moment-pill ' + (idx === activeIdx ? "active" : "") + '" data-idx="' + idx + '">' + s.pill + "</button>";
+    }).join("");
+    document.querySelectorAll(".moment-pill").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeIdx = Number(btn.dataset.idx);
+        slider.value = SCENARIOS[activeIdx].eqDefault;
+        renderMoments();
+        renderDossier();
+      });
+    });
+  }
+
+  function renderDossier() {
+    var s = SCENARIOS[activeIdx];
+    var eq = Number(slider.value);
+    var adjLoan = Math.max(85000, s.loan - (eq - s.eqDefault));
+    var adjMonthly = Math.max(320, Math.round(s.monthly * (adjLoan / s.loan)));
+
+    document.getElementById("podium-persona").textContent = s.persona;
+    document.getElementById("podium-subtitle").textContent = s.sub;
+    document.getElementById("calc-loan").textContent = fmtEUR(adjLoan);
+    document.getElementById("calc-monthly").textContent = fmtEUR(adjMonthly) + " / mnd";
+    document.getElementById("equity-readout").textContent = fmtEUR(eq);
+    document.getElementById("calc-note").textContent = s.quote;
+    if (activeIdx === 1) {
+      document.getElementById("hero-max-val").textContent = fmtEUR(adjLoan + 38500);
+      document.getElementById("hero-net-val").textContent = fmtEUR(adjMonthly) + " / mnd";
+    }
+    document.getElementById("verify-list").innerHTML = s.rows.map(function (r, i) {
+      return '<div class="verify-item"><div class="verify-meta"><div class="src">' + r.src + '</div><div class="lbl">' + r.lbl + '</div><div class="val">' + r.val + '</div></div><div class="verify-actions"><button type="button" class="pill-klopt ' + (i === 0 ? "confirmed" : "") + '">Klopt</button><button type="button" class="pill-wijzig">Wijzig</button></div></div>';
+    }).join("");
+    document.querySelectorAll(".pill-klopt").forEach(function (b) {
+      b.addEventListener("click", function () { b.classList.toggle("confirmed"); });
+    });
+    document.getElementById("agent-json").innerHTML =
+      '{\n  <span class="tok-k">"tool"</span>: <span class="tok-s">"huzzo.dossier.calculate_scenarios"</span>,\n  <span class="tok-k">"persona_label"</span>: <span class="tok-s">"' + s.persona + '"</span>,\n  <span class="tok-k">"eigen_geld_eur"</span>: <span class="tok-n">' + eq + '</span>,\n  <span class="tok-k">"indicative_loan_eur"</span>: <span class="tok-n">' + adjLoan + '</span>,\n  <span class="tok-k">"indicative_monthly_net_eur"</span>: <span class="tok-n">' + adjMonthly + '</span>,\n  <span class="tok-k">"all_lenders_in_view"</span>: <span class="tok-n">true</span>\n}';
+  }
+
+  document.querySelectorAll(".mode-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".mode-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      document.getElementById("human-dossier").classList.toggle("hidden", btn.dataset.mode !== "human");
+      document.getElementById("agent-view").classList.toggle("active", btn.dataset.mode === "agent");
+    });
+  });
+  slider.addEventListener("input", renderDossier);
+  document.getElementById("copy-mcp-btn").addEventListener("click", function () {
+    var b = this;
+    b.textContent = "Gekopieerd";
+    setTimeout(function () { b.textContent = "Kopieer MCP-call"; }, 1600);
+  });
+
+  function syncDock(attr, val) {
+    document.documentElement.setAttribute(attr, val);
+    document.querySelectorAll(".chip-sm[" + attr + "]").forEach(function (c) {
+      c.classList.toggle("active", c.getAttribute(attr) === val);
+    });
+    if (attr === "data-dir") renderBrandVectors();
+  }
+
+  var dockSelect = document.getElementById("dock-preset");
+  if (dockSelect && window.HUZZO_PRESETS) {
+    dockSelect.innerHTML = window.HUZZO_PRESETS.map(function (pr) {
+      return '<option value="' + pr.id + '">' + pr.code + " " + pr.name + "</option>";
+    }).join("");
+    dockSelect.addEventListener("change", function () {
+      if (window.applyHuzzoPreset) window.applyHuzzoPreset(this.value);
+    });
+  }
+
+  document.querySelectorAll(".chip-sm[data-dir]").forEach(function (c) {
+    c.addEventListener("click", function () { syncDock("data-dir", c.dataset.dir); });
+  });
+  document.getElementById("dock-toggle").addEventListener("click", function () {
+    var dock = document.getElementById("preview-dock");
+    dock.classList.toggle("collapsed");
+    this.textContent = dock.classList.contains("collapsed") ? "Kiezen" : "Verberg";
+  });
+
+  window.addEventListener("message", function (ev) {
+    if (!ev.data || typeof ev.data !== "object") return;
+    if (ev.data.dir && window.HUZZO_DIRS[ev.data.dir]) syncDock("data-dir", ev.data.dir);
+    if (ev.data.font) document.documentElement.setAttribute("data-font", ev.data.font);
+    if (ev.data.preset && window.applyHuzzoPreset) {
+      window.applyHuzzoPreset(ev.data.preset);
+      if (dockSelect) dockSelect.value = ev.data.preset;
+    } else if (ev.data.surface) {
+      syncDock("data-surface", ev.data.surface);
+    }
+  });
+
+  var p = new URLSearchParams(window.location.search);
+  if (p.get("dir") && window.HUZZO_DIRS[p.get("dir")]) syncDock("data-dir", p.get("dir"));
+  if (p.get("font")) document.documentElement.setAttribute("data-font", p.get("font"));
+  if (p.get("preset") && window.applyHuzzoPreset) {
+    window.applyHuzzoPreset(p.get("preset"));
+    if (dockSelect) dockSelect.value = p.get("preset");
+  } else if (p.get("surface") === "light" || p.get("surface") === "schemer") {
+    syncDock("data-surface", p.get("surface"));
+  }
+
+  renderMoments();
+  renderDossier();
+  renderBrandVectors();
+})();
+</script>
+</body>
+</html>

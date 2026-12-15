@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="nl" data-dir="d1" data-surface="light">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huzzo Merkreview, Volledig Overzicht (3 Logo's, 8 Iconen, 20 Homepages &amp; Test-Lab)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="huzzo-tokens.css">
+<script src="huzzo-brands.js"></script>
+<script>
+  (function () {
+    var p = new URLSearchParams(window.location.search);
+    var d = p.get("dir");
+    if (d && window.HUZZO_DIRS && window.HUZZO_DIRS[d]) document.documentElement.setAttribute("data-dir", d);
+  })();
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-soft);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: none; }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 90;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid #D8E4F0;
+    color: #0B1B3D;
+  }
+  .topbar-inner {
+    max-width: 1400px; margin: 0 auto; padding: 11px 22px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand-meta { display: flex; align-items: center; gap: 9px; }
+  .brand-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+  .ver-pill {
+    font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: #E8F4FD; color: #0369A1; border: 1px solid #BAE6FD;
+  }
+
+  .dir-switcher {
+    display: flex; flex-wrap: wrap; gap: 5px; padding: 4px;
+    background: #F1F5F9; border: 1px solid #DCE5F0; border-radius: 999px;
+  }
+  .dir-pill {
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    color: #475569; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .dir-pill .num { font-family: var(--font-mono); font-size: 11px; opacity: 0.72; }
+  .dir-pill.active { background: #0B1B3D; color: #FFFFFF; box-shadow: 0 4px 12px rgba(11, 27, 61, 0.22); }
+
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 4px; background: #F1F5F9; padding: 4px; border-radius: 12px; border: 1px solid #DCE5F0; }
+  .tab-btn { padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700; color: #475569; }
+  .tab-btn.active { background: #FFFFFF; color: #0B1B3D; box-shadow: 0 2px 6px rgba(11, 27, 61, 0.08); }
+
+  .container { max-width: 1400px; margin: 0 auto; padding: 22px 22px 64px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .method-bar {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 14px 20px; margin-bottom: 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    box-shadow: var(--shadow-card);
+  }
+  .round-steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px; }
+  .r-chip { padding: 5px 11px; border-radius: 999px; font-weight: 600; background: var(--bg-soft); border: 1px solid var(--border); color: var(--ink-muted); }
+  .r-chip.now { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-xl);
+    padding: 24px; box-shadow: var(--shadow-card);
+  }
+  .grid-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .eq-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .sec-title { font-family: var(--font-display); font-size: 27px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 6px; }
+  .sub-title { font-family: var(--font-display); font-size: 18.5px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .lead { font-size: 14.5px; color: var(--ink-muted); }
+
+  /* Showcase Stages */
+  .stage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  .stage-box { border-radius: 16px; padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 170px; }
+  .stage-box.light { background: #FFFFFF; color: #0B1B3D; border: 1px solid #D8E4F0; }
+  .stage-box.schemer { background: #192742; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.14); }
+  .stage-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.65; }
+  .stage-marks { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .squircle-preview {
+    width: 58px; height: 58px; border-radius: 15px; display: grid; place-items: center;
+    box-shadow: 0 10px 24px rgba(10, 19, 54, 0.22); flex-shrink: 0;
+  }
+
+  .meta-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+  .meta-box strong { display: block; font-size: 13px; margin-bottom: 3px; color: var(--ink); }
+  .meta-box p { font-size: 13px; color: var(--ink-muted); line-height: 1.48; }
+
+  .compare-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  .cmp-card {
+    background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 16px;
+    text-align: left; display: flex; flex-direction: column; gap: 10px;
+  }
+  .cmp-card.active { border-color: var(--accent); background: var(--bg-soft); }
+  .cmp-stage {
+    background: #FFFFFF; color: #0B1B3D; border: 1px solid #D8E4F0; border-radius: 11px;
+    padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .cmp-head { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 700; }
+  .tag-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); }
+
+  /* Icon Archive + Font Cards */
+  .icon-card {
+    border: 1px solid var(--border); border-radius: 16px; padding: 15px;
+    background: var(--card-alt); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .icon-card.starred { border-color: #FF5C1A; box-shadow: 0 0 0 1px #FF5C1A; }
+  .icon-stage-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .icon-pad { height: 64px; border-radius: 11px; display: grid; place-items: center; }
+  .icon-pad.w { background: #FFFFFF; color: #0B1B3D; border: 1px solid #DCE8F5; }
+  .icon-pad.d { background: #192742; color: #FFFFFF; }
+
+  .font-card {
+    border: 2px solid var(--border); border-radius: 15px; padding: 14px; background: var(--card); text-align: left;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .font-card.active { border-color: var(--accent); background: var(--bg-soft); }
+
+  .star-btn {
+    padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    border: 1px solid var(--border); background: var(--card); color: var(--ink-muted);
+  }
+  .star-btn.on { background: #FFF1EA; color: #D9480F; border-color: #FF5C1A; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px; border-radius: 999px; background: var(--cta-bg); color: var(--cta-ink);
+    font-size: 13px; font-weight: 700; box-shadow: var(--shadow-cta);
+  }
+  .btn-outline {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 16px; border-radius: 999px; background: var(--card); color: var(--ink);
+    border: 1px solid var(--border); font-size: 13px; font-weight: 600;
+  }
+
+  /* 20 Variant Miniature Gallery */
+  .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .seg-group { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--card); padding: 4px; border-radius: 999px; border: 1px solid var(--border); }
+  .seg-btn { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+  .seg-btn.active { background: var(--ink); color: var(--bg); }
+
+  .mini-card {
+    border: 2px solid var(--border); border-radius: 16px; background: var(--card); overflow: hidden;
+    display: flex; flex-direction: column; transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .mini-card:hover { transform: translateY(-2px); }
+  .mini-card.active { border-color: var(--accent); }
+  .mini-hero {
+    padding: 12px 13px 14px; min-height: 152px; display: flex; flex-direction: column; justify-content: space-between;
+    border-bottom: 1px solid rgba(11, 27, 61, 0.08);
+  }
+  .mini-nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+  .mini-cta { padding: 3px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 700; }
+  .mini-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 8px; align-items: end; }
+  .mini-h1 { font-size: 14px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+  .mini-dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; margin-left: 2px; vertical-align: baseline; }
+  .mini-hud {
+    background: #FFFFFF; color: #0B1B3D; border-radius: 10px; padding: 7px 8px;
+    box-shadow: 0 6px 14px rgba(11, 27, 61, 0.14); border: 1px solid rgba(11, 27, 61, 0.08);
+  }
+  .mini-hud .lbl { font-size: 8px; color: #64748B; font-weight: 600; }
+  .mini-hud .val { font-size: 11.5px; font-weight: 800; }
+  .mini-meta { padding: 12px 13px; display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: space-between; }
+  .mini-swatches { display: flex; align-items: center; gap: 4px; }
+  .mini-swatches i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(11, 27, 61, 0.14); display: inline-block; }
+  .mini-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
+
+  /* Homepage Tab */
+  .frame-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .select-pill {
+    padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--card); font-size: 12.5px; font-weight: 600; color: var(--ink);
+  }
+  .iframe-wrap {
+    margin: 0 auto; width: 100%; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border); box-shadow: var(--shadow-card); background: var(--bg);
+    transition: max-width 0.25s ease;
+  }
+  .iframe-wrap.mobile { max-width: 390px; border-width: 8px; border-color: #0B1B3D; border-radius: 36px; }
+  .iframe-wrap iframe { width: 100%; height: 82vh; min-height: 700px; border: 0; display: block; }
+
+  /* Test-Lab */
+  .iphone-frame {
+    width: 320px; max-width: 100%; margin: 0 auto;
+    border-radius: 42px; border: 10px solid #0F172A; padding: 16px 16px 20px;
+    background: linear-gradient(160deg, #E2EFFB 0%, #C8DFF7 45%, #DCE6F7 100%);
+    color: #0F172A; box-shadow: 0 24px 48px rgba(11, 27, 61, 0.20);
+  }
+  .iphone-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 18px; padding: 0 4px; }
+  .notch { width: 82px; height: 18px; border-radius: 999px; background: #0F172A; }
+  .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 14px; justify-items: center; }
+  .app-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px; }
+  .app-sq { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 16px; box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16); }
+  .app-tile span { font-size: 11px; font-weight: 600; color: #0F172A; text-align: center; white-space: nowrap; }
+  .app-tile.is-huzzo span { font-weight: 800; color: #0B1B3D; }
+
+  .chrome-mock { border: 1px solid #CBD5E1; border-radius: 14px; overflow: hidden; background: #F8FAFC; }
+  .chrome-tabs { display: flex; align-items: center; gap: 6px; padding: 8px 10px 0; background: #E2E8F0; }
+  .c-tab { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 10px 10px 0 0; font-size: 12px; color: #475569; max-width: 185px; overflow: hidden; white-space: nowrap; }
+  .c-tab.active { background: #FFFFFF; color: #0B1B3D; font-weight: 700; }
+  .fav16 { width: 16px; height: 16px; border-radius: 4px; display: grid; place-items: center; flex-shrink: 0; }
+  .chrome-url { padding: 8px 12px; background: #FFFFFF; border-bottom: 1px solid #E2E8F0; font-family: var(--font-mono); font-size: 11.5px; color: #475569; }
+
+  .nav-mock { border: 1px solid var(--border); border-radius: 14px; padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .nav-mock.light { background: #FFFFFF; color: #0B1B3D; }
+  .nav-mock.schemer { background: #192742; color: #FFFFFF; border-color: rgba(255,255,255,0.14); }
+  .nav-mock svg { height: 24px; width: auto; display: block; }
+  .nav-mock-links { display: flex; gap: 16px; font-size: 12.5px; opacity: 0.78; }
+
+  .dossier-cover { border-radius: 16px; padding: 22px; background: #FFFFFF; color: #0B1B3D; border: 1px solid #D8E4F0; border-top: 6px solid var(--accent); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  table.comp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+  table.comp-table th, table.comp-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  table.comp-table th { background: var(--bg-soft); font-weight: 700; font-size: 12.5px; color: var(--ink-muted); }
+  .dot-swatch { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; vertical-align: middle; }
+
+  /* Voting Tab */
+  .voter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+  .score-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .score-btns { display: inline-flex; gap: 4px; }
+  .s-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-soft); font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+  .s-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .note-input { width: 100%; margin-top: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-soft); font-size: 13px; color: var(--ink); }
+
+  @media (max-width: 1120px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-5 { grid-template-columns: repeat(2, 1fr); }
+    .grid-2, .grid-3, .eq-2, .compare-strip, .stage-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .grid-4, .grid-5 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-meta">
+        <span class="brand-title">Huzzo Merkreview</span>
+        <span class="ver-pill">Ronde 1, volledig overzicht (15 dec)</span>
+      </div>
+
+      <div class="dir-switcher" role="group" aria-label="Huis-h logokoppeling">
+        <button type="button" class="dir-pill active" data-dir="d1"><span class="num">01</span>Zuiver + Los Huis-h</button>
+        <button type="button" class="dir-pill" data-dir="d2"><span class="num">02</span>Geïntegreerde Huis-h</button>
+        <button type="button" class="dir-pill" data-dir="d3"><span class="num">03</span>Zegel + Zuiver huzzo.</button>
+      </div>
+
+      <nav class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="merk">Logo &amp; Iconen</button>
+        <button type="button" class="tab-btn" data-tab="galerij">20 Homepages</button>
+        <button type="button" class="tab-btn" data-tab="homepage">Live Homepage</button>
+        <button type="button" class="tab-btn" data-tab="testlab">Test-Lab</button>
+        <button type="button" class="tab-btn" data-tab="stemmen">Stemmen</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="method-bar">
+      <div class="round-steps">
+        <strong style="margin-right:4px;">Volledig overzicht (altijd deze vaste URL):</strong>
+        <span class="r-chip now">3 Huis-h logokoppelingen (ronde punt)</span>
+        <span class="r-chip now">8 Icoonrichtingen</span>
+        <span class="r-chip now">5 Lettertypen</span>
+        <span class="r-chip now">20 Kleur-homepages</span>
+      </div>
+      <span style="font-size:12.5px;color:var(--ink-muted);">Eerst breed samen kijken, favorieten met een ster markeren en daarna terugbrengen tot één winnaar.</span>
+    </div>
+
+    <!-- TAB 1: LOGO & ICONEN -->
+    <section class="tab-panel active" id="tab-merk">
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag-pill" id="m-subtitle">Revolut x KLM rolverdeling</span>
+          <h1 class="sec-title" id="m-title" style="margin-top:8px;">01. Zuiver + Los Huis-h</h1>
+          <p class="lead" id="m-tagline">Strak zuiver woordmerk huzzo. op de site, jouw Huis-h als krachtig app-icoon en favicon.</p>
+
+          <div class="stage-grid">
+            <div class="stage-box light">
+              <div class="stage-lbl">Daglicht (Licht)</div>
+              <div class="stage-marks">
+                <div id="m-wm-light" style="color:#0B1B3D;"></div>
+                <div class="squircle-preview" id="m-app-light"></div>
+              </div>
+              <div style="font-size:12px;color:#475569;">Huis-h icoon + zuivere ronde punt in één maatstelsel.</div>
+            </div>
+            <div class="stage-box schemer">
+              <div class="stage-lbl">Avondlicht (Schemerblauw)</div>
+              <div class="stage-marks">
+                <div id="m-wm-schemer" style="color:#FFFFFF;"></div>
+                <div class="squircle-preview" id="m-app-schemer" style="border:1px solid rgba(255,255,255,0.22);"></div>
+              </div>
+              <div style="font-size:12px;color:#B8CAE0;">Zelfde vectorproporties op warm donkerblauw.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+            <button type="button" class="btn-primary" id="btn-go-galerij">Bekijk alle 20 kleur-homepages</button>
+            <button type="button" class="btn-outline" id="btn-go-testlab">Open Test-Lab</button>
+            <button type="button" class="btn-outline" id="btn-go-home">Open Live Homepage</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="sub-title">Samenhang tussen Huis-h en woordmerk</h2>
+          <div class="meta-box" style="margin-top:10px;"><strong>Koppelingsidee</strong><p id="m-strategy"></p></div>
+          <div class="meta-box"><strong>Vector-eenheid &amp; ronde punt</strong><p id="m-unity"></p></div>
+          <div class="meta-box"><strong>BOIP-woordmerk 1561131</strong><p id="m-boip"></p></div>
+          <div class="meta-box" style="margin-bottom:0;"><strong>Marktpositie</strong><p id="m-comp"></p></div>
+        </div>
+      </div>
+
+      <!-- 3 ways to combine Huis-h with huzzo. -->
+      <div class="card" style="margin-top:20px;">
+        <h2 class="sub-title">3 manieren om het Huis-h icoon aan huzzo. te koppelen</h2>
+        <p class="lead" style="font-size:13.5px;">Rogers favoriete Huis-h op drie professionele manieren naast of in het woordmerk, overal met een ronde punt.</p>
+        <div class="compare-strip" id="compare-strip"></div>
+      </div>
+
+      <!-- All 8 explored icon directions -->
+      <div class="card" style="margin-top:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <div>
+            <h2 class="sub-title">Alle 8 verkende icoonrichtingen (R1 t/m R8)</h2>
+            <p class="lead" style="font-size:13.5px;">Alles wat we in deze reeks hebben onderzocht voor Thijs en Chris in één oogopslag. Geef een ster aan je favorieten.</p>
+          </div>
+          <span class="tag-pill" id="icon-fav-count">0 favoriete iconen</span>
+        </div>
+        <div class="grid-4" id="icon-archive-grid"></div>
+      </div>
+
+      <!-- All 5 display fonts -->
+      <div class="card" style="margin-top:20px;">
+        <h2 class="sub-title">Alle 5 geteste lettertypen voor koppen &amp; cijfers</h2>
+        <p class="lead" style="font-size:13.5px;margin-bottom:12px;">Klik om dit lettertype direct op de Live Homepage te testen.</p>
+        <div class="grid-5" id="font-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 20 HOMEPAGES & KLEURVARIANTEN -->
+    <section class="tab-panel" id="tab-galerij">
+      <div class="card">
+        <div class="filter-bar">
+          <div>
+            <h2 class="sub-title">20 Homepage- &amp; Kleurvarianten (V01 t/m V20)</h2>
+            <p class="lead" style="font-size:13.5px;">Alle lichte daglicht-fades, warme paletten, fintech-variaties en zachte schemerwerelden naast elkaar. Zet een ster op jouw top 3 tot 5.</p>
+          </div>
+          <div class="seg-group" id="gallery-filters">
+            <button type="button" class="seg-btn active" data-filter="all">Alle 20</button>
+            <button type="button" class="seg-btn" data-filter="daglicht">Fris Daglicht (5)</button>
+            <button type="button" class="seg-btn" data-filter="warm">Warm Licht (5)</button>
+            <button type="button" class="seg-btn" data-filter="fintech">Modern Fintech (5)</button>
+            <button type="button" class="seg-btn" data-filter="schemer">Zacht Schemer (5)</button>
+            <button type="button" class="seg-btn" data-filter="favs" id="filter-fav-btn">Favorieten (0)</button>
+          </div>
+        </div>
+        <div class="grid-4" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIVE HOMEPAGE -->
+    <section class="tab-panel" id="tab-homepage">
+      <div class="frame-bar">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <div class="seg-group">
+            <button type="button" class="seg-btn active" data-vp="desktop">Desktop (1440px)</button>
+            <button type="button" class="seg-btn" data-vp="mobile">Mobiel (390px)</button>
+          </div>
+          <select id="home-preset-select" class="select-pill" aria-label="Kies kleurvariant uit 20"></select>
+          <select id="home-font-select" class="select-pill" aria-label="Kies lettertype uit 5">
+            <option value="jakarta">Font: Plus Jakarta Sans</option>
+            <option value="outfit">Font: Outfit</option>
+            <option value="sora">Font: Sora</option>
+            <option value="dmsans">Font: DM Sans</option>
+            <option value="bricolage">Font: Bricolage Grotesque</option>
+          </select>
+        </div>
+        <a href="homepage.html" target="_blank" rel="noopener" id="open-home-link" class="btn-outline">Open homepage in nieuw tabblad</a>
+      </div>
+      <div class="iframe-wrap" id="iframe-wrap">
+        <iframe id="home-frame" title="Huzzo Live Homepage" src="homepage.html?dir=d1&amp;preset=v01&amp;font=jakarta&amp;embed=1"></iframe>
+      </div>
+    </section>
+
+    <!-- TAB 4: TEST-LAB -->
+    <section class="tab-panel" id="tab-testlab">
+      <div class="eq-2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <div>
+              <h2 class="sub-title">1. iPhone Homescreen Test</h2>
+              <p class="lead" style="font-size:13px;">Valt Huzzo naast banken en woonapps rustig maar herkenbaar op?</p>
+            </div>
+            <div class="seg-group">
+              <button type="button" class="seg-btn lab-dir active" data-dir="d1">01</button>
+              <button type="button" class="seg-btn lab-dir" data-dir="d2">02</button>
+              <button type="button" class="seg-btn lab-dir" data-dir="d3">03</button>
+            </div>
+          </div>
+
+          <div class="iphone-frame">
+            <div class="iphone-top"><span>10:50</span><div class="notch"></div><span>5G 94%</span></div>
+            <div class="app-grid">
+              <div class="app-tile"><div class="app-sq" style="background:#FF6200;color:#FFFFFF;">ING</div><span>ING</span></div>
+              <div class="app-tile"><div class="app-sq" style="background:#000099;color:#FF6200;">Rabo</div><span>Rabobank</span></div>
+              <div class="app-tile"><div class="app-sq" style="background:#F7A100;color:#FFFFFF;">funda</div><span>funda</span></div>
+              <div class="app-tile is-huzzo"><div class="app-sq" id="phone-huzzo-icon"></div><span id="phone-huzzo-lbl">Huzzo</span></div>
+              <div class="app-tile"><div class="app-sq" style="background:#111827;color:#FFFFFF;">R</div><span>Revolut</span></div>
+              <div class="app-tile"><div class="app-sq" style="background:#FF6A00;color:#FFFFFF;">DigiD</div><span>DigiD</span></div>
+              <div class="app-tile"><div class="app-sq" style="background:#004C4C;color:#FACC15;">ABN</div><span>ABN AMRO</span></div>
+              <div class="app-tile"><div class="app-sq" style="background:#C61118;color:#FFFFFF;">Hyp</div><span>Hypotheker</span></div>
+              <div class="app-tile"><div class="app-sq" style="background:#25D366;color:#FFFFFF;">WA</div><span>WhatsApp</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="card">
+            <h2 class="sub-title">2. Chrome Tabblad (16px) &amp; Website-balk</h2>
+            <p class="lead" style="font-size:13px;margin-bottom:12px;">Blijft het Huis-h icoon op tabbladgrootte scherp, en oogt het woordmerk rustig?</p>
+            <div class="chrome-mock" style="margin-bottom:14px;">
+              <div class="chrome-tabs">
+                <div class="c-tab active"><span class="fav16" id="fav-16"></span><span>Huzzo dossier, Nora &amp; Sam</span></div>
+                <div class="c-tab"><span class="fav16" style="background:#F7A100;color:#fff;font-size:9px;font-weight:800;">f</span><span>funda.nl</span></div>
+                <div class="c-tab"><span class="fav16" style="background:#154273;color:#fff;font-size:9px;font-weight:800;">M</span><span>MijnOverheid</span></div>
+              </div>
+              <div class="chrome-url">https://app.huzzo.nl/dossier/nora-en-sam</div>
+            </div>
+
+            <div class="nav-mock light">
+              <div id="lab-nav-light" style="color:#0B1B3D;"></div>
+              <div class="nav-mock-links"><span>Hoe het werkt</span><span>Aanbieders</span></div>
+              <span class="btn-primary" style="padding:7px 14px;font-size:12px;">Account</span>
+            </div>
+            <div class="nav-mock schemer" style="margin-bottom:0;">
+              <div id="lab-nav-schemer" style="color:#FFFFFF;"></div>
+              <div class="nav-mock-links" style="color:#CBD5E1;"><span>Hoe het werkt</span><span>Aanbieders</span></div>
+              <span class="btn-primary" style="padding:7px 14px;font-size:12px;">Account</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="sub-title">3. Hypotheekdossier &amp; Slack/E-mail</h2>
+            <div class="dossier-cover" style="margin-top:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div id="lab-dossier-wm" style="color:#0B1B3D;height:24px;"></div>
+                <span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#EFF6FF;color:#1D4ED8;">Bron-gecontroleerd</span>
+              </div>
+              <div>
+                <div style="font-size:11.5px;color:#64748B;font-weight:600;">PERSOONLIJK HYPOTHEEKDOSSIER</div>
+                <div style="font-family:var(--font-display);font-size:20px;font-weight:800;margin-top:2px;">Nora &amp; Sam, aankoop woning Utrecht</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:#475569;border-top:1px solid #E2E8F0;padding-top:10px;">
+                <span>Max. indicatie: <strong class="tabular-nums">€ 468.500</strong></span>
+                <span>Slack-avatar: <span id="lab-slack-av" style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;vertical-align:middle;"></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h2 class="sub-title">4. Concurrentieanalyse (8 Nederlandse &amp; Europese merken)</h2>
+        <p class="lead" style="font-size:13.5px;">Zo wijken onze keuzes af van gevestigde hypotheek- en woonmerken.</p>
+        <table class="comp-table">
+          <thead><tr><th>Merk</th><th>Kleurbeeld</th><th>Beeldmerk &amp; vorm</th><th>Onderscheid van Huzzo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>De Hypotheker</strong></td><td><span class="dot-swatch" style="background:#C61118;"></span>Signaalrood + wit/blauw</td><td>Klassiek woordmerk zonder symbool</td><td>Zwaar rood ontbreekt; licht en digitaal vertrouwen</td></tr>
+            <tr><td><strong>De Hypotheekshop</strong></td><td><span class="dot-swatch" style="background:#F97316;"></span>Oranje + antraciet</td><td>Los rond huisje naast druk schrift</td><td>Huis-h vormt zelf de h of zit strak in een eigen app-zegel</td></tr>
+            <tr><td><strong>Hypotheek Visie</strong></td><td><span class="dot-swatch" style="background:#9E062A;"></span>Bordeaux + marine</td><td>Traditioneel puntdak + onderkast</td><td>Bewuste breuk met bordeaux (#ad1f23) en ouderwets puntdak</td></tr>
+            <tr><td><strong>Funda</strong></td><td><span class="dot-swatch" style="background:#F7A100;"></span>Funda-oranje dominant</td><td>Oranje huis-pijl + blauwe tekst</td><td>Oranje hoogstens accentstip, nooit dominante vlakkleur</td></tr>
+            <tr><td><strong>Huispedia</strong></td><td><span class="dot-swatch" style="background:#19703C;"></span>Helder-/grasgroen</td><td>Geometrisch blokhuisje</td><td>Geen grasgroen; rustige blauwe/frisse merkwerelden</td></tr>
+            <tr><td><strong>Viisi &amp; Frits</strong></td><td><span class="dot-swatch" style="background:#FF6B4A;"></span>Koraal / mintgroen</td><td>Onderkast letters / rond merk</td><td>Uniform vectorraster over Huis-h icoon én woordmerk</td></tr>
+            <tr><td><strong>Gen H &amp; HousingAnywhere</strong></td><td><span class="dot-swatch" style="background:#FF4B27;"></span>Koraal / brug-oranje</td><td>Abstracte handen of brug</td><td>Direct herkenbaar Nederlands thuis zonder abstracte omweg</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: STEMMEN & SHORTLIST -->
+    <section class="tab-panel" id="tab-stemmen">
+      <div class="card">
+        <div class="voter-bar">
+          <div>
+            <h2 class="sub-title">Ronde 1 Stemmen &amp; Shortlist (Roger, Thijs &amp; Chris)</h2>
+            <p class="lead" style="font-size:13.5px;">Beoordeel de 3 Huis-h koppelingen én bundel meteen je ster-favorieten bij de 8 iconen en 20 homepages.</p>
+          </div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn voter-btn active" data-voter="Roger">Ik ben: Roger</button>
+            <button type="button" class="seg-btn voter-btn" data-voter="Thijs">Ik ben: Thijs</button>
+            <button type="button" class="seg-btn voter-btn" data-voter="Chris">Ik ben: Chris</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="vote-cards"></div>
+
+        <div class="meta-box" style="margin-top:18px;">
+          <strong>Geselecteerde ster-favorieten in deze browser</strong>
+          <p id="shortlist-readout">Nog geen ster-favorieten gekozen.</p>
+        </div>
+
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:16px;border-top:1px solid var(--border);">
+          <div id="team-tally" style="font-size:14px;font-weight:600;"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn-outline" id="btn-copy-url">Kopieer vaste link met mijn keuzes</button>
+            <button type="button" class="btn-primary" id="btn-copy-slack">Kopieer samenvatting voor #huzzo-design1</button>
+          </div>
+        </div>
+        <div id="copy-feedback" style="font-size:12.5px;color:var(--ok);font-weight:600;margin-top:8px;min-height:18px;"></div>
+      </div>
+    </section>
+  </main>
+
+<script>
+(function () {
+  var DIRS = window.HUZZO_DIRS;
+  var PRESETS = window.HUZZO_PRESETS || [];
+  var ICONS = window.HUZZO_ICON_ARCHIVE || [];
+  var FONTS = [
+    { id: "jakarta", name: "Plus Jakarta Sans", css: "\"Plus Jakarta Sans\", sans-serif", note: "Modern Europees fintech" },
+    { id: "outfit", name: "Outfit", css: "\"Outfit\", sans-serif", note: "Zacht afgerond, warm" },
+    { id: "sora", name: "Sora", css: "\"Sora\", sans-serif", note: "Strak geometrisch" },
+    { id: "dmsans", name: "DM Sans", css: "\"DM Sans\", sans-serif", note: "Helder neutraal" },
+    { id: "bricolage", name: "Bricolage", css: "\"Bricolage Grotesque\", sans-serif", note: "Huidig Huzzo-font" }
+  ];
+
+  var state = {
+    dir: "d1",
+    tab: "merk",
+    preset: "v01",
+    font: "jakarta",
+    vp: "desktop",
+    filter: "all",
+    voter: "Roger",
+    favPresets: ["v01", "v06", "v16"],
+    favIcons: ["R1", "R2"],
+    votes: {
+      Roger: { d1: [4, 4, 4, ""], d2: [4, 4, 4, ""], d3: [4, 5, 4, ""] },
+      Thijs: { d1: [0, 0, 0, ""], d2: [0, 0, 0, ""], d3: [0, 0, 0, ""] },
+      Chris: { d1: [0, 0, 0, ""], d2: [0, 0, 0, ""], d3: [0, 0, 0, ""] }
+    }
+  };
+
+  try {
+    var saved = localStorage.getItem("huzzo_r1_v3_state");
+    if (saved) {
+      var obj = JSON.parse(saved);
+      if (obj.votes) state.votes = Object.assign(state.votes, obj.votes);
+      if (Array.isArray(obj.favPresets)) state.favPresets = obj.favPresets;
+      if (Array.isArray(obj.favIcons)) state.favIcons = obj.favIcons;
+    }
+  } catch (e) {}
+
+  if (location.hash.indexOf("#state=") === 0) {
+    try {
+      var parsed = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7)))));
+      if (parsed && parsed.votes) state.votes = Object.assign(state.votes, parsed.votes);
+      if (parsed && Array.isArray(parsed.favPresets)) state.favPresets = parsed.favPresets;
+      if (parsed && Array.isArray(parsed.favIcons)) state.favIcons = parsed.favIcons;
+      if (parsed && parsed.dir && DIRS[parsed.dir]) state.dir = parsed.dir;
+      if (parsed && parsed.preset) state.preset = parsed.preset;
+      if (parsed && parsed.font) state.font = parsed.font;
+    } catch (e) {}
+  }
+
+  var qp = new URLSearchParams(location.search);
+  if (qp.get("dir") && DIRS[qp.get("dir")]) state.dir = qp.get("dir");
+  if (qp.get("preset")) state.preset = qp.get("preset");
+  if (qp.get("font")) state.font = qp.get("font");
+  var tabParam = qp.get("tab");
+  if (tabParam === "varianten") tabParam = "galerij";
+  if (tabParam && ["merk", "galerij", "homepage", "testlab", "stemmen"].indexOf(tabParam) !== -1) state.tab = tabParam;
+
+  function saveState() {
+    try {
+      localStorage.setItem("huzzo_r1_v3_state", JSON.stringify({
+        votes: state.votes, favPresets: state.favPresets, favIcons: state.favIcons
+      }));
+    } catch (e) {}
+  }
+
+  function syncIframe() {
+    var frame = document.getElementById("home-frame");
+    if (frame && frame.contentWindow) {
+      frame.contentWindow.postMessage({ dir: state.dir, preset: state.preset, font: state.font }, "*");
+    }
+    var openLink = document.getElementById("open-home-link");
+    if (openLink) openLink.href = "homepage.html?dir=" + state.dir + "&preset=" + state.preset + "&font=" + state.font;
+    var pSel = document.getElementById("home-preset-select");
+    if (pSel) pSel.value = state.preset;
+    var fSel = document.getElementById("home-font-select");
+    if (fSel) fSel.value = state.font;
+  }
+
+  function renderGallery() {
+    var favBtn = document.getElementById("filter-fav-btn");
+    if (favBtn) favBtn.textContent = "Favorieten (" + state.favPresets.length + ")";
+    var d = DIRS[state.dir];
+    var list = PRESETS.filter(function (pr) {
+      if (state.filter === "all") return true;
+      if (state.filter === "favs") return state.favPresets.indexOf(pr.id) !== -1;
+      return pr.group === state.filter;
+    });
+
+    document.getElementById("gallery-grid").innerHTML = list.map(function (pr) {
+      var isFav = state.favPresets.indexOf(pr.id) !== -1;
+      var isAct = state.preset === pr.id;
+      var grad = "linear-gradient(180deg," + pr.fadeTop + " 0%," + pr.soft + " 46%," + pr.bg + " 100%)";
+      var wmHtml = d.wordmarkSvg(15)
+        .replace(/var\(--dot[^)]*\)/g, pr.dot)
+        .replace(/var\(--bg[^)]*\)/g, pr.bg)
+        .replace(/currentColor/g, pr.ink);
+      return '<div class="mini-card ' + (isAct ? "active" : "") + '">' +
+        '<div class="mini-hero" style="background:' + grad + ';color:' + pr.ink + ';">' +
+          '<div class="mini-nav">' + wmHtml + '<span class="mini-cta" style="background:' + pr.cta + ';color:' + pr.ctaInk + ';">Account</span></div>' +
+          '<div class="mini-grid">' +
+            '<div><div class="mini-h1">Zeker weten<span class="mini-dot" style="background:' + pr.dot + ';"></span></div><div style="font-size:9px;opacity:0.78;margin-top:3px;">Direct uit de bron</div></div>' +
+            '<div class="mini-hud"><div class="lbl">Max. indicatief</div><div class="val tabular-nums">€ 468.500</div></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mini-meta">' +
+          '<div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="font-size:13px;">' + pr.code + " " + pr.name + '</strong><div class="mini-swatches"><i style="background:' + pr.fadeTop + ';"></i><i style="background:' + pr.accent + ';"></i><i style="background:' + pr.cta + ';"></i></div></div>' +
+            '<div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">' + pr.note + '</div>' +
+          '</div>' +
+          '<div class="mini-actions">' +
+            '<button type="button" class="star-btn ' + (isFav ? "on" : "") + '" data-star-preset="' + pr.id + '">' + (isFav ? "★ Favoriet" : "☆ Bewaar") + '</button>' +
+            '<button type="button" class="btn-outline" style="padding:5px 11px;font-size:11.5px;" data-open-preset="' + pr.id + '">Open live</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    document.querySelectorAll("[data-star-preset]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.dataset.starPreset;
+        var i = state.favPresets.indexOf(id);
+        if (i === -1) state.favPresets.push(id); else state.favPresets.splice(i, 1);
+        saveState();
+        renderGallery();
+        renderVotes();
+      });
+    });
+    document.querySelectorAll("[data-open-preset]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.preset = b.dataset.openPreset;
+        state.tab = "homepage";
+        renderAll();
+      });
+    });
+  }
+
+  function renderIconArchive() {
+    document.getElementById("icon-fav-count").textContent = state.favIcons.length + " favoriete iconen";
+    document.getElementById("icon-archive-grid").innerHTML = ICONS.map(function (ic) {
+      var isFav = state.favIcons.indexOf(ic.id) !== -1;
+      return '<div class="icon-card ' + (isFav ? "starred" : "") + '">' +
+        '<div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;"><strong style="font-size:13px;">' + ic.name + '</strong><span class="tag-pill">' + ic.tag + '</span></div>' +
+          '<div class="icon-stage-pair"><div class="icon-pad w">' + ic.svg(34) + '</div><div class="icon-pad d">' + ic.svg(34) + '</div></div>' +
+          '<p style="font-size:12px;color:var(--ink-muted);margin-top:8px;">' + ic.note + '</p>' +
+        '</div>' +
+        '<div><button type="button" class="star-btn ' + (isFav ? "on" : "") + '" data-star-icon="' + ic.id + '">' + (isFav ? "★ Favoriet icoon" : "☆ Markeer favoriet") + '</button></div>' +
+      '</div>';
+    }).join("");
+
+    document.querySelectorAll("[data-star-icon]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.dataset.starIcon;
+        var i = state.favIcons.indexOf(id);
+        if (i === -1) state.favIcons.push(id); else state.favIcons.splice(i, 1);
+        saveState();
+        renderIconArchive();
+        renderVotes();
+      });
+    });
+  }
+
+  function renderFonts() {
+    document.getElementById("font-grid").innerHTML = FONTS.map(function (f) {
+      var isAct = state.font === f.id;
+      return '<button type="button" class="font-card ' + (isAct ? "active" : "") + '" data-pick-font="' + f.id + '">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11.5px;font-weight:700;color:var(--ink-muted);">' + f.name + '</span>' + (isAct ? '<span class="tag-pill">Actief</span>' : '') + '</div>' +
+        '<div style="font-family:' + f.css + ';font-weight:800;font-size:21px;letter-spacing:-0.03em;margin:4px 0;">Zeker weten</div>' +
+        '<div style="font-family:' + f.css + ';font-weight:700;font-size:15px;" class="tabular-nums">€ 468.500</div>' +
+        '<div style="font-size:11.5px;color:var(--ink-muted);">' + f.note + '</div>' +
+      '</button>';
+    }).join("");
+
+    document.querySelectorAll("[data-pick-font]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.font = b.dataset.pickFont;
+        renderFonts();
+        syncIframe();
+      });
+    });
+  }
+
+  function renderAll() {
+    var d = DIRS[state.dir];
+    document.documentElement.setAttribute("data-dir", state.dir);
+    document.documentElement.setAttribute("data-surface", "light");
+
+    document.querySelectorAll(".dir-pill").forEach(function (b) { b.classList.toggle("active", b.dataset.dir === state.dir); });
+    document.querySelectorAll(".lab-dir").forEach(function (b) { b.classList.toggle("active", b.dataset.dir === state.dir); });
+    document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === state.tab); });
+    document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.toggle("active", p.id === "tab-" + state.tab); });
+
+    document.getElementById("m-subtitle").textContent = d.subtitle;
+    document.getElementById("m-title").textContent = d.num + ". " + d.name;
+    document.getElementById("m-tagline").textContent = d.tagline;
+    document.getElementById("m-strategy").textContent = d.strategy;
+    document.getElementById("m-unity").textContent = d.unity;
+    document.getElementById("m-boip").textContent = d.boipNote;
+    document.getElementById("m-comp").textContent = d.competitorNote;
+
+    document.getElementById("m-wm-light").innerHTML = d.wordmarkSvg(36);
+    document.getElementById("m-wm-schemer").innerHTML = d.wordmarkSvg(36);
+
+    var appL = document.getElementById("m-app-light");
+    appL.style.background = d.appBg;
+    appL.style.color = d.appInk;
+    appL.innerHTML = d.iconSvg(36);
+
+    var appS = document.getElementById("m-app-schemer");
+    appS.style.background = d.appBg;
+    appS.style.color = d.appInk;
+    appS.innerHTML = d.iconSvg(36);
+
+    document.getElementById("compare-strip").innerHTML = ["d1", "d2", "d3"].map(function (k) {
+      var item = DIRS[k];
+      return '<button type="button" class="cmp-card ' + (k === state.dir ? "active" : "") + '" data-pick="' + k + '">' +
+        '<div class="cmp-head"><span>' + item.num + ". " + item.name + '</span><span class="tag-pill">' + (k === state.dir ? "Actief" : "Bekijken") + '</span></div>' +
+        '<div class="cmp-stage"><span style="color:#0B1B3D;">' + item.wordmarkSvg(24) + '</span><span style="display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:' + item.appBg + ';color:' + item.appInk + ';">' + item.iconSvg(22) + '</span></div>' +
+        '<div style="font-size:12.5px;color:var(--ink-muted);">' + item.subtitle + '</div>' +
+        '</button>';
+    }).join("");
+    document.querySelectorAll(".cmp-card").forEach(function (c) {
+      c.addEventListener("click", function () { state.dir = c.dataset.pick; renderAll(); });
+    });
+
+    /* Test-Lab */
+    var pSq = document.getElementById("phone-huzzo-icon");
+    pSq.style.background = d.appBg;
+    pSq.style.color = d.appInk;
+    pSq.innerHTML = d.iconSvg(34);
+    document.getElementById("phone-huzzo-lbl").textContent = "Huzzo " + d.num;
+
+    var f16 = document.getElementById("fav-16");
+    f16.style.background = d.appBg;
+    f16.style.color = d.appInk;
+    f16.innerHTML = d.iconSvg(12);
+
+    document.getElementById("lab-nav-light").innerHTML = d.wordmarkSvg(24);
+    document.getElementById("lab-nav-schemer").innerHTML = d.wordmarkSvg(24);
+    document.getElementById("lab-dossier-wm").innerHTML = d.wordmarkSvg(22);
+
+    var slAv = document.getElementById("lab-slack-av");
+    slAv.style.background = d.appBg;
+    slAv.style.color = d.appInk;
+    slAv.innerHTML = d.iconSvg(14);
+
+    renderIconArchive();
+    renderFonts();
+    renderGallery();
+    renderVotes();
+    syncIframe();
+  }
+
+  function renderVotes() {
+    var labels = ["Vertrouwen bij €450k", "Logokoppeling klopt", "Klaar voor 5 jaar groei"];
+    var cur = state.votes[state.voter];
+    document.getElementById("vote-cards").innerHTML = ["d1", "d2", "d3"].map(function (k) {
+      var item = DIRS[k];
+      var arr = cur[k] || [0, 0, 0, ""];
+      var sum = (arr[0] || 0) + (arr[1] || 0) + (arr[2] || 0);
+      var rows = labels.map(function (lbl, idx) {
+        var btns = [1, 2, 3, 4, 5].map(function (n) {
+          return '<button type="button" class="s-btn ' + (arr[idx] === n ? "active" : "") + '" data-vk="' + k + '" data-qi="' + idx + '" data-val="' + n + '">' + n + "</button>";
+        }).join("");
+        return '<div class="score-row"><span>' + lbl + '</span><div class="score-btns">' + btns + "</div></div>";
+      }).join("");
+      return '<div class="meta-box" style="margin-bottom:0;background:var(--card);">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>' + item.num + ". " + item.name + '</strong><span class="tag-pill">' + sum + "/15</span></div>" +
+        '<div style="background:#FFFFFF;color:#0B1B3D;border:1px solid #D8E4F0;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' + item.wordmarkSvg(18) + '<span style="display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:' + item.appBg + ';color:' + item.appInk + ';">' + item.iconSvg(18) + "</span></div>" +
+        rows +
+        '<input class="note-input" type="text" placeholder="Opmerking van ' + state.voter + '..." value="' + String(arr[3] || "").replace(/"/g, "&quot;") + '" data-note="' + k + '">' +
+        "</div>";
+    }).join("");
+
+    document.querySelectorAll(".s-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.votes[state.voter][b.dataset.vk][Number(b.dataset.qi)] = Number(b.dataset.val);
+        saveState();
+        renderVotes();
+      });
+    });
+    document.querySelectorAll(".note-input").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        state.votes[state.voter][inp.dataset.note][3] = inp.value;
+        saveState();
+      });
+    });
+
+    var iconList = state.favIcons.length ? state.favIcons.join(", ") : "geen";
+    var presetList = state.favPresets.length ? state.favPresets.map(function (p) { return p.toUpperCase(); }).join(", ") : "geen";
+    document.getElementById("shortlist-readout").textContent = "Favoriete iconen: " + iconList + "   |   Favoriete kleur-homepages: " + presetList + "   |   Actief font: " + state.font;
+
+    var totals = ["d1", "d2", "d3"].map(function (k) {
+      var s = 0;
+      ["Roger", "Thijs", "Chris"].forEach(function (p) {
+        var a = state.votes[p][k] || [0, 0, 0, ""];
+        s += (a[0] || 0) + (a[1] || 0) + (a[2] || 0);
+      });
+      return DIRS[k].num + " " + DIRS[k].name + ": " + s + " pt";
+    }).join("   |   ");
+    document.getElementById("team-tally").textContent = "Teamstand logo-koppeling:  " + totals;
+  }
+
+  var pSel = document.getElementById("home-preset-select");
+  if (pSel) {
+    pSel.innerHTML = PRESETS.map(function (pr) { return '<option value="' + pr.id + '">' + pr.code + " " + pr.name + "</option>"; }).join("");
+    pSel.addEventListener("change", function () { state.preset = this.value; syncIframe(); });
+  }
+  var fSel = document.getElementById("home-font-select");
+  if (fSel) {
+    fSel.addEventListener("change", function () { state.font = this.value; renderFonts(); syncIframe(); });
+  }
+
+  document.querySelectorAll(".dir-pill, .lab-dir").forEach(function (b) {
+    b.addEventListener("click", function () { state.dir = b.dataset.dir; renderAll(); });
+  });
+  document.querySelectorAll(".tab-btn").forEach(function (b) {
+    b.addEventListener("click", function () { state.tab = b.dataset.tab; renderAll(); });
+  });
+  document.getElementById("btn-go-galerij").addEventListener("click", function () { state.tab = "galerij"; renderAll(); });
+  document.getElementById("btn-go-testlab").addEventListener("click", function () { state.tab = "testlab"; renderAll(); });
+  document.getElementById("btn-go-home").addEventListener("click", function () { state.tab = "homepage"; renderAll(); });
+
+  document.querySelectorAll("[data-filter]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.filter = b.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach(function (x) { x.classList.toggle("active", x.dataset.filter === state.filter); });
+      renderGallery();
+    });
+  });
+
+  document.querySelectorAll("[data-vp]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.vp = b.dataset.vp;
+      document.querySelectorAll("[data-vp]").forEach(function (x) { x.classList.toggle("active", x.dataset.vp === state.vp); });
+      document.getElementById("iframe-wrap").classList.toggle("mobile", state.vp === "mobile");
+    });
+  });
+
+  document.querySelectorAll(".voter-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.voter = b.dataset.voter;
+      document.querySelectorAll(".voter-btn").forEach(function (x) { x.classList.toggle("active", x.dataset.voter === state.voter); });
+      renderVotes();
+    });
+  });
+
+  document.getElementById("btn-copy-url").addEventListener("click", function () {
+    var payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+      dir: state.dir, preset: state.preset, font: state.font, favPresets: state.favPresets, favIcons: state.favIcons, votes: state.votes
+    }))));
+    var url = location.href.split("#")[0] + "#state=" + payload;
+    location.hash = "state=" + payload;
+    if (navigator.clipboard) navigator.clipboard.writeText(url);
+    document.getElementById("copy-feedback").textContent = "Vaste link met jouw stemmen en ster-favorieten gekopieerd.";
+  });
+
+  document.getElementById("btn-copy-slack").addEventListener("click", function () {
+    var txt = "Ronde 1 keuzes van " + state.voter + ": " + ["d1", "d2", "d3"].map(function (k) {
+      var a = state.votes[state.voter][k];
+      return DIRS[k].num + " " + DIRS[k].name + " = " + (a[0] + a[1] + a[2]) + "/15" + (a[3] ? " (" + a[3] + ")" : "");
+    }).join(" | ") + " | Favoriete iconen: " + state.favIcons.join(", ") + " | Favoriete homepages: " + state.favPresets.map(function (p) { return p.toUpperCase(); }).join(", ");
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    document.getElementById("copy-feedback").textContent = "Samenvatting gekopieerd voor #huzzo-design1.";
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
