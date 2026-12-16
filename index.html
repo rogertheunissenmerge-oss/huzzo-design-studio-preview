@@ -315,6 +315,12 @@
         state[btn.dataset.pickField] = btn.dataset.pickVal;
         saveState();
         renderUI();
+        var cue = document.getElementById("copy-ok");
+        if (cue) {
+          cue.textContent = btn.textContent + " gekozen, klik op Bekijk jouw mix groot →";
+          clearTimeout(window.__hzCueTimer);
+          window.__hzCueTimer = setTimeout(function () { cue.textContent = ""; }, 3500);
+        }
       });
     });
 
@@ -337,25 +343,45 @@
   }
   window.addEventListener("resize", scaleShowroomFrames);
 
-  /* Live Mix Frame with 3-layer sync */
   var mixFrame = document.getElementById("mix-frame");
-  var mixInitialized = false;
+  var mixFrameLoaded = false;
+  var mixFrameReady = false;
+  var mixSrcSet = false;
+
+  function postMixState() {
+    if (!mixFrame || !mixFrame.contentWindow) return;
+    mixFrame.contentWindow.postMessage({
+      layout: state.layout, dir: state.dir, icon: state.icon, preset: state.preset, font: state.font
+    }, "*");
+  }
+
   function syncMixFrame() {
     if (!mixFrame) return;
-    if (!mixInitialized) {
-      mixInitialized = true;
-      mixFrame.src = buildUrl(state, true);
-    } else if (mixFrame.contentWindow) {
-      mixFrame.contentWindow.postMessage({
-        layout: state.layout, dir: state.dir, icon: state.icon, preset: state.preset, font: state.font
-      }, "*");
-    }
     var openLink = document.getElementById("open-mix-tab");
     if (openLink) openLink.href = buildUrl(state, false);
+    if (state.view !== "mix" && !mixSrcSet) return;
+    if (!mixSrcSet) {
+      mixSrcSet = true;
+      mixFrame.src = buildUrl(state, true);
+      return;
+    }
+    if (mixFrameReady || mixFrameLoaded) {
+      postMixState();
+    } else {
+      mixFrame.src = buildUrl(state, true);
+    }
   }
-  if (mixFrame) mixFrame.addEventListener("load", syncMixFrame);
+  if (mixFrame) {
+    mixFrame.addEventListener("load", function () {
+      mixFrameLoaded = true;
+      postMixState();
+    });
+  }
   window.addEventListener("message", function (ev) {
-    if (ev.data && ev.data.huzzoHomeReady) syncMixFrame();
+    if (ev.data && ev.data.huzzoHomeReady) {
+      mixFrameReady = true;
+      postMixState();
+    }
   });
 
   function renderUI() {
@@ -376,10 +402,18 @@
 
     document.getElementById("bottom-mix-pills").innerHTML =
       '<span style="color:#525866;">Jouw mix:</span>' +
-      '<span class="mix-tag">Opzet ' + findNum("layout", state.layout) + '</span>' +
-      '<span class="mix-tag">Logo ' + findNum("dir", state.dir) + ' (' + (DIRS[state.dir] ? DIRS[state.dir].num : state.dir) + ')</span>' +
-      '<span class="mix-tag">Icoon ' + findNum("icon", state.icon) + ' (' + state.icon + ')</span>' +
-      '<span class="mix-tag">Kleuren ' + findNum("preset", state.preset) + ' (' + state.preset.toUpperCase() + ')</span>';
+      '<button type="button" class="mix-tag" data-jump-mix="1">Opzet ' + findNum("layout", state.layout) + '</button>' +
+      '<button type="button" class="mix-tag" data-jump-mix="1">Logo ' + findNum("dir", state.dir) + ' (' + (DIRS[state.dir] ? DIRS[state.dir].num : state.dir) + ')</button>' +
+      '<button type="button" class="mix-tag" data-jump-mix="1">Icoon ' + findNum("icon", state.icon) + ' (' + state.icon + ')</button>' +
+      '<button type="button" class="mix-tag" data-jump-mix="1">Kleuren ' + findNum("preset", state.preset) + ' (' + state.preset.toUpperCase() + ')</button>';
+
+    document.querySelectorAll("[data-jump-mix]").forEach(function (tag) {
+      tag.addEventListener("click", function () {
+        if (state.view !== "mix") {
+          state.view = "mix"; saveState(); renderUI(); window.scrollTo(0, 0);
+        }
+      });
+    });
 
     document.getElementById("btn-view-mix").textContent = state.view === "mix" ? "← Terug naar alle 6" : "Bekijk jouw mix groot →";
     syncMixFrame();
@@ -406,6 +440,9 @@
       state[mapKey] = this.value;
       saveState();
       renderUI();
+      if (mapKey === "layout" && mixFrame && mixFrame.contentWindow) {
+        mixFrame.contentWindow.scrollTo({ top: 0, behavior: "smooth" });
+      }
     });
   });
 

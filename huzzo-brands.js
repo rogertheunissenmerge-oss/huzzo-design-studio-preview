@@ -77,13 +77,13 @@ window.HUZZO_DIRS = {
     boipNote: "100% BOIP-zuiver: beeldtegel duidelijk gescheiden van het geregistreerde woordmerk huzzo.",
     appBg: "#111318",
     appInk: "#FFFFFF",
-    wordmarkSvg(height = 32) {
+    wordmarkSvg(height = 32, iconId) {
+      var ic = window.resolveHuzzoIcon ? window.resolveHuzzoIcon(iconId || "I1") : (iconId || "I1");
+      var inner = window.getHuzzoIconInnerSvg ? window.getHuzzoIconInnerSvg(ic, true) : `<path fill="var(--bg, #FFFFFF)" d="M14 12.5C14 11.1 15.1 10 16.5 10H21.5C22.9 10 24 11.1 24 12.5V27.5L34.5 20.5C35.8 19.6 37.5 19.6 38.8 20.5L47.8 26.5C49.2 27.4 50 29 50 30.7V51.5C50 52.9 48.9 54 47.5 54H42.5C41.1 54 40 52.9 40 51.5V33.6C40 32.6 39.5 31.7 38.6 31.2L36.6 30L24 38.2V51.5C24 52.9 22.9 54 21.5 54H16.5C15.1 54 14 52.9 14 51.5V12.5Z"/><circle cx="48.5" cy="14.5" r="5.5" fill="var(--dot, #E12D39)"/>`;
+      var tx = ic === "I6" ? "translate(2, 13.5) scale(0.56)" : (ic === "I2" ? "translate(3.5, 11) scale(0.58)" : "translate(5.5, 11) scale(0.63)");
       return `<svg height="${height}" viewBox="0 0 210 62" fill="none" aria-label="huzzo" xmlns="http://www.w3.org/2000/svg">
         <rect x="2" y="7" width="48" height="48" rx="14" fill="currentColor"/>
-        <g transform="translate(5.5, 11) scale(0.63)">
-          <path fill="var(--bg, #FFFFFF)" d="M14 12.5C14 11.1 15.1 10 16.5 10H21.5C22.9 10 24 11.1 24 12.5V27.5L34.5 20.5C35.8 19.6 37.5 19.6 38.8 20.5L47.8 26.5C49.2 27.4 50 29 50 30.7V51.5C50 52.9 48.9 54 47.5 54H42.5C41.1 54 40 52.9 40 51.5V33.6C40 32.6 39.5 31.7 38.6 31.2L36.6 30L24 38.2V51.5C24 52.9 22.9 54 21.5 54H16.5C15.1 54 14 52.9 14 51.5V12.5Z"/>
-          <circle cx="48.5" cy="14.5" r="5.5" fill="var(--dot, #E12D39)"/>
-        </g>
+        <g transform="${tx}">${inner}</g>
         <text x="63" y="47" fill="currentColor" font-family="'DM Sans', sans-serif" font-size="46" font-weight="800" letter-spacing="-2.1">huzzo</text>
         <circle cx="193" cy="43" r="4.8" fill="var(--dot, #E12D39)"/>
       </svg>`;
@@ -105,13 +105,12 @@ window.HUZZO_DIRS = {
     boipNote: "Duidelijk los beeldmerk links van het zuivere woordmerk huzzo.",
     appBg: "#1D4ED8",
     appInk: "#FFFFFF",
-    wordmarkSvg(height = 32) {
+    wordmarkSvg(height = 32, iconId) {
+      var ic = window.resolveHuzzoIcon ? window.resolveHuzzoIcon(iconId || "I4") : (iconId || "I4");
+      var inner = window.getHuzzoIconInnerSvg ? window.getHuzzoIconInnerSvg(ic, false) : `<rect x="8" y="10" width="11" height="44" rx="4.5" fill="currentColor"/><path fill="var(--accent, #1D4ED8)" d="M19 27L30.8 19C32.2 18 34.1 18 35.5 19L45.5 26C47 27 48 28.7 48 30.6V50C48 52.2 46.2 54 44 54H41C38.8 54 37 52.2 37 50V33.6C37 32.3 36.3 31.1 35.2 30.4L32.5 28.8L19 37.8Z"/><circle cx="44" cy="13.5" r="5" fill="var(--dot, #E12D39)"/>`;
+      var tx = ic === "I6" ? "translate(-2, 10) scale(0.68)" : (ic === "I2" ? "translate(-1, 6) scale(0.70)" : "translate(2, 6) scale(0.76)");
       return `<svg height="${height}" viewBox="0 0 208 62" fill="none" aria-label="huzzo" xmlns="http://www.w3.org/2000/svg">
-        <g transform="translate(2, 6) scale(0.76)">
-          <rect x="8" y="10" width="11" height="44" rx="4.5" fill="currentColor"/>
-          <path fill="var(--accent, #1D4ED8)" d="M19 27L30.8 19C32.2 18 34.1 18 35.5 19L45.5 26C47 27 48 28.7 48 30.6V50C48 52.2 46.2 54 44 54H41C38.8 54 37 52.2 37 50V33.6C37 32.3 36.3 31.1 35.2 30.4L32.5 28.8L19 37.8Z"/>
-          <circle cx="44" cy="13.5" r="5" fill="var(--dot, #E12D39)"/>
-        </g>
+        <g transform="${tx}">${inner}</g>
         <text x="58" y="48" fill="currentColor" font-family="'Outfit', sans-serif" font-size="47" font-weight="800" letter-spacing="-1.6">huzzo</text>
         <circle cx="192" cy="44" r="4.8" fill="var(--dot, #E12D39)"/>
       </svg>`;
@@ -181,11 +180,32 @@ window.resolveHuzzoDir = function (id) {
   return (window.HUZZO_DIRS && window.HUZZO_DIRS[key]) ? key : "w3";
 };
 
+window.getHuzzoIconInnerSvg = function (iconId, inverseSeal) {
+  var key = window.resolveHuzzoIcon ? window.resolveHuzzoIcon(iconId) : (iconId || "I1");
+  var fg = inverseSeal ? "var(--bg, #FFFFFF)" : "currentColor";
+  var acc = inverseSeal ? "var(--bg, #FFFFFF)" : "var(--accent, #1D4ED8)";
+  var dot = "var(--dot, #E12D39)";
+  var cutout = inverseSeal ? "currentColor" : "var(--bg, #FFFFFF)";
+  if (key === "I1") {
+    return `<path fill="${fg}" d="M14 12.5C14 11.1 15.1 10 16.5 10H21.5C22.9 10 24 11.1 24 12.5V27.5L34.5 20.5C35.8 19.6 37.5 19.6 38.8 20.5L47.8 26.5C49.2 27.4 50 29 50 30.7V51.5C50 52.9 48.9 54 47.5 54H42.5C41.1 54 40 52.9 40 51.5V33.6C40 32.6 39.5 31.7 38.6 31.2L36.6 30L24 38.2V51.5C24 52.9 22.9 54 21.5 54H16.5C15.1 54 14 52.9 14 51.5V12.5Z"/><circle cx="48.5" cy="14.5" r="5.2" fill="${dot}"/>`;
+  }
+  if (key === "I2") {
+    return `<path fill="${fg}" d="M14 12.5C14 11.1 15.1 10 16.5 10H21.5C22.9 10 24 11.1 24 12.5V27.5L34.5 20.5C35.8 19.6 37.5 19.6 38.8 20.5L47.8 26.5C49.2 27.4 50 29 50 30.7V51.5C50 52.9 48.9 54 47.5 54H42.5C41.1 54 40 52.9 40 51.5V33.6C40 32.6 39.5 31.7 38.6 31.2L36.6 30L24 38.2V51.5C24 52.9 22.9 54 21.5 54H16.5C15.1 54 14 52.9 14 51.5V12.5Z"/><circle cx="59" cy="49" r="5" fill="${dot}"/>`;
+  }
+  if (key === "I3") {
+    return `<path fill="none" stroke="${fg}" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round" d="M15 14V50M15 36L35 20.5L50 31V50"/><circle cx="49" cy="14" r="5" fill="${dot}"/>`;
+  }
+  if (key === "I4") {
+    return `<rect x="13" y="10" width="11" height="44" rx="4.5" fill="${fg}"/><path fill="${acc}" d="M24 27L35.8 19C37.2 18 39.1 18 40.5 19L50.5 26C52 27 53 28.7 53 30.6V50C53 52.2 51.2 54 49 54H46C43.8 54 42 52.2 42 50V33.6C42 32.3 41.3 31.1 40.2 30.4L37.5 28.8L24 37.8Z"/><circle cx="49" cy="13.5" r="5" fill="${dot}"/>`;
+  }
+  if (key === "I5") {
+    return `<path fill="${fg}" d="M13 14.5C13 12 15 10 17.5 10H22C24.5 10 26.5 12 26.5 14.5V24L35 17.8C36.8 16.5 39.2 16.5 41 17.8L49.5 24C51.7 25.6 53 28.2 53 30.9V49.5C53 52 51 54 48.5 54H41.5V41C41.5 36.8 38.2 33.5 34 33.5C29.8 33.5 26.5 36.8 26.5 41V54H17.5C15 54 13 52 13 49.5V14.5Z"/><path fill="${cutout}" d="M27.5 54V41.5C27.5 37.9 30.4 35 34 35C37.6 35 40.5 37.9 40.5 41.5V54H27.5Z"/><circle cx="38" cy="10" r="4.8" fill="${dot}"/>`;
+  }
+  return `<path fill="${fg}" d="M14 12.5C14 11.1 15.1 10 16.5 10H21.5C22.9 10 24 11.1 24 12.5V27.5L34.5 20.5C35.8 19.6 37.5 19.6 38.8 20.5L47.8 26.5C49.2 27.4 50 29 50 30.7V51.5C50 52.9 48.9 54 47.5 54H42.5C41.1 54 40 52.9 40 51.5V33.6C40 32.6 39.5 31.7 38.6 31.2L36.6 30L24 38.2V51.5C24 52.9 22.9 54 21.5 54H16.5C15.1 54 14 52.9 14 51.5V12.5Z"/><g class="hz-bounce-dot"><circle cx="0" cy="0" r="5" fill="${dot}"/></g>`;
+};
+
 window.getHuzzoAnimatedHIcon = function (size = 44) {
-  return `<svg width="${size}" height="${size}" viewBox="0 -14 74 78" fill="none" aria-label="Geanimeerd Huzzo Huis-h icoon" xmlns="http://www.w3.org/2000/svg">
-    <path fill="currentColor" d="M14 12.5C14 11.1 15.1 10 16.5 10H21.5C22.9 10 24 11.1 24 12.5V27.5L34.5 20.5C35.8 19.6 37.5 19.6 38.8 20.5L47.8 26.5C49.2 27.4 50 29 50 30.7V51.5C50 52.9 48.9 54 47.5 54H42.5C41.1 54 40 52.9 40 51.5V33.6C40 32.6 39.5 31.7 38.6 31.2L36.6 30L24 38.2V51.5C24 52.9 22.9 54 21.5 54H16.5C15.1 54 14 52.9 14 51.5V12.5Z"/>
-    <g class="hz-bounce-dot"><circle cx="0" cy="0" r="5" fill="var(--dot, #E12D39)"/></g>
-  </svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 -14 74 78" fill="none" aria-label="Geanimeerd Huzzo Huis-h icoon" xmlns="http://www.w3.org/2000/svg">${window.getHuzzoIconInnerSvg("I6", false)}</svg>`;
 };
 
 window.HUZZO_ICON_ARCHIVE = [
@@ -252,49 +272,63 @@ window.getHuzzoIconSvg = function (iconId, size) {
   return list[0] ? list[0].svg(size || 32) : "";
 };
 
+window.HUZZO_FONTS = {
+  jakarta: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
+  outfit: '"Outfit", -apple-system, BlinkMacSystemFont, sans-serif',
+  sora: '"Sora", -apple-system, BlinkMacSystemFont, sans-serif',
+  dmsans: '"DM Sans", -apple-system, BlinkMacSystemFont, sans-serif',
+  bricolage: '"Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif'
+};
+
 window.HUZZO_PRESETS = [
-  /* 6 Huzzo-DNA Kleurafwerkingen (#1 t/m #6, dicht bij eigen huisstijl) */
+  /* 6 Huzzo-DNA Kleurafwerkingen (#1 t/m #6, direct zichtbaar per palet) */
   {
     id: "h1", code: "H1", group: "licht", groupLabel: "Daglicht",
-    name: "Spierwit & Inkt", note: "Spierwit, diep inkt, Huzzo-blauw accent en rode bakenpunt",
-    glow1: "rgba(29,78,216,0.07)", glow2: "rgba(225,45,57,0.05)", bg: "#FFFFFF", soft: "#F7F8FA", card: "#FFFFFF",
-    ink: "#111318", muted: "#525866", border: "#E4E7EC",
-    accent: "#1D4ED8", cta: "#111318", ctaInk: "#FFFFFF", dot: "#E12D39", dark: false
+    name: "Spierwit & Huzzo-Blauw", note: "Spierwit, leisteen-inkt, heldere Huzzo-blauw knop en rode punt",
+    glow1: "rgba(29,78,216,0.08)", glow2: "rgba(225,45,57,0.05)", bg: "#FFFFFF", soft: "#F5F7FB", card: "#FFFFFF",
+    ink: "#0F172A", muted: "#475569", border: "#E2E8F0",
+    accent: "#1D4ED8", cta: "#1D4ED8", ctaHover: "#1E40AF", ctaInk: "#FFFFFF", dot: "#E12D39", dark: false,
+    scrimStart: "rgba(255,255,255,0.96)", scrimMid: "rgba(255,255,255,0.88)"
   },
   {
     id: "h2", code: "H2", group: "licht", groupLabel: "Daglicht",
-    name: "Warm Papier & Huzzo-blauw", note: "Warm papier uit de productfilm, Huzzo-blauw knop en rode punt",
-    glow1: "rgba(29,78,216,0.06)", glow2: "rgba(224,58,47,0.05)", bg: "#FAF8F4", soft: "#F3EFE8", card: "#FFFFFF",
-    ink: "#141518", muted: "#5A5B63", border: "#E7E2D8",
-    accent: "#1E40AF", cta: "#1E40AF", ctaInk: "#FFFFFF", dot: "#E03A2F", dark: false
+    name: "Warm Papier & Marine", note: "Warm papier met diep marine knop en Huzzo-rode punt",
+    glow1: "rgba(30,58,138,0.06)", glow2: "rgba(224,58,47,0.05)", bg: "#FAF6EE", soft: "#F1EADF", card: "#FFFFFF",
+    ink: "#141824", muted: "#57534E", border: "#E5DEC9",
+    accent: "#1E3A8A", cta: "#0F1F3D", ctaHover: "#1E3A8A", ctaInk: "#FFFFFF", dot: "#E03A2F", dark: false,
+    scrimStart: "rgba(250,246,238,0.96)", scrimMid: "rgba(250,246,238,0.88)"
   },
   {
     id: "h3", code: "H3", group: "avond", groupLabel: "Avond",
-    name: "Diep Grafiet-Inkt", note: "Diep grafiet-inkt van pagina 13 uit de brief met spierwit en rode punt",
-    glow1: "rgba(29,78,216,0.16)", glow2: "rgba(240,68,56,0.10)", bg: "#12141B", soft: "#1A1D27", card: "#202430",
-    ink: "#F8FAFC", muted: "#B4BCCB", border: "rgba(255,255,255,0.13)",
-    accent: "#60A5FA", cta: "#FFFFFF", ctaInk: "#12141B", dot: "#F04438", dark: true
+    name: "Diep Grafiet-Inkt", note: "Diep grafiet-inkt met spierwitte tekst en rode punt",
+    glow1: "rgba(96,165,250,0.16)", glow2: "rgba(240,68,56,0.10)", bg: "#12141B", soft: "#1A1D27", card: "#1F2430",
+    ink: "#F8FAFC", muted: "#B4BCCB", border: "rgba(255,255,255,0.14)",
+    accent: "#60A5FA", cta: "#FFFFFF", ctaHover: "#E2E8F0", ctaInk: "#12141B", dot: "#F04438", dark: true,
+    scrimStart: "rgba(18,20,27,0.96)", scrimMid: "rgba(18,20,27,0.88)"
   },
   {
     id: "h4", code: "H4", group: "licht", groupLabel: "Daglicht",
     name: "Zwitsers Monochroom", note: "Zwitserse helderheid: zwart-wit met alléén de rode Huzzo-punt",
-    glow1: "rgba(17,19,24,0.04)", glow2: "rgba(217,38,50,0.05)", bg: "#FFFFFF", soft: "#F6F6F7", card: "#FFFFFF",
-    ink: "#111318", muted: "#565B66", border: "#E2E4E9",
-    accent: "#111318", cta: "#111318", ctaInk: "#FFFFFF", dot: "#D92632", dark: false
+    glow1: "rgba(17,19,24,0.04)", glow2: "rgba(217,38,50,0.05)", bg: "#FFFFFF", soft: "#F4F4F5", card: "#FFFFFF",
+    ink: "#111318", muted: "#52525B", border: "#E4E4E7",
+    accent: "#111318", cta: "#111318", ctaHover: "#27272A", ctaInk: "#FFFFFF", dot: "#D92632", dark: false,
+    scrimStart: "rgba(255,255,255,0.96)", scrimMid: "rgba(255,255,255,0.88)"
   },
   {
     id: "h5", code: "H5", group: "licht", groupLabel: "Daglicht",
-    name: "Zacht Zandwit & Marine", note: "Warm zandwit met koningsblauw accent en diep marine ink",
-    glow1: "rgba(29,78,216,0.08)", glow2: "rgba(225,45,57,0.04)", bg: "#FCFBF9", soft: "#F4F1EC", card: "#FFFFFF",
-    ink: "#0F1F3D", muted: "#4A5975", border: "#E6E1D8",
-    accent: "#1D4ED8", cta: "#0F1F3D", ctaInk: "#FFFFFF", dot: "#E12D39", dark: false
+    name: "Zacht Zand & Leigrijs", note: "Warm zandpapier met leigrijs en subtiel petrol accent",
+    glow1: "rgba(15,118,110,0.08)", glow2: "rgba(225,45,57,0.04)", bg: "#F3EFE7", soft: "#E9E3D7", card: "#FCFBF8",
+    ink: "#1E293B", muted: "#475569", border: "#DDD6C8",
+    accent: "#0F766E", cta: "#1E293B", ctaHover: "#0F766E", ctaInk: "#FFFFFF", dot: "#E12D39", dark: false,
+    scrimStart: "rgba(243,239,231,0.96)", scrimMid: "rgba(243,239,231,0.88)"
   },
   {
     id: "h6", code: "H6", group: "licht", groupLabel: "Daglicht",
-    name: "Helder IJsblauw & Inkt", note: "Spierwit met lichte hemelsblauwe gloed, marine-inkt en rode punt",
-    glow1: "rgba(2,132,199,0.10)", glow2: "rgba(225,45,57,0.04)", bg: "#FFFFFF", soft: "#F5F9FE", card: "#FFFFFF",
-    ink: "#0B1B3D", muted: "#495E80", border: "#DBE7F5",
-    accent: "#0284C7", cta: "#0B1B3D", ctaInk: "#FFFFFF", dot: "#E12D39", dark: false
+    name: "Helder IJsblauw & Koningsblauw", note: "Frisse ijsblauwe basis met helderblauwe knop en rode punt",
+    glow1: "rgba(2,132,199,0.12)", glow2: "rgba(225,45,57,0.04)", bg: "#F1F7FE", soft: "#E3EFFC", card: "#FFFFFF",
+    ink: "#0B1B3D", muted: "#475E82", border: "#D1E2F6",
+    accent: "#0284C7", cta: "#0284C7", ctaHover: "#0369A1", ctaInk: "#FFFFFF", dot: "#E12D39", dark: false,
+    scrimStart: "rgba(241,247,254,0.96)", scrimMid: "rgba(241,247,254,0.88)"
   }
 ];
 
@@ -341,13 +375,16 @@ window.applyHuzzoPreset = function (presetId) {
   st.setProperty("--accent-soft", pr.dark ? "rgba(255,255,255,0.12)" : "rgba(17,19,24,0.06)");
   st.setProperty("--cta", pr.cta);
   st.setProperty("--cta-bg", pr.cta);
-  st.setProperty("--cta-hover", pr.cta);
+  st.setProperty("--cta-hover", pr.ctaHover || pr.cta);
   st.setProperty("--cta-ink", pr.ctaInk);
   st.setProperty("--dot", pr.dot);
   st.setProperty("--glow-2", "transparent");
   st.setProperty("--hero-fade", "radial-gradient(660px 420px at 8% 12%, " + pr.glow1 + ", transparent 72%), radial-gradient(520px 360px at 90% 18%, " + pr.glow2 + ", transparent 70%), " + pr.bg);
-  st.setProperty("--nav-bg", pr.dark ? "rgba(18, 20, 27, 0.90)" : "rgba(255, 255, 255, 0.90)");
-  st.setProperty("--cta-sec-bg", pr.dark ? "rgba(255,255,255,0.10)" : "#FFFFFF");
+  st.setProperty("--nav-bg", pr.dark ? "rgba(18, 20, 27, 0.90)" : pr.scrimStart);
+  st.setProperty("--glass-bg", pr.dark ? "rgba(18, 20, 27, 0.92)" : "rgba(255, 255, 255, 0.94)");
+  st.setProperty("--arch-scrim-start", pr.scrimStart || (pr.dark ? "rgba(18,20,27,0.96)" : "rgba(255,255,255,0.96)"));
+  st.setProperty("--arch-scrim-mid", pr.scrimMid || (pr.dark ? "rgba(18,20,27,0.88)" : "rgba(255,255,255,0.88)"));
+  st.setProperty("--cta-sec-bg", pr.dark ? "rgba(255,255,255,0.10)" : pr.card);
   st.setProperty("--cta-sec-ink", pr.ink);
   st.setProperty("--footer-bg", pr.dark ? "#0A0C10" : pr.ink);
   st.setProperty("--ok", pr.dark ? "#34D399" : "#0F9D68");
