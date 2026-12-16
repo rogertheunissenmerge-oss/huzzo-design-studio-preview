@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="huzzo-tokens.css">
 <script src="huzzo-brands.js"></script>
+<script src="huzzo-icons-24.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -131,8 +132,84 @@
   .btn-dark { padding: 9px 17px; border-radius: 999px; background: #111318; color: #FFFFFF; font-size: 13px; font-weight: 700; white-space: nowrap; }
   .btn-lite { padding: 8px 14px; border-radius: 999px; background: #FFFFFF; color: #111318; border: 1px solid #D5DAE4; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
 
+  /* Tab: Logo's & Iconenset */
+  .sec-card {
+    background: #FFFFFF; border: 1.5px solid #DFE3EC; border-radius: 20px; padding: 22px 24px;
+    box-shadow: 0 14px 36px -14px rgba(17, 19, 24, 0.08); margin-bottom: 20px;
+  }
+  .sec-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .sec-sub { font-size: 13.5px; color: #525866; margin-bottom: 16px; }
+  .anim-top-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 20px; align-items: stretch; }
+  .anim-stage-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .anim-pad {
+    border-radius: 16px; padding: 18px 12px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px; min-height: 146px; cursor: pointer;
+    border: 1.5px solid #E2E5EB;
+  }
+  .anim-pad.light { background: #FFFFFF; color: #111318; }
+  .anim-pad.velvet { background: #12141B; color: #FFFFFF; border-color: #12141B; }
+  .anim-pad.tile { background: #F5F7FB; }
+  .squircle-app {
+    width: 66px; height: 66px; border-radius: 16px; background: #111318; color: #FFFFFF;
+    display: grid; place-items: center; box-shadow: 0 12px 24px rgba(17, 19, 24, 0.22);
+  }
+  .iphone-box {
+    background: #F4F6FA; border: 2px solid #111318; border-radius: 26px; padding: 14px 16px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .iphone-bar { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: #111318; }
+  .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; justify-items: center; }
+  .app-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .app-sq { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 12px; box-shadow: 0 6px 14px rgba(17, 19, 24, 0.14); }
+  .app-tile span { font-size: 10.5px; font-weight: 600; color: #333947; white-space: nowrap; }
+
+  .brand-icon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .brand-icon-card {
+    border: 1.5px solid #DFE3EC; border-radius: 16px; padding: 14px; background: #FFFFFF;
+    display: flex; flex-direction: column; gap: 10px; transition: border-color 0.15s ease;
+  }
+  .brand-icon-card.active { border-color: #1D4ED8; background: #F8FBFF; box-shadow: 0 10px 24px -10px rgba(29, 78, 216, 0.25); }
+  .triple-stage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mini-pad {
+    border-radius: 12px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    cursor: pointer; border: 1.5px solid transparent; transition: transform 0.12s ease;
+  }
+  .mini-pad:hover { transform: translateY(-1px); }
+  .mini-pad.w { background: #FFFFFF; color: #111318; border-color: #E2E5EB; }
+  .mini-pad.d { background: #12141B; color: #FFFFFF; --accent: #60A5FA; }
+  .mini-pad.b { background: #1D4ED8; color: #FFFFFF; --accent: #93C5FD; }
+  .mini-pad.picked-surf { outline: 2px solid #0F9D68; outline-offset: 1px; }
+  .mini-pad span { font-size: 10px; font-weight: 700; opacity: 0.78; }
+  .favicon-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; border-top: 1px solid #ECEFF5; font-size: 11.5px; color: #525866; }
+  .tab-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 8px; background: #F4F5F8; border: 1px solid #E2E5EB; color: #111318; font-size: 11px; font-weight: 600; }
+
+  .logo-pair-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .logo-pick-card {
+    border: 1.5px solid #DFE3EC; border-radius: 16px; padding: 14px; background: #FFFFFF;
+    display: flex; flex-direction: column; gap: 10px; cursor: pointer;
+  }
+  .logo-pick-card.active { border-color: #1D4ED8; background: #F8FBFF; }
+  .logo-surf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .logo-surf { height: 64px; border-radius: 11px; display: grid; place-items: center; padding: 8px; }
+  .logo-surf.w { background: #FFFFFF; color: #111318; border: 1px solid #E2E5EB; }
+  .logo-surf.d { background: #12141B; color: #FFFFFF; }
+
+  .ui-icon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .ui-icon-card {
+    border: 1.5px solid #DFE3EC; border-radius: 14px; padding: 13px; background: #FFFFFF;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .ui-icon-stage {
+    height: 62px; border-radius: 11px; background: #F8FAFC; border: 1px solid #E8ECF3;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .ui-opt-pills { display: inline-flex; gap: 4px; background: #F0F2F5; padding: 3px; border-radius: 999px; }
+  .ui-opt-btn { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #525866; }
+  .ui-opt-btn.active { background: #111318; color: #FFFFFF; }
+
   @media (max-width: 980px) {
-    .showroom-grid { grid-template-columns: 1fr; }
+    .showroom-grid, .anim-top-grid, .brand-icon-grid, .logo-pair-grid { grid-template-columns: 1fr; }
+    .ui-icon-grid { grid-template-columns: repeat(2, 1fr); }
     .note-in { display: none; }
   }
 </style>
@@ -145,6 +222,7 @@
 
       <div class="view-tabs" role="tablist">
         <button type="button" class="v-tab active" data-view="showroom">6 Complete Homepages</button>
+        <button type="button" class="v-tab" data-view="icons">Logo's &amp; Iconenset</button>
         <button type="button" class="v-tab" data-view="mix">Jouw Mix Live</button>
       </div>
 
@@ -165,6 +243,70 @@
         <span id="copy-ok" style="color:#0F9D68;font-weight:700;"></span>
       </div>
       <div class="showroom-grid" id="showroom-grid"></div>
+    </section>
+
+    <!-- TAB: LOGO'S & ICONENSET -->
+    <section class="view-panel" id="view-icons">
+      <div class="sec-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+          <div>
+            <h2 class="sec-title">A. Geanimeerde Huis-h punt &amp; iPhone Homescreen</h2>
+            <p class="sec-sub" style="margin-bottom:0;">De bakenpunt valt op de schoorsteen, stuitert over het dak en landt achter de h. Test hem naast banken en Funda.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn-lite" id="btn-replay-anim">Speel opnieuw</button>
+            <button type="button" class="btn-dark" id="btn-pick-anim-i6">Gebruik I6 in mijn mix</button>
+          </div>
+        </div>
+        <div class="anim-top-grid">
+          <div class="anim-stage-3">
+            <div class="anim-pad light" id="anim-pad-light"><div id="anim-svg-light"></div><span style="font-size:11.5px;font-weight:700;color:#525866;">Daglicht</span></div>
+            <div class="anim-pad velvet" id="anim-pad-velvet"><div id="anim-svg-velvet"></div><span style="font-size:11.5px;font-weight:700;color:#B4BCCB;">Avond</span></div>
+            <div class="anim-pad tile" id="anim-pad-tile"><div class="squircle-app" id="anim-app-tile"></div><span style="font-size:11.5px;font-weight:700;color:#525866;">App-tegel</span></div>
+          </div>
+          <div class="iphone-box">
+            <div class="iphone-bar"><span>9:41</span><span>iPhone Homescreen Test</span><span>5G</span></div>
+            <div class="app-grid">
+              <div class="app-tile"><div class="app-sq" style="background:#FF6200;color:#FFFFFF;">ING</div><span>ING</span></div>
+              <div class="app-tile"><div class="app-sq" style="background:#000099;color:#FF6200;">Rabo</div><span>Rabobank</span></div>
+              <div class="app-tile"><div class="app-sq" style="background:#F7A100;color:#FFFFFF;">funda</div><span>funda</span></div>
+              <div class="app-tile"><div class="app-sq" id="phone-huzzo-sq" style="background:#111318;color:#FFFFFF;"></div><span id="phone-huzzo-lbl">Huzzo</span></div>
+              <div class="app-tile"><div class="app-sq" style="background:#111827;color:#FFFFFF;">R</div><span>Revolut</span></div>
+              <div class="app-tile"><div class="app-sq" style="background:#2F855A;color:#FFFFFF;">bunq</div><span>bunq</span></div>
+              <div class="app-tile"><div class="app-sq" style="background:#004C4C;color:#FACC15;">ABN</div><span>ABN AMRO</span></div>
+              <div class="app-tile"><div class="app-sq" style="background:#C61118;color:#FFFFFF;">Hyp</div><span>Hypotheker</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <h2 class="sec-title">B. De 6 Huis-h Merkiconen (elk in 3 uitvoeringen: Wit, Inkt-zegel en Huzzo-blauw)</h2>
+        <p class="sec-sub">Klik op een uitvoering om het merkicoon direct voor jouw mix en iPhone-tegel te kiezen, en bekijk de echte 16px browsertab.</p>
+        <div class="brand-icon-grid" id="brand-icon-grid"></div>
+      </div>
+
+      <div class="sec-card">
+        <h2 class="sec-title">C. De 6 Logo-varianten (W1 t/m W6) op wit en donker</h2>
+        <p class="sec-sub">Bij W3 en W4 wisselt het gekozen Huis-h icoon direct mee. Klik op een logo om dit in Jouw Mix Live te laden.</p>
+        <div class="logo-pair-grid" id="logo-pair-grid"></div>
+      </div>
+
+      <div class="sec-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+          <div>
+            <h2 class="sec-title">D. De 24 Huzzo Product-iconen (3 stijl-opties per icoon)</h2>
+            <p class="sec-sub" style="margin-bottom:0;">Kies een lijn voor de hele set of wissel per icoon los tussen Optie A (Lijn), B (Duotone + rode punt) en C (Zachte Tegel).</p>
+          </div>
+          <div class="seg-group" id="ui-style-switch">
+            <button type="button" class="seg-btn" data-uistyle="a">Alle 24: A Lijn</button>
+            <button type="button" class="seg-btn active" data-uistyle="b">Alle 24: B Duotone</button>
+            <button type="button" class="seg-btn" data-uistyle="c">Alle 24: C Tegel</button>
+            <button type="button" class="seg-btn" data-uistyle="compare">Toon A / B / C naast elkaar</button>
+          </div>
+        </div>
+        <div class="ui-icon-grid" id="ui-icon-grid"></div>
+      </div>
     </section>
 
     <!-- TAB 2: JOUW MIX LIVE -->
@@ -216,6 +358,7 @@
   var DIRS = window.HUZZO_DIRS || {};
   var PRESETS = window.HUZZO_PRESETS || [];
   var ICONS = window.HUZZO_ICON_ARCHIVE || [];
+  var UI_ICONS = window.HUZZO_UI_ICONS || [];
   var DIR_KEYS = ["w1", "w2", "w3", "w4", "w5", "w6"];
 
   var state = {
@@ -224,6 +367,9 @@
     layout: "a",
     dir: "w3",
     icon: "I6",
+    iconBg: "ink",
+    iconStyle: "b",
+    uiOverrides: {},
     preset: "h1",
     font: "jakarta",
     vp: "desktop",
@@ -237,6 +383,9 @@
       if (parsed.layout) state.layout = window.resolveHuzzoLayout(parsed.layout);
       if (parsed.dir) state.dir = window.resolveHuzzoDir(parsed.dir);
       if (parsed.icon) state.icon = window.resolveHuzzoIcon(parsed.icon);
+      if (parsed.iconBg) state.iconBg = parsed.iconBg;
+      if (parsed.iconStyle) state.iconStyle = parsed.iconStyle;
+      if (parsed.uiOverrides && typeof parsed.uiOverrides === "object") state.uiOverrides = parsed.uiOverrides;
       if (parsed.preset) state.preset = window.resolveHuzzoPreset(parsed.preset);
       if (parsed.font) state.font = parsed.font;
       if (parsed.note) state.note = parsed.note;
@@ -245,6 +394,7 @@
 
   var qp = new URLSearchParams(location.search);
   if (qp.get("view") === "mix") state.view = "mix";
+  if (qp.get("view") === "icons" || qp.get("step") === "2") state.view = "icons";
   if (qp.get("layout")) state.layout = window.resolveHuzzoLayout(qp.get("layout"));
   if (qp.get("dir")) state.dir = window.resolveHuzzoDir(qp.get("dir"));
   if (qp.get("icon")) state.icon = window.resolveHuzzoIcon(qp.get("icon"));
@@ -416,8 +566,128 @@
     });
 
     document.getElementById("btn-view-mix").textContent = state.view === "mix" ? "← Terug naar alle 6" : "Bekijk jouw mix groot →";
+    renderIconsTab();
     syncMixFrame();
     if (state.view === "showroom") scaleShowroomFrames();
+  }
+
+  function renderIconsTab() {
+    var animL = document.getElementById("anim-svg-light");
+    var animV = document.getElementById("anim-svg-velvet");
+    var animT = document.getElementById("anim-app-tile");
+    if (animL && window.getHuzzoAnimatedHIcon) {
+      animL.innerHTML = window.getHuzzoAnimatedHIcon(58);
+      animV.innerHTML = window.getHuzzoAnimatedHIcon(58);
+      animT.innerHTML = window.getHuzzoAnimatedHIcon(42);
+    }
+
+    var pSq = document.getElementById("phone-huzzo-sq");
+    var pLbl = document.getElementById("phone-huzzo-lbl");
+    if (pSq && window.getHuzzoIconSvg) {
+      var bgMap = { white: "#FFFFFF", ink: "#111318", blue: "#1D4ED8" };
+      var colMap = { white: "#111318", ink: "#FFFFFF", blue: "#FFFFFF" };
+      var accMap = { white: "#1D4ED8", ink: "#60A5FA", blue: "#93C5FD" };
+      pSq.style.background = bgMap[state.iconBg] || "#111318";
+      pSq.style.color = colMap[state.iconBg] || "#FFFFFF";
+      pSq.style.setProperty("--accent", accMap[state.iconBg] || "#60A5FA");
+      pSq.innerHTML = window.getHuzzoIconSvg(state.icon, 28);
+      if (pLbl) pLbl.textContent = "Huzzo " + state.icon;
+    }
+
+    var biGrid = document.getElementById("brand-icon-grid");
+    if (biGrid && ICONS.length) {
+      biGrid.innerHTML = ICONS.map(function (ic) {
+        var isAct = state.icon === ic.id;
+        var svg40 = ic.svg(38);
+        var svg16 = ic.svg(15);
+        return '<div class="brand-icon-card ' + (isAct ? "active" : "") + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+            '<strong style="font-size:13.5px;">' + ic.name + '</strong>' +
+            '<span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#F0F2F5;color:#333947;">' + ic.tag + '</span>' +
+          '</div>' +
+          '<div class="triple-stage">' +
+            '<button type="button" class="mini-pad w ' + (isAct && state.iconBg === "white" ? "picked-surf" : "") + '" data-pick-brand-icon="' + ic.id + '" data-bg="white">' + svg40 + '<span>Wit</span></button>' +
+            '<button type="button" class="mini-pad d ' + (isAct && state.iconBg === "ink" ? "picked-surf" : "") + '" data-pick-brand-icon="' + ic.id + '" data-bg="ink">' + svg40 + '<span>Inkt</span></button>' +
+            '<button type="button" class="mini-pad b ' + (isAct && state.iconBg === "blue" ? "picked-surf" : "") + '" data-pick-brand-icon="' + ic.id + '" data-bg="blue">' + svg40 + '<span>Blauw</span></button>' +
+          '</div>' +
+          '<div class="favicon-row">' +
+            '<span class="tab-chip">' + svg16 + '<span>huzzo.nl</span></span>' +
+            '<button type="button" class="' + (isAct ? "btn-dark" : "btn-lite") + '" style="padding:5px 11px;font-size:11.5px;" data-pick-brand-icon="' + ic.id + '" data-bg="' + state.iconBg + '">' + (isAct ? "Gekozen (" + ic.id + ")" : "Kies " + ic.id) + '</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+
+      biGrid.querySelectorAll("[data-pick-brand-icon]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.icon = btn.dataset.pickBrandIcon;
+          if (btn.dataset.bg) state.iconBg = btn.dataset.bg;
+          saveState();
+          renderUI();
+        });
+      });
+    }
+
+    var lpGrid = document.getElementById("logo-pair-grid");
+    if (lpGrid) {
+      lpGrid.innerHTML = DIR_KEYS.map(function (k) {
+        var d = DIRS[k];
+        var isAct = state.dir === k;
+        var svgHtml = d.wordmarkSvg(28, state.icon);
+        return '<div class="logo-pick-card ' + (isAct ? "active" : "") + '" data-pick-brand-dir="' + k + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+            '<strong style="font-size:13.5px;">' + d.num + ': ' + d.name + '</strong>' +
+            '<span style="font-size:11px;font-weight:700;color:#525866;">' + d.family + '</span>' +
+          '</div>' +
+          '<div class="logo-surf-row">' +
+            '<div class="logo-surf w">' + svgHtml + '</div>' +
+            '<div class="logo-surf d">' + svgHtml + '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+      lpGrid.querySelectorAll("[data-pick-brand-dir]").forEach(function (card) {
+        card.addEventListener("click", function () {
+          state.dir = card.dataset.pickBrandDir;
+          saveState();
+          renderUI();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-uistyle]").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.uistyle === state.iconStyle);
+    });
+
+    var uiGrid = document.getElementById("ui-icon-grid");
+    if (uiGrid && UI_ICONS.length && window.renderHuzzoUiIcon) {
+      uiGrid.innerHTML = UI_ICONS.map(function (item, idx) {
+        var effStyle = state.iconStyle === "compare" ? "compare" : ((state.uiOverrides && state.uiOverrides[item.id]) || state.iconStyle || "b");
+        var stageHtml = effStyle === "compare"
+          ? (window.renderHuzzoUiIcon(item, "a", 24) + window.renderHuzzoUiIcon(item, "b", 24) + window.renderHuzzoUiIcon(item, "c", 22))
+          : window.renderHuzzoUiIcon(item, effStyle, 32);
+        return '<div class="ui-icon-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#525866;">' +
+            '<span>' + (idx + 1) + '. ' + item.cat + '</span>' +
+            (effStyle === "compare" ? '<span>A / B / C</span>' :
+              '<div class="ui-opt-pills">' +
+                '<button type="button" class="ui-opt-btn ' + (effStyle === "a" ? "active" : "") + '" data-ui-id="' + item.id + '" data-ui-opt="a">A</button>' +
+                '<button type="button" class="ui-opt-btn ' + (effStyle === "b" ? "active" : "") + '" data-ui-id="' + item.id + '" data-ui-opt="b">B</button>' +
+                '<button type="button" class="ui-opt-btn ' + (effStyle === "c" ? "active" : "") + '" data-ui-id="' + item.id + '" data-ui-opt="c">C</button>' +
+              '</div>') +
+          '</div>' +
+          '<div class="ui-icon-stage">' + stageHtml + '</div>' +
+          '<div style="font-size:13px;font-weight:700;color:#111318;">' + item.name + '</div>' +
+        '</div>';
+      }).join("");
+
+      uiGrid.querySelectorAll("[data-ui-opt]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.uiOverrides = state.uiOverrides || {};
+          state.uiOverrides[btn.dataset.uiId] = btn.dataset.uiOpt;
+          saveState();
+          renderIconsTab();
+        });
+      });
+    }
   }
 
   /* Populate Mix Dropdowns */
@@ -470,10 +740,31 @@
   noteInput.value = state.note || "";
   noteInput.addEventListener("input", function () { state.note = this.value; saveState(); });
 
+  document.querySelectorAll("[data-uistyle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.iconStyle = btn.dataset.uistyle;
+      if (state.iconStyle !== "compare") state.uiOverrides = {};
+      saveState();
+      renderIconsTab();
+    });
+  });
+
+  var replayBtn = document.getElementById("btn-replay-anim");
+  if (replayBtn) {
+    replayBtn.addEventListener("click", function () { renderIconsTab(); });
+  }
+  var pickI6Btn = document.getElementById("btn-pick-anim-i6");
+  if (pickI6Btn) {
+    pickI6Btn.addEventListener("click", function () {
+      state.icon = "I6"; saveState(); renderUI();
+    });
+  }
+
   document.getElementById("btn-copy-mix").addEventListener("click", function () {
     var who = state.author || "Onbekend (kies naam)";
+    var uiLabel = { a: "Optie A (Lijn)", b: "Optie B (Duotone + rode punt)", c: "Optie C (Zachte Tegel)", compare: "A/B/C vergelijking" }[state.iconStyle] || state.iconStyle;
     var url = location.href.split("?")[0].split("#")[0] + "?view=mix&layout=" + state.layout + "&dir=" + state.dir + "&icon=" + state.icon + "&preset=" + state.preset + "&font=" + state.font;
-    var txt = "Mijn Huzzo Homepage Mix (" + who + "):\n- Opzet: " + findNum("layout", state.layout) + "\n- Logo: " + findNum("dir", state.dir) + " (" + DIRS[state.dir].num + " " + DIRS[state.dir].name + ")\n- Icoon: " + findNum("icon", state.icon) + " (" + state.icon + ")\n- Kleuren: " + findNum("preset", state.preset) + " (" + state.preset.toUpperCase() + ")" + (state.note ? "\nOpmerking: " + state.note : "") + "\nLive bekijken: " + url;
+    var txt = "Mijn Huzzo Homepage Mix (" + who + "):\n- Opzet: " + findNum("layout", state.layout) + "\n- Logo: " + findNum("dir", state.dir) + " (" + DIRS[state.dir].num + " " + DIRS[state.dir].name + ")\n- Icoon: " + findNum("icon", state.icon) + " (" + state.icon + ", tegel: " + state.iconBg + ")\n- Iconenset (24): " + uiLabel + "\n- Kleuren: " + findNum("preset", state.preset) + " (" + state.preset.toUpperCase() + ")" + (state.note ? "\nOpmerking: " + state.note : "") + "\nLive bekijken: " + url;
     if (navigator.clipboard) navigator.clipboard.writeText(txt);
     var ok = document.getElementById("copy-ok");
     if (ok) { ok.textContent = "Jouw mix gekopieerd voor Slack."; setTimeout(function () { ok.textContent = ""; }, 2400); }
